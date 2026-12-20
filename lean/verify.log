@@ -1,0 +1,2552 @@
+Lean 4.24.0 --trust=0 -DwarningAsError=true
+Empty build directory. Source order follows dependencies.
+PASS Twists.Abel
+PASS Twists.Chebyshev
+PASS Twists.Bumps
+PASS Twists.Dyadic
+PASS Twists.Edges
+PASS Twists.Indicator
+PASS Twists.Sharp
+PASS Twists.Cell
+PASS Twists.SmoothR
+PASS Twists.Prefix
+PASS Twists.Count
+PASS Twists.Average
+PASS Twists.Cancel
+PASS Twists.Quadratic
+PASS Twists.Parameters
+PASS Twists.PrimeSums
+PASS Twists.Deletion
+PASS Twists.Window
+PASS Twists.Loss
+PASS Twists.Decay
+PASS Twists.Pivot
+PASS Twists.Monomial
+PASS Twists.Reciprocity
+PASS Twists.Uniform
+PASS Twists.Factorial
+PASS Twists.Pairs
+PASS Twists.AbelRoot
+PASS Twists.Triangle
+PASS Twists.PrimeSets
+PASS Twists.Curve
+PASS Twists.Late
+PASS Twists.Centered
+PASS Twists.Trace
+PASS Twists.Cube
+PASS Twists.Expansion
+PASS Twists.Walk
+PASS Twists.EvenMoment
+PASS Twists.Weights
+PASS Twists.Decompose
+PASS Twists.Radicals
+PASS Twists.Characters
+PASS Twists.Action
+PASS Twists.BinarySpace
+PASS Twists.Kummer
+PASS Twists.Select
+PASS Twists.Discard
+PASS Twists.Detector
+PASS Twists.Half
+PASS Twists.Linear
+PASS Twists.Mean
+PASS Twists.Common
+PASS Twists.LowerFactorial
+PASS Twists.Mertens
+PASS Twists.Bands
+PASS Twists.Choice
+PASS Twists.Regime
+PASS Twists.BandSavings
+PASS Twists.ShortSum
+PASS Twists.BandNorms
+PASS Twists.Event
+PASS Twists.Markov
+PASS Twists.PieceMoment
+PASS Twists.Orders
+PASS Twists.BandSplit
+PASS Twists.Normalize
+PASS Twists.Support
+PASS Twists.Absorb
+PASS Twists.Detect
+PASS Twists.Grow
+PASS Twists.BandDetect
+PASS Twists.BandLog
+PASS Twists.BandPrice
+PASS Twists.Individual
+PASS Twists.Mestre
+PASS Twists.EdgeTail
+PASS Twists.DecayRate
+PASS Twists.Layers
+PASS Twists.UniformTail
+PASS Twists.Exponential
+PASS Twists.ShiftLogs
+PASS Twists.EdgeLayers
+PASS Twists.Critical
+PASS Twists.TwoRows
+PASS Twists.IntegralBound
+PASS Twists.TrianglePositive
+PASS Twists.Optimal
+PASS Twists.Parity
+PASS Twists.Progressions
+PASS Twists.Integration
+PASS Twists.Steps
+PASS Twists.PrimeIntegral
+PASS Twists.LowerTriangle
+PASS Twists.SquareValue
+PASS Twists.RateSupport
+PASS Twists.RateCost
+PASS Twists.RankRate
+PASS Twists.RateSize
+PASS Twists.Quantified
+PASS Twists.LogIntegral
+PASS Twists.SizeLimit
+PASS Twists.Tails
+PASS Twists.Classes
+PASS Twists.Frobenius
+PASS Twists.ClassLift
+PASS Twists.Composita
+PASS Twists.SignClass
+PASS Twists.Transition
+PASS Twists.TestIntegrals
+PASS Twists.CorollaryR
+PASS Twists.Data
+PASS Twists.ArticleSample
+PASS Twists.Unions
+PASS Conventions
+--- Check.lean ---
+def Twist.prefixSum : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun s a i => ∑ j ∈ s with j ≤ i, a j
+structure Twist.Cut (ψ : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Twist.Cut.bounds : ∀ (v : ℝ), 0 ≤ ψ v ∧ ψ v ≤ 1
+  Twist.Cut.left : ∀ v ≤ 1 / 8, ψ v = 1
+  Twist.Cut.right : ∀ (v : ℝ), 3 / 8 ≤ v → ψ v = 0
+  Twist.Cut.reflect : ∀ (v : ℝ), ψ v + ψ (1 / 2 - v) = 1
+constructor:
+  Twist.Cut.mk {ψ : ℝ → ℝ} (bounds : ∀ (v : ℝ), 0 ≤ ψ v ∧ ψ v ≤ 1) (left : ∀ v ≤ 1 / 8, ψ v = 1)
+    (right : ∀ (v : ℝ), 3 / 8 ≤ v → ψ v = 0) (reflect : ∀ (v : ℝ), ψ v + ψ (1 / 2 - v) = 1) : Twist.Cut ψ
+def Twist.middle : (ℝ → ℝ) → ℝ → ℝ :=
+fun ψ v => 1 - ψ v - ψ (1 - v)
+def Twist.bump : (ℝ → ℝ) → ℝ → ℝ :=
+fun ψ v => ψ v - ψ (2 * v)
+def Twist.mirror : (ℝ → ℝ) → ℝ → ℝ :=
+fun ψ v => Twist.bump ψ (1 - v)
+def Twist.Test : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun ψ f c => f = Twist.middle ψ ∧ c = 1 / 2 ∨ f = Twist.bump ψ ∧ c = 1 / 8 ∨ f = Twist.mirror ψ ∧ c = 1 / 8
+def Twist.weighted : Finset ℕ → (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun s f x y => ∑ i ∈ s, f ((↑i - x) / y) * Real.log ↑i
+def Twist.core : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun ψ X h y t => 1 - ψ ((t - X) / y) - ψ ((X + h - t) / y)
+def Twist.smoothed : Finset ℕ → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ :=
+fun s ψ X h y => ∑ i ∈ s, Twist.core ψ X h y ↑i * Real.log ↑i
+def Twist.SmoothBound : Finset ℕ → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun s ψ X H δ E =>
+  ∀ (f : ℝ → ℝ) (c : ℝ),
+    Twist.Test ψ f c → ∀ (x y : ℝ), X ≤ x → 1 ≤ y → x + y ≤ X + H → |Twist.weighted s f x y - δ * (y * c)| ≤ E
+def Twist.InWindow : Finset ℕ → ℝ → ℝ → Prop :=
+fun s X H => ∀ p ∈ s, Nat.Prime p ∧ X < ↑p ∧ ↑p ≤ X + H
+def Twist.logCount : Finset ℕ → ℝ → ℝ :=
+fun s t => ∑ i ∈ s with ↑i ≤ t, Real.log ↑i
+def Twist.strip : ℝ → ℝ → ℝ :=
+fun x t => if x < t ∧ t ≤ x + 1 then 1 else 0
+structure Twist.Cell : Type
+number of parameters: 0
+fields:
+  Twist.Cell.degree : ℕ
+  Twist.Cell.disc : ℕ
+  Twist.Cell.size : ℕ
+  Twist.Cell.primes : Finset ℕ
+constructor:
+  Twist.Cell.mk (degree disc size : ℕ) (primes : Finset ℕ) : Twist.Cell
+def Twist.Cell.density : Twist.Cell → ℝ :=
+fun F => ↑F.size / ↑F.degree
+def Twist.Cell.cost : Twist.Cell → ℝ → ℝ :=
+fun F T => Real.log (2 * ↑F.disc) + ↑F.degree * T
+def Twist.clean : ℕ → Finset ℕ → Finset ℕ :=
+fun N s => {p ∈ s | ¬p ∣ 2 * N}
+def Twist.Cell.sample : Twist.Cell → ℕ → Finset ℕ :=
+fun F N => Twist.clean N F.primes
+structure Twist.Regular (F : Twist.Cell) (T H : ℝ) : Prop
+number of parameters: 3
+fields:
+  Twist.Regular.positive : 0 < F.degree
+  Twist.Regular.discriminant : 0 < F.disc
+  Twist.Regular.nonempty : 0 < F.size
+  Twist.Regular.upper : F.size ≤ F.degree
+  Twist.Regular.primes : Twist.InWindow F.primes (Real.exp T) H
+constructor:
+  Twist.Regular.mk {F : Twist.Cell} {T H : ℝ} (positive : 0 < F.degree) (discriminant : 0 < F.disc)
+    (nonempty : 0 < F.size) (upper : F.size ≤ F.degree) (primes : Twist.InWindow F.primes (Real.exp T) H) :
+    Twist.Regular F T H
+def Twist.SmoothR : Twist.Cell → (ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun F ψ T H K =>
+  ∀ (f : ℝ → ℝ) (c : ℝ),
+    Twist.Test ψ f c →
+      ∀ (x y : ℝ),
+        2 ≤ x →
+          Real.exp T ≤ x →
+            0 < y →
+              y ≤ x →
+                x + y ≤ Real.exp T + H →
+                  |Twist.weighted F.primes f x y / F.density - y * c| ≤
+                    K * √x * (Real.log (2 * ↑F.disc) + ↑F.degree * Real.log (x / y))
+def Twist.error : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun K L T Q => (20 * K + 5 + L) * Real.exp (T / 2) * T * Q
+def Twist.PrefixCounts : Finset ℕ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun s T H δ E => ∀ (h : ℝ), 0 ≤ h → h ≤ H → |Twist.logCount s (Real.exp T + h) - δ * h| ≤ δ * E
+structure Twist.Size (s : Finset ℕ) (T H δ : ℝ) : Prop
+number of parameters: 4
+fields:
+  Twist.Size.pos : s.Nonempty
+  Twist.Size.lower : δ * H ≤ ↑s.card * (4 * T)
+  Twist.Size.upper : ↑s.card * T ≤ 2 * δ * H
+constructor:
+  Twist.Size.mk {s : Finset ℕ} {T H δ : ℝ} (pos : s.Nonempty) (lower : δ * H ≤ ↑s.card * (4 * T))
+    (upper : ↑s.card * T ≤ 2 * δ * H) : Twist.Size s T H δ
+def Twist.avg.{u_1} : {α : Type u_1} → Finset α → (α → ℝ) → ℝ :=
+fun {α} s f => (∑ p ∈ s, f p) / ↑s.card
+def Twist.fibre : Finset ℕ → (ℕ → ℝ) → ℝ → Finset ℕ :=
+fun s χ e => {p ∈ s | χ p = e}
+structure Twist.Step (F M : Twist.Cell) (a : ℕ) : Prop
+number of parameters: 3
+fields:
+  Twist.Step.degree : M.degree ≤ 2 * F.degree
+  Twist.Step.disc : M.disc ≤ F.disc ^ 2 * (4 * a) ^ F.degree
+constructor:
+  Twist.Step.mk {F M : Twist.Cell} {a : ℕ} (degree : M.degree ≤ 2 * F.degree)
+    (disc : M.disc ≤ F.disc ^ 2 * (4 * a) ^ F.degree) : Twist.Step F M a
+structure Twist.Lift (F M : Twist.Cell) (N a : ℕ) (χ : ℕ → ℝ) (e : ℝ) : Prop
+number of parameters: 6
+fields:
+  Twist.Lift.degree : M.degree = 2 * F.degree
+  Twist.Lift.classSize : M.size = F.size
+  Twist.Lift.disc : M.disc ≤ F.disc ^ 2 * (4 * a) ^ F.degree
+  Twist.Lift.primes : M.sample N = Twist.fibre (F.sample N) χ e
+constructor:
+  Twist.Lift.mk {F M : Twist.Cell} {N a : ℕ} {χ : ℕ → ℝ} {e : ℝ} (degree : M.degree = 2 * F.degree)
+    (classSize : M.size = F.size) (disc : M.disc ≤ F.disc ^ 2 * (4 * a) ^ F.degree)
+    (primes : M.sample N = Twist.fibre (F.sample N) χ e) : Twist.Lift F M N a χ e
+structure Twist.Params : Type
+number of parameters: 0
+fields:
+  Twist.Params.kappa : ℝ
+  Twist.Params.lam : ℝ
+  Twist.Params.theta : ℝ
+  Twist.Params.B : ℝ
+  Twist.Params.K : ℝ
+  Twist.Params.hk : 0 ≤ self.kappa
+  Twist.Params.hl : 0 ≤ self.lam
+  Twist.Params.ht : 1 / 2 + self.lam < self.theta
+  Twist.Params.ht' : self.theta ≤ 1
+  Twist.Params.hb : 2 ≤ self.B
+  Twist.Params.hc : 1 ≤ self.K
+constructor:
+  Twist.Params.mk (kappa lam theta B K : ℝ) (hk : 0 ≤ kappa) (hl : 0 ≤ lam) (ht : 1 / 2 + lam < theta) (ht' : theta ≤ 1)
+    (hb : 2 ≤ B) (hc : 1 ≤ K) : Twist.Params
+def Twist.Params.sigma : Twist.Params → ℝ :=
+fun P => P.theta - 1 / 2 - P.lam
+def Twist.Params.d : Twist.Params → ℝ :=
+fun P => 2 + P.kappa
+def Twist.Params.level : Twist.Params → ℝ :=
+fun P => 1 + P.K + P.kappa
+def Twist.Params.scale : Twist.Params → ℝ → ℝ :=
+fun P T => Real.exp (P.lam * T + P.B * Real.log T)
+def Twist.Params.extra : Twist.Params → ℝ :=
+fun P => 6 * (5 + P.level) * P.K
+def Twist.Params.budget : Twist.Params → ℝ → ℝ :=
+fun P T => P.extra * P.scale T
+def Twist.Params.fee : Twist.Params → ℝ :=
+fun P => 20 * P.K + 5 + P.level
+def Twist.Params.width : Twist.Params → ℝ → ℝ :=
+fun P T => Twist.error P.K P.level T (P.budget T)
+def Twist.Params.bias : Twist.Params → ℝ → ℝ :=
+fun P T => 4 * P.fee * P.extra * Real.exp ((P.B + 1) * Real.log T - P.sigma * T)
+def Twist.Params.pivotCap : Twist.Params → ℝ :=
+fun P => 2 * (P.extra + P.lam + P.B)
+structure Twist.Window : Type
+number of parameters: 0
+fields:
+  Twist.Window.T : ℝ
+  Twist.Window.H : ℝ
+  Twist.Window.N : ℕ
+  Twist.Window.original : Twist.Cell
+  Twist.Window.chosen : Twist.Cell
+  Twist.Window.fields : Twist.Cell → Prop
+constructor:
+  Twist.Window.mk (T H : ℝ) (N : ℕ) (original chosen : Twist.Cell) (fields : Twist.Cell → Prop) : Twist.Window
+def Twist.Window.sample : Twist.Window → Finset ℕ :=
+fun w => w.chosen.sample w.N
+structure Twist.Window.Admissible (P : Twist.Params) (w : Twist.Window) : Prop
+number of parameters: 2
+fields:
+  Twist.Window.Admissible.time : 1 ≤ w.T
+  Twist.Window.Admissible.lower : Real.exp (P.theta * w.T) ≤ w.H
+  Twist.Window.Admissible.upper : w.H ≤ Real.exp w.T
+  Twist.Window.Admissible.conductor : 0 < w.N
+  Twist.Window.Admissible.level : ↑w.N ≤ P.K * Real.exp (P.kappa * w.T)
+  Twist.Window.Admissible.budget : w.original.cost w.T ≤ P.K * P.scale w.T
+  Twist.Window.Admissible.regular : Twist.Regular w.original w.T w.H
+  Twist.Window.Admissible.selected : Twist.Regular w.chosen w.T w.H
+  Twist.Window.Admissible.step : Twist.Step w.original w.chosen w.N
+  Twist.Window.Admissible.genuine : w.fields w.chosen
+constructor:
+  Twist.Window.Admissible.mk {P : Twist.Params} {w : Twist.Window} (time : 1 ≤ w.T)
+    (lower : Real.exp (P.theta * w.T) ≤ w.H) (upper : w.H ≤ Real.exp w.T) (conductor : 0 < w.N)
+    (level : ↑w.N ≤ P.K * Real.exp (P.kappa * w.T)) (budget : w.original.cost w.T ≤ P.K * P.scale w.T)
+    (regular : Twist.Regular w.original w.T w.H) (selected : Twist.Regular w.chosen w.T w.H)
+    (step : Twist.Step w.original w.chosen w.N) (genuine : w.fields w.chosen) : Twist.Window.Admissible P w
+def Twist.Window.Chebotarev : Twist.Params → Twist.Window → Prop :=
+fun P w => ∃ ψ, Twist.Cut ψ ∧ ∀ (M : Twist.Cell), w.fields M → Twist.SmoothR M ψ w.T w.H P.K
+def Twist.loss : ℝ → ℝ :=
+fun T => √(T * (1 + Real.log T))
+structure Twist.Binary (P : Finset ℕ) (W : Finset (Finset ℕ)) : Prop
+number of parameters: 2
+fields:
+  Twist.Binary.zero : ∅ ∈ W
+  Twist.Binary.support : ∀ J ∈ W, J ⊆ P
+  Twist.Binary.add : ∀ J ∈ W, ∀ K ∈ W, symmDiff J K ∈ W
+constructor:
+  Twist.Binary.mk {P : Finset ℕ} {W : Finset (Finset ℕ)} (zero : ∅ ∈ W) (support : ∀ J ∈ W, J ⊆ P)
+    (add : ∀ J ∈ W, ∀ K ∈ W, symmDiff J K ∈ W) : Twist.Binary P W
+def Twist.avoid : Finset (Finset ℕ) → ℕ → Finset (Finset ℕ) :=
+fun W i => {J ∈ W | i ∉ J}
+def Twist.word.{u_1} : {Ω : Type u_1} → (ℕ → Ω → ℝ) → Finset ℕ → Ω → ℝ :=
+fun {Ω} x J p => ∏ i ∈ J, x i p
+def Twist.score.{u_1} : {Ω : Type u_1} → Finset ℕ → (ℕ → ℝ) → (ℕ → Ω → ℝ) → Ω → ℝ :=
+fun {Ω} I b x p => ∑ i ∈ I, b i * x i p
+def Twist.Signed.{u_1} : {Ω : Type u_1} → Finset Ω → Finset ℕ → (ℕ → Ω → ℝ) → Prop :=
+fun {Ω} s I x => ∀ i ∈ I, ∀ p ∈ s, x i p = 1 ∨ x i p = -1
+def Twist.Mixed.{u_1} : {Ω : Type u_1} → Finset Ω → Finset ℕ → (ℕ → Ω → ℝ) → ℕ → ℝ → Prop :=
+fun {Ω} s I x m β => ∀ J ⊆ I, J ≠ ∅ → J.card ≤ m → |Twist.avg s (Twist.word x J)| ≤ β
+def Twist.star : ℕ → ℤ :=
+fun p => (-1) ^ ((p - 1) / 2) * ↑p
+def Twist.symbol : ℤ → ℕ → ℤ :=
+fun a p => if h : Nat.Prime p then legendreSym p a else 0
+def Twist.signAt : ℕ → ℕ → ℝ :=
+fun a p => ↑(Twist.symbol (↑a) p)
+def Twist.Window.Splits : Twist.Window → ℕ → (ℕ → ℝ) → Prop :=
+fun w a χ => ∀ (e : ℝ), e = 1 ∨ e = -1 → ∃ M, w.fields M ∧ Twist.Regular M w.T w.H ∧ Twist.Lift w.chosen M w.N a χ e
+def Twist.tent : ℝ → ℕ → ℝ :=
+fun u i => 1 - 2 * Real.log ↑i / u
+def Twist.taper : ℝ → ℕ → ℝ :=
+fun u i => Twist.tent u i / ↑i
+def Twist.primes : ℝ → Finset ℕ :=
+fun u => {i ∈ Finset.range (⌊Real.exp u⌋₊ + 1) | Nat.Prime i ∧ 5 ≤ i}
+def Twist.good : ℕ → ℝ → Finset ℕ :=
+fun N u => {i ∈ Twist.primes u | ¬i ∣ N}
+def Twist.bad : ℕ → ℝ → Finset ℕ :=
+fun N u => {i ∈ Twist.primes u | i ∣ N}
+structure Twist.Curve : Type
+number of parameters: 0
+fields:
+  Twist.Curve.level : ℕ → ℕ
+  Twist.Curve.trace : ℕ → ℝ
+  Twist.Curve.first : ℕ → ℕ → ℝ
+  Twist.Curve.second : ℕ → ℕ → ℝ
+  Twist.Curve.rank : ℕ → ℕ
+  Twist.Curve.algebraic : ℕ → ℕ
+  Twist.Curve.finiteSha : ℕ → Prop
+  Twist.Curve.baseRoot : ℤ
+  Twist.Curve.root : ℕ → ℤ
+constructor:
+  Twist.Curve.mk (level : ℕ → ℕ) (trace : ℕ → ℝ) (first second : ℕ → ℕ → ℝ) (rank algebraic : ℕ → ℕ)
+    (finiteSha : ℕ → Prop) (baseRoot : ℤ) (root : ℕ → ℤ) : Twist.Curve
+structure Twist.Local (w : Twist.Window) (E : Twist.Curve) : Prop
+number of parameters: 2
+fields:
+  Twist.Local.conductor : ∀ p ∈ w.sample, E.level p = w.N * p ^ 2
+  Twist.Local.hasse : ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → |E.trace i| ≤ 2
+  Twist.Local.twist : ∀ p ∈ w.sample,
+      ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → i ≠ p → E.first i p = ↑(Twist.symbol (Twist.star p) i) * E.trace i
+  Twist.Local.square : ∀ p ∈ w.sample,
+      ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → i ≠ p → E.second i p = E.first i p ^ 2 - 2
+  Twist.Local.bad : ∀ p ∈ w.sample, ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → i ∣ w.N → |E.first i p| ≤ 2 ∧ |E.second i p| ≤ 2
+constructor:
+  Twist.Local.mk {w : Twist.Window} {E : Twist.Curve} (conductor : ∀ p ∈ w.sample, E.level p = w.N * p ^ 2)
+    (hasse : ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → |E.trace i| ≤ 2)
+    (twist :
+      ∀ p ∈ w.sample,
+        ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → i ≠ p → E.first i p = ↑(Twist.symbol (Twist.star p) i) * E.trace i)
+    (square : ∀ p ∈ w.sample, ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → ¬i ∣ w.N → i ≠ p → E.second i p = E.first i p ^ 2 - 2)
+    (bad : ∀ p ∈ w.sample, ∀ (i : ℕ), Nat.Prime i → 5 ≤ i → i ∣ w.N → |E.first i p| ≤ 2 ∧ |E.second i p| ≤ 2) :
+    Twist.Local w E
+def Twist.edgeWeight : ℝ → ℕ → ℝ :=
+fun u i => (1 - Real.log ↑i / u) * (Real.log ↑i / √↑i)
+def Twist.coeff : Twist.Curve → ℝ → ℕ → ℝ :=
+fun E u i => E.trace i * Twist.edgeWeight u i
+def Twist.sqWeight : ℝ → ℕ → ℝ :=
+fun u i => Real.log ↑i * Twist.taper u i
+def Twist.U : Twist.Curve → ℕ → ℝ :=
+fun E i => E.trace i ^ 2 - 1
+def Twist.squares : Twist.Window → Twist.Curve → ℝ → ℝ :=
+fun w E u => ∑ i ∈ Twist.good w.N (u / 2), (1 - Twist.U E i) * Twist.sqWeight u i
+def Twist.Explicit : Twist.Params → Twist.Window → Twist.Curve → Prop :=
+fun P w E =>
+  ∀ p ∈ w.sample,
+    ∀ (u : ℝ),
+      1 ≤ u →
+        u < w.T →
+          ↑(E.rank p) * u ≤
+            Real.log ↑(E.level p) - 2 * ∑ i ∈ Twist.primes u, E.first i p * Twist.edgeWeight u i -
+                2 * ∑ i ∈ Twist.primes (u / 2), E.second i p * Twist.sqWeight u i +
+              P.K
+def Twist.allGood : ℕ → ℝ → Finset ℕ :=
+fun N v => {i ∈ Finset.range (⌊v⌋₊ + 1) | Nat.Prime i ∧ ¬i ∣ N}
+def Twist.symSum : Twist.Window → Twist.Curve → ℝ → ℝ :=
+fun w E v => ∑ i ∈ Twist.allGood w.N v, Twist.U E i * Real.log ↑i
+def Twist.Symmetric : Twist.Params → Twist.Window → Twist.Curve → Prop :=
+fun P w E => ∀ (v : ℝ), 2 ≤ v → |Twist.symSum w E v| ≤ P.K * √v * Real.log (2 * ↑w.N * v) ^ 2
+structure Twist.RootLaw (w : Twist.Window) (E : Twist.Curve) : Prop
+number of parameters: 2
+fields:
+  Twist.RootLaw.formula : ∀ p ∈ w.sample, E.root p = E.baseRoot * ((-1) ^ ((p - 1) / 2) * Twist.symbol (↑w.N) p)
+  Twist.RootLaw.equation : ∀ p ∈ w.sample, (-1) ^ E.rank p = E.root p
+constructor:
+  Twist.RootLaw.mk {w : Twist.Window} {E : Twist.Curve}
+    (formula : ∀ p ∈ w.sample, E.root p = E.baseRoot * ((-1) ^ ((p - 1) / 2) * Twist.symbol (↑w.N) p))
+    (equation : ∀ p ∈ w.sample, (-1) ^ E.rank p = E.root p) : Twist.RootLaw w E
+def Twist.Force : Twist.Window → Twist.Curve → ℤ → Prop :=
+fun w E e => ∀ p ∈ w.sample, E.baseRoot * Twist.symbol (-↑w.N) p = e
+def Twist.WeakBSD : Twist.Window → Twist.Curve → Prop :=
+fun w E => ∀ p ∈ w.sample, E.algebraic p = E.rank p
+def Twist.GZK : Twist.Window → Twist.Curve → Prop :=
+fun w E => ∀ p ∈ w.sample, E.rank p = 1 → E.algebraic p = 1 ∧ E.finiteSha p
+def Twist.splitAt : ℝ → ℝ :=
+fun T => T ^ 10
+def Twist.early : Twist.Window → ℝ → Finset ℕ :=
+fun w u => {i ∈ Twist.good w.N (u / 2) | ↑i ≤ Twist.splitAt w.T}
+def Twist.late : Twist.Window → ℝ → Finset ℕ :=
+fun w u => {i ∈ Twist.good w.N (u / 2) | ¬↑i ≤ Twist.splitAt w.T}
+def Twist.Params.symCost : Twist.Params → ℝ :=
+fun P => P.K * (P.level + 1) ^ 2
+def Twist.rad : ℕ → Finset ℕ → ℝ :=
+fun i J => if i ∈ J then -1 else 1
+def Twist.mixedMoment.{u_1} : {Ω : Type u_1} → Finset Ω → Finset ℕ → (ℕ → ℝ) → (ℕ → Ω → ℝ) → Finset ℕ → ℕ → ℝ :=
+fun {Ω} s I b x J j => Twist.avg s fun p => Twist.word x J p * Twist.score I b x p ^ j
+def Twist.walk : Finset ℕ → (ℕ → ℝ) → Finset ℕ → ℕ → ℝ :=
+fun I b => Twist.mixedMoment I.powerset I (fun i => |b i|) Twist.rad
+def Twist.mass : Finset ℕ → (ℕ → ℝ) → ℝ :=
+fun I b => ∑ i ∈ I, |b i|
+def Twist.variance : Finset ℕ → (ℕ → ℝ) → ℝ :=
+fun I b => ∑ i ∈ I, b i ^ 2
+def Twist.pairings : ℕ → ℝ :=
+fun k => ∏ j ∈ Finset.range k, (2 * ↑j + 1)
+def Twist.number : Finset ℕ → ℕ :=
+fun J => ∏ i ∈ J, i
+def Twist.HasRoot : (K : Type) → [Field K] → ℕ → Prop :=
+fun K [Field K] m => ∃ x, x ^ 2 = ↑m
+def Twist.relations : (K : Type) → [Field K] → Finset ℕ → Finset (Finset ℕ) :=
+fun K [Field K] P => {J ∈ P.powerset | Twist.HasRoot K (Twist.number J)}
+structure Twist.Signs {G : Type} [Group G] (W : Finset (Finset ℕ)) (χ : Finset ℕ → G → ℝ) : Prop
+number of parameters: 4
+fields:
+  Twist.Signs.neutral : ∀ (g : G), χ ∅ g = 1
+  Twist.Signs.unit : ∀ J ∈ W, χ J 1 = 1
+  Twist.Signs.compose : ∀ J ∈ W, ∀ (a b : G), χ J (a * b) = χ J a * χ J b
+  Twist.Signs.product : ∀ J ∈ W, ∀ K ∈ W, ∀ (a : G), χ (symmDiff J K) a = χ J a * χ K a
+  Twist.Signs.moves : ∀ J ∈ W, J ≠ ∅ → ∃ a, χ J a = -1
+constructor:
+  Twist.Signs.mk {G : Type} [Group G] {W : Finset (Finset ℕ)} {χ : Finset ℕ → G → ℝ} (neutral : ∀ (g : G), χ ∅ g = 1)
+    (unit : ∀ J ∈ W, χ J 1 = 1) (compose : ∀ J ∈ W, ∀ (a b : G), χ J (a * b) = χ J a * χ J b)
+    (product : ∀ J ∈ W, ∀ K ∈ W, ∀ (a : G), χ (symmDiff J K) a = χ J a * χ K a)
+    (moves : ∀ J ∈ W, J ≠ ∅ → ∃ a, χ J a = -1) : Twist.Signs W χ
+def Twist.RadicalAction : Finset (Finset ℕ) → ℕ → Prop :=
+fun W n => ∃ G x x_1 χ, Fintype.card G = n ∧ Twist.Signs W χ
+def Twist.action : {K : Type} → [inst : Field K] → [inst_1 : CharZero K] → Finset ℕ → (K ≃ₐ[ℚ] K) → ℤ :=
+fun {K} [Field K] [CharZero K] J g => if ∃ y, y ^ 2 = ↑(Twist.number J) ∧ g y = y then 1 else -1
+def Twist.bits : (P : Finset ℕ) → Finset ℕ → { x // x ∈ P } → ZMod 2 :=
+fun P J i => if ↑i ∈ J then 1 else 0
+def Twist.Binary.space : {P : Finset ℕ} →
+  {W : Finset (Finset ℕ)} → Twist.Binary P W → Submodule (ZMod 2) ({ x // x ∈ P } → ZMod 2) :=
+fun {P} {W} hb => { carrier := {v | ∃ J ∈ W, Twist.bits P J = v}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def Twist.QuadraticLifts : Twist.Window → Prop :=
+fun w =>
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : FiniteDimensional ℚ K) (_ : IsGalois ℚ K),
+      Module.finrank ℚ K = w.chosen.degree ∧
+        ∀ (a : ℕ), 0 < a → ↑a ≤ Real.exp w.T → ¬Twist.HasRoot K a → w.Splits a (Twist.signAt a)
+structure Twist.Selected (P : Twist.Params) (w : Twist.Window) (u : ℝ) (D : Finset ℕ) : Prop
+number of parameters: 4
+fields:
+  Twist.Selected.subset : D ⊆ Twist.good w.N u
+  Twist.Selected.card : ↑D.card ≤ P.pivotCap * w.T
+  Twist.Selected.estimates : ∀ (m : ℕ),
+      ↑m * u ≤ w.T → Twist.Mixed w.sample (Twist.good w.N u \ D) Twist.signAt m (P.bias w.T)
+constructor:
+  Twist.Selected.mk {P : Twist.Params} {w : Twist.Window} {u : ℝ} {D : Finset ℕ} (subset : D ⊆ Twist.good w.N u)
+    (card : ↑D.card ≤ P.pivotCap * w.T)
+    (estimates : ∀ (m : ℕ), ↑m * u ≤ w.T → Twist.Mixed w.sample (Twist.good w.N u \ D) Twist.signAt m (P.bias w.T)) :
+    Twist.Selected P w u D
+def Twist.Common : Twist.Params → Twist.Window → ℝ → Finset ℕ → Prop :=
+fun P w u D =>
+  ∀ I ⊆ Twist.good w.N u \ D,
+    ∀ (v : ℝ),
+      0 ≤ v → I ⊆ Twist.good w.N v → ∀ (m : ℕ), ↑m * v ≤ w.T → Twist.Mixed w.sample I Twist.signAt m (P.bias w.T)
+def Twist.BadCost : ℕ → ℝ → Prop :=
+fun N A => ∀ (s : Finset ℕ), (∀ i ∈ s, Nat.Prime i ∧ i ∣ N) → ∑ i ∈ s, Real.log ↑i / √↑i ≤ A
+def Twist.Params.localCost : Twist.Params → ℝ :=
+fun P => 2 * P.K + 2 + 200 * (1 + P.level) + 104 * P.pivotCap
+def Twist.Params.rough : Twist.Params → ℝ :=
+fun P => P.localCost + 48
+def Twist.retained : Twist.Window → ℝ → Finset ℕ → Finset ℕ :=
+fun w u D => Twist.good w.N u \ D
+def Twist.linearScore : Twist.Window → Twist.Curve → ℝ → Finset ℕ → ℕ → ℝ :=
+fun w E u D => Twist.score (Twist.retained w u D) (Twist.coeff E u) Twist.signAt
+def Twist.Params.fine : Twist.Params → ℝ :=
+fun P => P.localCost + 84 + 8 * P.symCost
+def Twist.rankMean : Twist.Window → Twist.Curve → ℝ :=
+fun w E => Twist.avg w.sample fun p => ↑(E.rank p)
+structure Twist.Core (P : Twist.Params) (w : Twist.Window) (E : Twist.Curve) : Prop
+number of parameters: 3
+fields:
+  Twist.Core.data : Twist.Window.Admissible P w
+  Twist.Core.smooth : Twist.Window.Chebotarev P w
+  Twist.Core.lifts : Twist.QuadraticLifts w
+  Twist.Core.localData : Twist.Local w E
+  Twist.Core.formula : Twist.Explicit P w E
+constructor:
+  Twist.Core.mk {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} (data : Twist.Window.Admissible P w)
+    (smooth : Twist.Window.Chebotarev P w) (lifts : Twist.QuadraticLifts w) (localData : Twist.Local w E)
+    (formula : Twist.Explicit P w E) : Twist.Core P w E
+def Twist.smallPrimes : ℝ → Finset ℕ :=
+fun y => Finset.filter Nat.Prime (Finset.range (⌊y⌋₊ + 1))
+def Twist.Band.indices : ℝ → Finset ℕ :=
+fun L => Finset.range (⌊L⌋₊ + 1)
+def Twist.Band.index : ℝ → ℝ → ℕ → ℕ :=
+fun u L p => ⌊(1 - Real.log ↑p / u) * L⌋₊
+def Twist.Band.part : Finset ℕ → ℝ → ℝ → ℕ → Finset ℕ :=
+fun I u L j => {p ∈ I | Twist.Band.index u L p = j}
+def Twist.Band.top : ℝ → ℝ → ℕ → ℝ :=
+fun u L j => u * (1 - ↑j / L)
+def Twist.Params.exponent : Twist.Params → ℝ :=
+fun P => P.sigma / P.d
+structure Twist.Choice (P : Twist.Params) (b : ℝ) : Type
+number of parameters: 2
+fields:
+  Twist.Choice.A : ℝ
+  Twist.Choice.slope : ℝ
+  Twist.Choice.target : 0 < b
+  Twist.Choice.support : P.d < self.A
+  Twist.Choice.margin : b < self.slope
+  Twist.Choice.room : self.slope * self.A < P.sigma
+constructor:
+  Twist.Choice.mk {P : Twist.Params} {b : ℝ} (A slope : ℝ) (target : 0 < b) (support : P.d < A) (margin : b < slope)
+    (room : slope * A < P.sigma) : Twist.Choice P b
+def Twist.Choice.gap : {P : Twist.Params} → {b : ℝ} → Twist.Choice P b → ℝ :=
+fun {P} {b} a => (a.A - P.d) / 4
+def Twist.Choice.moment : {P : Twist.Params} → {b : ℝ} → Twist.Choice P b → ℝ → ℕ :=
+fun {P} {b} a R => ⌊a.slope * R⌋₊
+def Twist.Choice.length : {P : Twist.Params} → {b : ℝ} → Twist.Choice P b → ℝ → ℝ → ℝ :=
+fun {P} {b} a R T => a.A * T / R
+def Twist.Choice.majorant : {P : Twist.Params} → {b : ℝ} → Twist.Choice P b → ℝ :=
+fun {P} {b} a => (32 * a.A ^ 2 + 48 ^ 2) / a.gap ^ 2
+def Twist.Band.width : Twist.Params → ℝ → ℝ → ℝ → ℝ :=
+fun P T R L => (P.d + 4 / L) * T / R
+def Twist.Band.order : Twist.Params → ℝ → ℝ → ℕ → ℕ :=
+fun P R L j => ⌊P.exponent * R * (1 + (↑j - 4) / L)⌋₊
+def Twist.Band.base : Twist.Params → ℝ :=
+fun P => 40000 * (P.d + 4) ^ 2
+def Twist.Band.ratio : Twist.Params → ℝ → ℝ → ℕ → ℝ :=
+fun P R L j => Twist.Band.base P * (↑j + 1) ^ 6 / (R * L)
+structure Twist.Band.Regime (P : Twist.Params) (T R L : ℝ) : Prop
+number of parameters: 4
+fields:
+  Twist.Band.Regime.large : 8 ≤ L
+  Twist.Band.Regime.logs : Real.log R = L
+  Twist.Band.Regime.cube : L ^ 3 ≤ R
+  Twist.Band.Regime.fit : (P.d + 4) * L ≤ R
+  Twist.Band.Regime.rt : R ≤ T
+  Twist.Band.Regime.short : R * L ≤ P.d * T
+  Twist.Band.Regime.error : P.rough * Twist.loss T ≤ T / L
+  Twist.Band.Regime.decay : P.bias T * Real.exp (P.sigma * (1 - 1 / L) * T) ≤ 1
+constructor:
+  Twist.Band.Regime.mk {P : Twist.Params} {T R L : ℝ} (large : 8 ≤ L) (logs : Real.log R = L) (cube : L ^ 3 ≤ R)
+    (fit : (P.d + 4) * L ≤ R) (rt : R ≤ T) (short : R * L ≤ P.d * T) (error : P.rough * Twist.loss T ≤ T / L)
+    (decay : P.bias T * Real.exp (P.sigma * (1 - 1 / L) * T) ≤ 1) : Twist.Band.Regime P T R L
+def Twist.Band.expense : Twist.Params → ℝ :=
+fun P => 4 * P.fee * P.extra + P.B + 1
+def Twist.flag : Prop → ℝ :=
+fun P => if P then 1 else 0
+def Twist.prob : Finset ℕ → (ℕ → Prop) → ℝ :=
+fun s P => Twist.avg s fun p => Twist.flag (P p)
+def Twist.Band.piece : Twist.Window → Twist.Curve → ℝ → ℝ → Finset ℕ → ℕ → ℕ → ℝ :=
+fun w E u L D j => Twist.score (Twist.Band.part (Twist.retained w u D) u L j) (Twist.coeff E u) Twist.signAt
+def Twist.Band.threshold : ℝ → ℝ → ℕ → ℝ :=
+fun T L j => T / (4 * L * (↑j + 1) ^ 2)
+def Twist.tail : Finset ℕ → (ℕ → ℕ) → ℝ → ℝ :=
+fun s r R => Twist.prob s fun p => R ≤ ↑(r p)
+def Twist.Band.bound : Twist.Params → ℝ → ℝ → ℕ → ℝ :=
+fun P R L j => 2 * Twist.Band.ratio P R L j ^ Twist.Band.order P R L j
+def Twist.Band.charge : Twist.Params → ℝ :=
+fun P => P.exponent * (2 * Real.log (Twist.Band.base P) + 12 * Real.log 12 + 8) + 2
+def Twist.Band.edge : Twist.Params → ℝ → ℝ → ℝ :=
+fun P K R => Real.exp (K * R - P.exponent * R * (Real.log R + Real.log (Real.log R)))
+def Twist.lengthAt : ℝ → ℝ :=
+fun T => 2 * Real.log T - 2 * Real.log (Real.log T)
+def Twist.decay : ℝ → ℝ → ℝ :=
+fun b R => Real.exp (-b * (R * Real.log R))
+def Twist.delta : (ℕ → ℝ) → ℕ → ℝ :=
+fun g x =>
+  match x with
+  | 0 => g 0
+  | n.succ => g (n + 1) - g n
+def Twist.rankWeight : ℝ → ℕ → ℝ :=
+fun c j => Real.exp (c * ↑j * Real.log (2 + ↑j))
+def Twist.exponentialMean : Finset ℕ → (ℕ → ℕ) → ℝ → ℝ :=
+fun s r c => Twist.avg s fun p => Twist.rankWeight c (r p)
+def Twist.Band.weight : Twist.Params → ℝ → ℝ → ℝ → ℝ :=
+fun P c A x => Real.exp (P.exponent * x * Real.log (2 + x) + c * x * Real.log (Real.log (3 + x)) + A * x)
+def Twist.Band.Saving : Twist.Params → ℝ → ℝ → ℝ → Prop :=
+fun P K c A =>
+  ∀ᶠ (x : ℝ) in Filter.atTop, K + A + (P.exponent + c) * Real.log 2 + 1 ≤ (P.exponent - c) * Real.log (Real.log x)
+def Twist.Turan.Positive : (ℝ → ℝ) → Prop :=
+fun g => ∀ (ι : Type) (s : Finset ι) (x a : ι → ℝ), 0 ≤ ∑ i ∈ s, ∑ j ∈ s, a i * a j * g (x i - x j)
+structure Twist.Turan.TestFunction (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Twist.Turan.TestFunction.regular : Continuous g
+  Twist.Turan.TestFunction.symmetric : ∀ (x : ℝ), g (-x) = g x
+  Twist.Turan.TestFunction.at_zero : g 0 = 1
+  Twist.Turan.TestFunction.edge : ∀ (x : ℝ), 1 ≤ |x| → g x = 0
+  Twist.Turan.TestFunction.positive : Twist.Turan.Positive g
+constructor:
+  Twist.Turan.TestFunction.mk {g : ℝ → ℝ} (regular : Continuous g) (symmetric : ∀ (x : ℝ), g (-x) = g x)
+    (at_zero : g 0 = 1) (edge : ∀ (x : ℝ), 1 ≤ |x| → g x = 0) (positive : Twist.Turan.Positive g) :
+    Twist.Turan.TestFunction g
+def Twist.Turan.triangle : ℝ → ℝ :=
+fun x => max (1 - |x|) 0
+def Twist.Turan.segment : ℝ → ℝ → ℝ :=
+fun x => (Set.Ioc x (x + 1)).indicator fun x => 1
+def Twist.Params.share : Twist.Params → ℝ :=
+fun P => 5 / 4 - P.d / (4 * P.sigma)
+def Twist.densityWeight : ℝ → ℝ :=
+fun v => v⁻¹ / Real.log v ^ 2
+def Twist.removeLog : ℝ → ℝ → (ℝ → ℝ) → ℝ :=
+fun X Y A => A Y * (Real.log Y)⁻¹ + ∫ (v : ℝ) in X..Y, A v * Twist.densityWeight v
+def Twist.affine : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun X δ b v => δ * (v - X) + b
+def Twist.increment : ℕ → ℝ → ℝ :=
+fun p => (Set.Ici ↑p).indicator fun v => Real.log ↑p * Twist.densityWeight v
+def Twist.primeStep : ℕ → ℝ → ℝ :=
+fun p => (Set.Ici (Real.log ↑p)).indicator fun x => Real.log ↑p / ↑p
+def Twist.primeStairs : ℝ → ℝ → ℝ :=
+fun u => ∑ p ∈ Twist.smallPrimes (Real.exp (u / 2)), Twist.primeStep p
+def Twist.Precise.length : Twist.Params → ℝ → ℝ :=
+fun P T => 2 * P.sigma * T - 2 * (P.B + 3) * Real.log T
+def Twist.Precise.coordinates : Twist.Window → ℝ :=
+fun w => 1 + 2 * Real.log ↑w.chosen.degree
+def Twist.Precise.noise : Twist.Window → ℝ :=
+fun w => 1 + Real.log w.T + √(1 + Real.log ↑w.N) + Twist.loss (Twist.Precise.coordinates w)
+def Twist.Precise.fixedCost : Twist.Params → ℝ :=
+fun P => 2 * P.K + 500 + 8 * P.symCost
+def Twist.Precise.constant : Twist.Params → ℝ :=
+fun P => (Twist.Precise.fixedCost P + 96 + P.d / (2 * P.sigma) * (2 * (P.B + 3))) / P.sigma
+def Twist.Precise.smallFactor : Twist.Params → ℝ :=
+fun P => 2 + P.K + 2 * P.extra + 2 * P.B
+def Twist.clSet.{u_1} : {G : Type u_1} → [Group G] → G → Set G :=
+fun {G} [Group G] c => {g | IsConj c g}
+structure Twist.Represents.{u_1} {G : Type u_1} [Group G] (F : Twist.Cell) (c : G) (f : ℕ → G) (T H : ℝ) : Prop
+number of parameters: 7
+fields:
+  Twist.Represents.degree : F.degree = Nat.card G
+  Twist.Represents.size : F.size = (Twist.clSet c).ncard
+  Twist.Represents.disc : 0 < F.disc
+  Twist.Represents.primes : ∀ (p : ℕ),
+      p ∈ F.primes ↔ Nat.Prime p ∧ Real.exp T < ↑p ∧ ↑p ≤ Real.exp T + H ∧ ¬p ∣ F.disc ∧ IsConj c (f p)
+constructor:
+  Twist.Represents.mk.{u_1} {G : Type u_1} [Group G] {F : Twist.Cell} {c : G} {f : ℕ → G} {T H : ℝ}
+    (degree : F.degree = Nat.card G) (size : F.size = (Twist.clSet c).ncard) (disc : 0 < F.disc)
+    (primes :
+      ∀ (p : ℕ), p ∈ F.primes ↔ Nat.Prime p ∧ Real.exp T < ↑p ∧ ↑p ≤ Real.exp T + H ∧ ¬p ∣ F.disc ∧ IsConj c (f p)) :
+    Twist.Represents F c f T H
+structure Twist.RelativeDisc (F M : Twist.Cell) (a : ℕ) : Prop
+number of parameters: 3
+fields:
+  Twist.RelativeDisc.below : F.disc ∣ M.disc
+  Twist.RelativeDisc.above : M.disc ∣ F.disc ^ 2 * (4 * a) ^ F.degree
+constructor:
+  Twist.RelativeDisc.mk {F M : Twist.Cell} {a : ℕ} (below : F.disc ∣ M.disc)
+    (above : M.disc ∣ F.disc ^ 2 * (4 * a) ^ F.degree) : Twist.RelativeDisc F M a
+def Twist.Composita : Twist.Window → Prop :=
+fun w =>
+  ∃ K x,
+    ∃ (x_1 : CharZero K) (_ : FiniteDimensional ℚ K) (_ : IsGalois ℚ K),
+      ∃ c f,
+        Twist.Represents w.chosen c f w.T w.H ∧
+          ∀ (a : ℕ),
+            0 < a →
+              ↑a ≤ Real.exp w.T →
+                ¬Twist.HasRoot K a →
+                  ∃ g,
+                    (∀ p ∈ w.sample, ↑(g p) = Twist.symbol (↑a) p) ∧
+                      ∀ (e : ℤˣ),
+                        ∃ M,
+                          w.fields M ∧
+                            Twist.RelativeDisc w.chosen M a ∧ Twist.Represents M (c, e) (fun p => (f p, g p)) w.T w.H
+def Twist.rootSample : Twist.Cell → ℕ → Twist.Curve → ℤ → Finset ℕ :=
+fun F N E s => {p ∈ F.sample N | E.baseRoot * Twist.symbol (-↑N) p = s}
+structure Twist.Restriction (w : Twist.Window) (E : Twist.Curve) (s : ℤ) : Prop
+number of parameters: 3
+fields:
+  Twist.Restriction.step : Twist.Step w.original w.chosen w.N
+  Twist.Restriction.sample : w.sample = Twist.rootSample w.original w.N E s
+constructor:
+  Twist.Restriction.mk {w : Twist.Window} {E : Twist.Curve} {s : ℤ} (step : Twist.Step w.original w.chosen w.N)
+    (sample : w.sample = Twist.rootSample w.original w.N E s) : Twist.Restriction w E s
+def Twist.transition : ℝ → ℝ :=
+fun x => (3 / 2 - 4 * x).smoothTransition
+def Twist.SmoothEstimate : Twist.Window → ((ℝ → ℝ) → ℝ) → Prop :=
+fun w A =>
+  ∀ (F : Twist.Cell),
+    w.fields F →
+      ∀ (f : ℝ → ℝ),
+        (∀ (n : ℕ), ContDiff ℝ (↑n) f) →
+          HasCompactSupport f →
+            tsupport f ⊆ Set.Ioo 0 1 →
+              ∀ (x η : ℝ),
+                2 ≤ x →
+                  0 < η →
+                    η ≤ 1 →
+                      Real.exp w.T ≤ x →
+                        x + η * x ≤ Real.exp w.T + w.H →
+                          |Twist.weighted F.primes f x (η * x) / F.density - η * x * ∫ (t : ℝ) in 0..1, f t| ≤
+                            A f * √x * (Real.log (2 * ↑F.disc) + ↑F.degree * Real.log (1 / η))
+def Twist.testCost : ((ℝ → ℝ) → ℝ) → ℝ :=
+fun A =>
+  max (A (Twist.middle Twist.transition)) (max (A (Twist.bump Twist.transition)) (A (Twist.mirror Twist.transition)))
+def Twist.CorollaryR : Twist.Params → Twist.Window → Prop :=
+fun P w => ∃ A, Twist.SmoothEstimate w A ∧ Twist.testCost A ≤ P.K
+def Twist.Request : Twist.Window → Twist.Curve → Option ℤ → Prop :=
+fun w E x =>
+  match x with
+  | none => w.chosen = w.original
+  | some s => Twist.Restriction w E s
+structure Twist.Data (P : Twist.Params) (X : ℝ) (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ) : Prop
+number of parameters: 5
+fields:
+  Twist.Data.time : w.T = Real.log X
+  Twist.Data.level : ↑w.N ≤ P.K * X ^ P.kappa
+  Twist.Data.positive : 0 < w.N
+  Twist.Data.degree : Real.log (2 * ↑w.original.disc) + ↑w.original.degree * Real.log X ≤
+      P.K * (X ^ P.lam * Real.log X ^ P.B)
+  Twist.Data.window : X ^ P.theta ≤ w.H ∧ w.H ≤ X
+  Twist.Data.base : ∃ G x, ∃ (_ : Finite G), ∃ c f, Twist.Represents w.original c f w.T w.H
+  Twist.Data.choice : Twist.Request w E s
+  Twist.Data.genuine : w.fields w.chosen
+  Twist.Data.field : Twist.Composita w
+  Twist.Data.smooth : Twist.CorollaryR P w
+  Twist.Data.localData : Twist.Local w E
+  Twist.Data.formula : Twist.Explicit P w E
+constructor:
+  Twist.Data.mk {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ} (time : w.T = Real.log X)
+    (level : ↑w.N ≤ P.K * X ^ P.kappa) (positive : 0 < w.N)
+    (degree : Real.log (2 * ↑w.original.disc) + ↑w.original.degree * Real.log X ≤ P.K * (X ^ P.lam * Real.log X ^ P.B))
+    (window : X ^ P.theta ≤ w.H ∧ w.H ≤ X)
+    (base : ∃ G x, ∃ (_ : Finite G), ∃ c f, Twist.Represents w.original c f w.T w.H) (choice : Twist.Request w E s)
+    (genuine : w.fields w.chosen) (field : Twist.Composita w) (smooth : Twist.CorollaryR P w)
+    (localData : Twist.Local w E) (formula : Twist.Explicit P w E) : Twist.Data P X w E s
+Twist.abel {s : Finset ℕ} {a b : ℕ → ℝ} {f : ℝ → ℝ} {l U : ℝ} (hm : ∀ i ∈ s, ∀ j ∈ s, i ≤ j → b j ≤ b i)
+  (hw : ∀ i ∈ s, l ≤ b i ∧ b i ≤ U) (hlo : 0 ≤ l) (hi : l ≤ U) (hf : ∀ (x y : ℝ), 0 ≤ x → x ≤ y → f x ≤ f y)
+  (h : ∀ i ∈ s, ∀ (v : ℝ), 0 ≤ v → v ≤ b i → |Twist.prefixSum s a i| * (b i - v) ≤ f (b i) - f v) :
+  |∑ i ∈ s, a i * (b i - l)| ≤ f U - f l
+Twist.abel_constant {s : Finset ℕ} {a b : ℕ → ℝ} {K U : ℝ} (hK : 0 ≤ K) (hU : 0 ≤ U)
+  (hm : ∀ i ∈ s, ∀ j ∈ s, i ≤ j → b j ≤ b i) (hw : ∀ i ∈ s, 0 ≤ b i ∧ b i ≤ U)
+  (h : ∀ i ∈ s, |Twist.prefixSum s a i| ≤ K) : |∑ i ∈ s, a i * b i| ≤ K * U
+Twist.logTwoLower : 1 / 2 ≤ Real.log 2
+Twist.logTwoUpper : Real.log 2 ≤ 1
+Twist.primeLeLog {S : Finset ℕ} (hp : ∀ p ∈ S, Nat.Prime p) {D : ℕ} (hD : 0 < D) (hprod : ∏ p ∈ S, p ∣ D) :
+  ∑ p ∈ S, Real.log ↑p ≤ Real.log ↑D
+Twist.chebyshev {S : Finset ℕ} {z : ℝ} (hz : 0 ≤ z) (hp : ∀ p ∈ S, Nat.Prime p ∧ ↑p ≤ z) : ∑ p ∈ S, Real.log ↑p ≤ 3 * z
+Twist.logPrime {p : ℕ} (hp : Nat.Prime p) : 0 ≤ Real.log ↑p
+Twist.halfRange {S : Finset ℕ} {z : ℝ} (hz : 1 ≤ z) (hp : ∀ p ∈ S, Nat.Prime p ∧ z / 2 < ↑p ∧ ↑p ≤ z) :
+  ∑ p ∈ S, Real.log ↑p / ↑p ≤ 6 ∧ ∑ p ∈ S, Real.log ↑p / √↑p ≤ 6 * √z
+Twist.initial_sum (s : Finset ℕ) (ψ : ℝ → ℝ) (X h : ℝ) (hh : 0 < h) :
+  Twist.smoothed s ψ X h h = Twist.weighted s (Twist.middle ψ) X h
+Twist.halve_sum (s : Finset ℕ) (ψ : ℝ → ℝ) (X h y : ℝ) (hy : 0 < y) :
+  Twist.smoothed s ψ X h (y / 2) =
+    Twist.smoothed s ψ X h y + Twist.weighted s (Twist.bump ψ) X y + Twist.weighted s (Twist.mirror ψ) (X + h - y) y
+Twist.SmoothBound.telescope {s : Finset ℕ} {ψ : ℝ → ℝ} {X H δ E h : ℝ} (b : Twist.SmoothBound s ψ X H δ E) (hh : h ≤ H)
+  (j : ℕ) (hj : 1 ≤ h / 2 ^ j) : |Twist.smoothed s ψ X h (h / 2 ^ j) - δ * (h - h / 2 ^ j / 2)| ≤ (1 + 2 * ↑j) * E
+Twist.dyadic_index {X h : ℝ} (hh : 1 ≤ h) (hhX : h ≤ X) :
+  ∃ j, 1 ≤ h / 2 ^ j ∧ h / 2 ^ j < 2 ∧ h / 2 ^ j ≤ h ∧ ↑j ≤ 2 * Real.log X
+Twist.InWindow.sub {s : Finset ℕ} {X H : ℝ} {r : Finset ℕ} (hs : Twist.InWindow s X H) (hr : r ⊆ s) :
+  Twist.InWindow r X H
+Twist.InWindow.logs {s : Finset ℕ} {H T : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T) (hH : H ≤ Real.exp T)
+  {i : ℕ} (hi : i ∈ s) : T ≤ Real.log ↑i ∧ Real.log ↑i ≤ 2 * T
+Twist.one_integer {s : Finset ℕ} {t : ℝ} (hi : ∀ i ∈ s, t < ↑i ∧ ↑i ≤ t + 1) : s.card ≤ 1
+Twist.InWindow.edge {s : Finset ℕ} {H T : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T) (hH : H ≤ Real.exp T)
+  (t : ℝ) : ∑ i ∈ s with t < ↑i ∧ ↑i ≤ t + 1, Real.log ↑i ≤ 2 * T
+Twist.InWindow.tiny {s : Finset ℕ} {H T h : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T) (hH : H ≤ Real.exp T)
+  (hh : h ≤ 1) : 0 ≤ Twist.logCount s (Real.exp T + h) ∧ Twist.logCount s (Real.exp T + h) ≤ 2 * T
+Twist.strip_nonneg (x t : ℝ) : 0 ≤ Twist.strip x t
+Twist.Cut.residual {ψ : ℝ → ℝ} {X h y t : ℝ} (c : Twist.Cut ψ) (hy : 0 < y) (hu : y < 2) (hle : y ≤ h) (ht : X < t) :
+  |(if t ≤ X + h then 1 else 0) - Twist.core ψ X h y t| ≤ Twist.strip X t + Twist.strip (X + h - 1) t
+Twist.InWindow.strip_sum {s : Finset ℕ} {T H : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T)
+  (hH : H ≤ Real.exp T) (t : ℝ) : ∑ i ∈ s, Twist.strip t ↑i * Real.log ↑i ≤ 2 * T
+Twist.InWindow.trim {s : Finset ℕ} {ψ : ℝ → ℝ} {T H h y : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T)
+  (hH : H ≤ Real.exp T) (c : Twist.Cut ψ) (hy : 0 < y) (hu : y < 2) (hle : y ≤ h) :
+  |Twist.logCount s (Real.exp T + h) - Twist.smoothed s ψ (Real.exp T) h y| ≤ 4 * T
+Twist.smooth_to_sharp {s : Finset ℕ} {ψ : ℝ → ℝ} {T H δ E h : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T)
+  (hH : H ≤ Real.exp T) (c : Twist.Cut ψ) (b : Twist.SmoothBound s ψ (Real.exp T) H δ E) (hδ : 0 ≤ δ) (hE : 0 ≤ E)
+  (hp : 0 ≤ h) (hh : h ≤ H) : |Twist.logCount s (Real.exp T + h) - δ * h| ≤ 5 * T * E + 4 * T + δ
+Twist.Regular.sample {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) (N : ℕ) :
+  Twist.InWindow (F.sample N) (Real.exp T) H
+Twist.Regular.density_pos {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) : 0 < F.density
+Twist.Regular.density_le {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) : F.density ≤ 1
+Twist.Regular.thin {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) : 1 ≤ F.density * ↑F.degree
+Twist.Regular.log_disc {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) : 0 ≤ Real.log (2 * ↑F.disc)
+Twist.Regular.degree_le {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) : ↑F.degree * T ≤ F.cost T
+Twist.Regular.time_le {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) (hT : 0 ≤ T) : T ≤ F.cost T
+Twist.Regular.scaled {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) (hT : 0 ≤ T) : T ≤ F.density * F.cost T
+Twist.logCount_clean {H : ℝ} {s : Finset ℕ} {X : ℝ} (hs : Twist.InWindow s X H) {N : ℕ} (hn : 0 < N) (v : ℝ) :
+  |Twist.logCount s v - Twist.logCount (Twist.clean N s) v| ≤ Real.log (2 * ↑N)
+Twist.base_two {T : ℝ} (ht : 1 ≤ T) : 2 ≤ Real.exp T
+Twist.exp_root {T x : ℝ} (hx : x ≤ 2 * Real.exp T) : √x ≤ 2 * Real.exp (T / 2)
+Twist.log_ratio {T x y : ℝ} (ht : 1 ≤ T) (hx : x ≤ 2 * Real.exp T) (hy : 1 ≤ y) (hl : y ≤ x) : Real.log (x / y) ≤ 2 * T
+Twist.SmoothR.control {F : Twist.Cell} {T H K : ℝ} {ψ : ℝ → ℝ} (sm : Twist.SmoothR F ψ T H K) (hr : Twist.Regular F T H)
+  (ht : 1 ≤ T) (hh : H ≤ Real.exp T) (hK : 0 ≤ K) :
+  Twist.SmoothBound F.primes ψ (Real.exp T) H F.density (4 * K * Real.exp (T / 2) * F.cost T * F.density)
+Twist.Regular.absorb {F : Twist.Cell} {T H : ℝ} (r : Twist.Regular F T H) (ht : 1 ≤ T) :
+  T ≤ F.density * (Real.exp (T / 2) * T * F.cost T)
+Twist.class_counts {F : Twist.Cell} {T H K L Q : ℝ} {ψ : ℝ → ℝ} {N : ℕ} (r : Twist.Regular F T H)
+  (sm : Twist.SmoothR F ψ T H K) (c : Twist.Cut ψ) (ht : 1 ≤ T) (hh : H ≤ Real.exp T) (hk : 0 ≤ K) (hn : 0 < N)
+  (hl : 0 ≤ L) (hn' : Real.log (2 * ↑N) ≤ L * T) (hc : F.cost T ≤ Q) :
+  Twist.PrefixCounts (F.sample N) T H F.density (Twist.error K L T Q)
+Twist.InWindow.total {s : Finset ℕ} {T H : ℝ} (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T)
+  (hh : H ≤ Real.exp T) :
+  ↑s.card * T ≤ Twist.logCount s (Real.exp T + H) ∧ Twist.logCount s (Real.exp T + H) ≤ ↑s.card * (2 * T)
+Twist.PrefixCounts.size {s : Finset ℕ} {T H δ E : ℝ} (b : Twist.PrefixCounts s T H δ E)
+  (hs : Twist.InWindow s (Real.exp T) H) (hT : 1 ≤ T) (hh : H ≤ Real.exp T) (hd : 0 < δ) (hp : 0 < H) (he : 2 * E ≤ H) :
+  Twist.Size s T H δ
+Twist.Size.ratio {s : Finset ℕ} {T H δ : ℝ} (b : Twist.Size s T H δ) (hT : 1 ≤ T) :
+  δ * H / (4 * T) ≤ ↑s.card ∧ ↑s.card ≤ 2 * δ * H / T
+Twist.avg_congr.{u_1} {α : Type u_1} {s : Finset α} {f g : α → ℝ} (he : ∀ p ∈ s, f p = g p) :
+  Twist.avg s f = Twist.avg s g
+Twist.avg_mono.{u_1} {α : Type u_1} {s : Finset α} {f g : α → ℝ} (he : ∀ p ∈ s, f p ≤ g p) :
+  Twist.avg s f ≤ Twist.avg s g
+Twist.avg_const.{u_1} {α : Type u_1} {s : Finset α} (hs : s.Nonempty) (c : ℝ) : (Twist.avg s fun x => c) = c
+Twist.avg_add.{u_1} {α : Type u_1} (s : Finset α) (f g : α → ℝ) :
+  (Twist.avg s fun p => f p + g p) = Twist.avg s f + Twist.avg s g
+Twist.avg_sub.{u_1} {α : Type u_1} (s : Finset α) (f g : α → ℝ) :
+  (Twist.avg s fun p => f p - g p) = Twist.avg s f - Twist.avg s g
+Twist.avg_scale.{u_1} {α : Type u_1} (s : Finset α) (f : α → ℝ) (c : ℝ) :
+  (Twist.avg s fun p => c * f p) = c * Twist.avg s f
+Twist.avg_mul.{u_1} {α : Type u_1} (s : Finset α) (f : α → ℝ) (c : ℝ) :
+  (Twist.avg s fun p => f p * c) = Twist.avg s f * c
+Twist.avg_sum.{u_1, u_2} {α : Type u_1} {ι : Type u_2} (s : Finset α) (t : Finset ι) (f : α → ι → ℝ) :
+  (Twist.avg s fun p => ∑ i ∈ t, f p i) = ∑ i ∈ t, Twist.avg s fun p => f p i
+Twist.abs_avg.{u_1} {α : Type u_1} {s : Finset α} {f : α → ℝ} : |Twist.avg s f| ≤ Twist.avg s fun p => |f p|
+Twist.avg_nonneg.{u_1} {α : Type u_1} {s : Finset α} {f : α → ℝ} (hf : ∀ p ∈ s, 0 ≤ f p) : 0 ≤ Twist.avg s f
+Twist.signed_log {s : Finset ℕ} {χ : ℕ → ℝ} (hχ : ∀ p ∈ s, χ p = 1 ∨ χ p = -1) (i : ℕ) :
+  Twist.prefixSum s (fun p => χ p * Real.log ↑p) i =
+    Twist.logCount (Twist.fibre s χ 1) ↑i - Twist.logCount (Twist.fibre s χ (-1)) ↑i
+Twist.signed_cancel {s : Finset ℕ} {χ : ℕ → ℝ} {T H δ E : ℝ} (hχ : ∀ p ∈ s, χ p = 1 ∨ χ p = -1)
+  (hp : Twist.PrefixCounts (Twist.fibre s χ 1) T H (δ / 2) E)
+  (hn : Twist.PrefixCounts (Twist.fibre s χ (-1)) T H (δ / 2) E) (hw : Twist.InWindow s (Real.exp T) H) (i : ℕ)
+  (hi : i ∈ s) : |Twist.prefixSum s (fun p => χ p * Real.log ↑p) i| ≤ δ * E
+Twist.signed_count {s : Finset ℕ} {χ : ℕ → ℝ} {T H δ E : ℝ} (hχ : ∀ p ∈ s, χ p = 1 ∨ χ p = -1)
+  (hp : Twist.PrefixCounts (Twist.fibre s χ 1) T H (δ / 2) E)
+  (hn : Twist.PrefixCounts (Twist.fibre s χ (-1)) T H (δ / 2) E) (hw : Twist.InWindow s (Real.exp T) H) (ht : 1 ≤ T)
+  (hh : H ≤ Real.exp T) (hd : 0 ≤ δ) (he : 0 ≤ E) : |∑ p ∈ s, χ p| ≤ δ * E * (1 / T)
+Twist.signed_average {s : Finset ℕ} {χ : ℕ → ℝ} {T H δ E : ℝ} (sz : Twist.Size s T H δ) (ht : 1 ≤ T) (hp : 0 < H)
+  (he : 0 ≤ E) (h : |∑ p ∈ s, χ p| ≤ δ * E * (1 / T)) : |Twist.avg s χ| ≤ 4 * E / H
+Twist.Step.logarithm {F M : Twist.Cell} {T H : ℝ} {a : ℕ} (s : Twist.Step F M a) (r : Twist.Regular F T H)
+  (m : Twist.Regular M T H) (ha : 0 < a) :
+  Real.log (2 * ↑M.disc) ≤ 2 * Real.log (2 * ↑F.disc) + ↑F.degree * (Real.log 4 + Real.log ↑a)
+Twist.Step.cost {F M : Twist.Cell} {T H L : ℝ} {a : ℕ} (s : Twist.Step F M a) (r : Twist.Regular F T H)
+  (m : Twist.Regular M T H) (ht : 1 ≤ T) (ha : 0 < a) (hl : 0 ≤ L) (hb : Real.log ↑a ≤ L * T) :
+  M.cost T ≤ (5 + L) * F.cost T
+Twist.Lift.half {F M : Twist.Cell} {a N : ℕ} {χ : ℕ → ℝ} {e : ℝ} (f : Twist.Lift F M N a χ e) :
+  M.density = F.density / 2
+Twist.Lift.counts {F M : Twist.Cell} {T H L : ℝ} {a N : ℕ} {χ : ℕ → ℝ} {e K Q : ℝ} {ψ : ℝ → ℝ}
+  (f : Twist.Lift F M N a χ e) (r : Twist.Regular F T H) (m : Twist.Regular M T H) (ht : 1 ≤ T) (hh : H ≤ Real.exp T)
+  (hk : 0 ≤ K) (c : Twist.Cut ψ) (sm : Twist.SmoothR M ψ T H K) (hn : 0 < N) (hl : 0 ≤ L)
+  (hn' : Real.log (2 * ↑N) ≤ L * T) (ha : 0 < a) (hax : ↑a ≤ Real.exp T) (hQ : 6 * F.cost T ≤ Q) :
+  Twist.PrefixCounts (Twist.fibre (F.sample N) χ e) T H (F.density / 2) (Twist.error K L T Q)
+Twist.Params.sigma_pos (P : Twist.Params) : 0 < P.sigma
+Twist.Params.sigma_half (P : Twist.Params) : P.sigma ≤ 1 / 2
+Twist.Params.d_two (P : Twist.Params) : 2 ≤ P.d
+Twist.Params.d_pos (P : Twist.Params) : 0 < P.d
+Twist.Params.K_pos (P : Twist.Params) : 0 < P.K
+Twist.Params.level_one (P : Twist.Params) : 1 ≤ P.level
+Twist.Params.level_pos (P : Twist.Params) : 0 < P.level
+Twist.Params.extra_one (P : Twist.Params) : 1 ≤ P.extra
+Twist.Params.pivot_one (P : Twist.Params) : 1 ≤ P.pivotCap
+Twist.Params.fee_pos (P : Twist.Params) : 0 < P.fee
+Twist.Params.bias_pos (P : Twist.Params) (T : ℝ) : 0 < P.bias T
+Twist.Params.budget_pos (P : Twist.Params) (T : ℝ) : 0 < P.budget T
+Twist.Params.width_pos (P : Twist.Params) {T : ℝ} (ht : 1 ≤ T) : 0 < P.width T
+Twist.Params.bias_identity (P : Twist.Params) {T : ℝ} (ht : 1 ≤ T) : 4 * P.width T / Real.exp (P.theta * T) = P.bias T
+Twist.primeSums {S : Finset ℕ} {z : ℝ} (hz : 1 ≤ z) (hp : ∀ p ∈ S, Nat.Prime p ∧ ↑p ≤ z) :
+  ∑ p ∈ S, Real.log ↑p / ↑p ≤ 12 * Real.log z ∧ ∑ p ∈ S, Real.log ↑p / √↑p ≤ 24 * √z
+Twist.divisorSum {S : Finset ℕ} {D : ℕ} (hD : 0 < D) (hp : ∀ p ∈ S, Nat.Prime p ∧ p ∣ D) :
+  ∑ p ∈ S, Real.log ↑p / √↑p ≤ 25 * √(1 + Real.log ↑D)
+Twist.above_root {y x : ℝ} (hy : 1 ≤ y) (h : y ≤ x) : Real.log x / √x ≤ (Real.log y + 2) / √y
+Twist.deletion {s : Finset ℕ} {M : ℝ} (hp : ∀ p ∈ s, Nat.Prime p) (hM : 1 ≤ M) (hc : ↑s.card ≤ M) :
+  ∑ p ∈ s, Real.log ↑p / √↑p ≤ 26 * √(M * (1 + Real.log M))
+Twist.pivots_log {D : Finset ℕ} {n : ℕ} (h : 2 ^ D.card ≤ n) : ↑D.card ≤ 2 * Real.log ↑n
+Twist.Window.Admissible.t_pos {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) : 0 < w.T
+Twist.Window.Admissible.h_pos {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) : 0 < w.H
+Twist.Window.Admissible.log_level {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  Real.log ↑w.N ≤ Real.log P.K + P.kappa * w.T
+Twist.Window.Admissible.log_bad {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  Real.log (2 * ↑w.N) ≤ P.level * w.T
+Twist.Window.Admissible.enlarged {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  6 * w.chosen.cost w.T ≤ P.budget w.T
+Twist.Window.Admissible.chosen_cost {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  w.chosen.cost w.T ≤ P.budget w.T
+Twist.Window.Admissible.degree {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  2 * Real.log ↑w.chosen.degree ≤ P.pivotCap * w.T
+Twist.Window.Admissible.good_window {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  Twist.InWindow w.sample (Real.exp w.T) w.H
+Twist.Window.Admissible.count {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) : Twist.PrefixCounts w.sample w.T w.H w.chosen.density (P.width w.T)
+Twist.one_le_loss {T : ℝ} (ht : 1 ≤ T) : 1 ≤ Twist.loss T
+Twist.log_le_loss {T : ℝ} (ht : 1 ≤ T) : 1 + Real.log T ≤ Twist.loss T
+Twist.root_le_loss {T : ℝ} (ht : 1 ≤ T) : √T ≤ Twist.loss T
+Twist.loss_mul {T C : ℝ} (ht : 1 ≤ T) (hc : 1 ≤ C) : Twist.loss (C * T) ≤ C * Twist.loss T
+Twist.level_loss {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  √(1 + Real.log ↑w.N) ≤ (1 + P.level) * Twist.loss w.T
+Twist.bad_loss {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) {s : Finset ℕ}
+  (hp : ∀ i ∈ s, Nat.Prime i ∧ i ∣ w.N) : ∑ i ∈ s, Real.log ↑i / √↑i ≤ 25 * (1 + P.level) * Twist.loss w.T
+Twist.delete_loss {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) {s : Finset ℕ}
+  (hp : ∀ i ∈ s, Nat.Prime i) (hc : ↑s.card ≤ P.pivotCap * w.T) :
+  ∑ i ∈ s, Real.log ↑i / √↑i ≤ 26 * P.pivotCap * Twist.loss w.T
+Twist.log_small {A ε : ℝ} (hA : 0 ≤ A) (he : 0 < ε) (b : ℝ) : ∀ᶠ (T : ℝ) in Filter.atTop, A * Real.log T + b ≤ ε * T
+Twist.loss_small {ε : ℝ} (he : 0 < ε) : ∀ᶠ (T : ℝ) in Filter.atTop, Twist.loss T ≤ ε * T
+Twist.scaled_loss_small {A ε : ℝ} (hA : 0 < A) (he : 0 < ε) : ∀ᶠ (T : ℝ) in Filter.atTop, A * Twist.loss T ≤ ε * T
+Twist.Params.shift_small (P : Twist.Params) {s : ℝ} (hs : s < P.sigma) :
+  ∀ᶠ (T : ℝ) in Filter.atTop, P.bias T * Real.exp (s * T) ≤ 1
+Twist.Params.bias_small (P : Twist.Params) : ∀ᶠ (T : ℝ) in Filter.atTop, P.bias T ≤ 1
+Twist.twice (J K : Finset ℕ) : symmDiff (symmDiff J K) K = J
+Twist.Binary.restrict {P : Finset ℕ} {W : Finset (Finset ℕ)} (h : Twist.Binary P W) (i : ℕ) :
+  Twist.Binary (P.erase i) (Twist.avoid W i)
+Twist.Binary.halve {P : Finset ℕ} {W : Finset (Finset ℕ)} (h : Twist.Binary P W) {K : Finset ℕ} (hK : K ∈ W) {i : ℕ}
+  (hi : i ∈ K) : (Twist.avoid W i).card * 2 = W.card
+Twist.Binary.pivots {P : Finset ℕ} {W : Finset (Finset ℕ)} (h : Twist.Binary P W) :
+  ∃ D ⊆ P, 2 ^ D.card = W.card ∧ ∀ J ∈ W, J ⊆ P \ D → J = ∅
+Twist.word_sign.{u_1} {Ω : Type u_1} {s : Finset Ω} {I J : Finset ℕ} {x : ℕ → Ω → ℝ} (h : Twist.Signed s I x)
+  (hj : J ⊆ I) {p : Ω} (hp : p ∈ s) : Twist.word x J p = 1 ∨ Twist.word x J p = -1
+Twist.flip_in {J : Finset ℕ} {i : ℕ} (h : i ∈ J) : symmDiff J {i} = J.erase i
+Twist.flip_out {J : Finset ℕ} {i : ℕ} (h : i ∉ J) : symmDiff J {i} = insert i J
+Twist.flip_card (J : Finset ℕ) (i : ℕ) : (symmDiff J {i}).card ≤ J.card + 1
+Twist.flip_subset {I J : Finset ℕ} {i : ℕ} (hi : i ∈ I) (hj : J ⊆ I) : symmDiff J {i} ⊆ I
+Twist.word_flip.{u_1} {Ω : Type u_1} {J : Finset ℕ} {x : ℕ → Ω → ℝ} {i : ℕ} {p : Ω} (h : x i p = 1 ∨ x i p = -1) :
+  Twist.word x (symmDiff J {i}) p = x i p * Twist.word x J p
+Twist.at_prime {p : ℕ} [hp : Fact (Nat.Prime p)] (a : ℤ) : Twist.symbol a p = legendreSym p a
+Twist.legendre_sign {p i : ℕ} (hp : Nat.Prime p) (hi : 0 < i) (h : i < p) : Twist.signAt i p = 1 ∨ Twist.signAt i p = -1
+Twist.star_formula {p : ℕ} (hp : Nat.Prime p) (ho : p ≠ 2) : Twist.star p = (-1) ^ (p / 2) * ↑p
+Twist.star_mod_four {p : ℕ} (hp : Nat.Prime p) (ho : p ≠ 2) : Twist.star p % 4 = 1
+Twist.reciprocity {p i : ℕ} (hp : Nat.Prime p) (ho : p ≠ 2) (hi : Nat.Prime i) (hi' : i ≠ 2) :
+  Twist.symbol (Twist.star p) i = Twist.symbol (↑i) p
+Twist.root_symbol {p : ℕ} (hp : Nat.Prime p) (ho : p ≠ 2) (N : ℕ) :
+  (-1) ^ ((p - 1) / 2) * Twist.symbol (↑N) p = Twist.symbol (-↑N) p
+Twist.sign_product {p : ℕ} (hp : Nat.Prime p) (J : Finset ℕ) : Twist.word Twist.signAt J p = Twist.signAt (∏ i ∈ J, i) p
+Twist.Window.Admissible.relative {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  4 * P.width w.T / w.H ≤ P.bias w.T
+Twist.Window.Admissible.size {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (hb : P.bias w.T ≤ 1) : Twist.Size w.sample w.T w.H w.chosen.density
+Twist.Window.Admissible.character {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (hb : P.bias w.T ≤ 1) {a : ℕ} {χ : ℕ → ℝ} (hχ : ∀ i ∈ w.sample, χ i = 1 ∨ χ i = -1)
+  (ha : 0 < a) (hx : ↑a ≤ Real.exp w.T) (s : w.Splits a χ) : |Twist.avg w.sample χ| ≤ P.bias w.T
+Twist.factor_log {D : ℕ} (h : D ≠ 0) : ∑ p ∈ D.primeFactors, ↑(D.factorization p) * Real.log ↑p = Real.log ↑D
+Twist.first_power {p : ℕ} (hp : Nat.Prime p) (n : ℕ) : n / p ≤ n.factorial.factorization p
+Twist.floor_term {p : ℕ} (hp : Nat.Prime p) (n : ℕ) :
+  ↑n * (Real.log ↑p / ↑p) ≤ ↑(n.factorial.factorization p) * Real.log ↑p + Real.log ↑p
+Twist.prime_over {s : Finset ℕ} {y : ℝ} (hy : 1 ≤ y) (hp : ∀ p ∈ s, Nat.Prime p ∧ ↑p ≤ y) :
+  ∑ p ∈ s, Real.log ↑p / ↑p ≤ Real.log y + 3
+Twist.ordered_pair {s : Finset ℕ} {a : ℕ → ℝ} (ha : ∀ i ∈ s, 0 ≤ a i) :
+  (∑ i ∈ s, a i) ^ 2 ≤ 2 * ∑ i ∈ s, a i * ∑ j ∈ s with j ≤ i, a j
+Twist.prime_tri_step {s : Finset ℕ} (hp : ∀ i ∈ s, Nat.Prime i) :
+  (∑ p ∈ s, Real.log ↑p / ↑p) ^ 2 ≤ 2 * ∑ p ∈ s, Real.log ↑p / ↑p * (Real.log ↑p + 3)
+Twist.abel_difference {v b x : ℝ} (hv : 0 < v) (hx : 0 ≤ x) (hb : x ≤ b) (h : b ≤ 1 / v) : √v * (b - x) ≤ 2 * (√b - √x)
+Twist.abel_sqrt {s : Finset ℕ} {a b : ℕ → ℝ} {K y : ℝ} (hK : 0 ≤ K) (hy : 0 < y)
+  (hm : ∀ i ∈ s, ∀ j ∈ s, i ≤ j → b j ≤ b i) (hw : ∀ i ∈ s, y ≤ ↑i ∧ 0 ≤ b i ∧ b i ≤ 1 / ↑i)
+  (h : ∀ i ∈ s, |Twist.prefixSum s a i| ≤ K * √↑i) : |∑ i ∈ s, a i * b i| ≤ 2 * K / √y
+Twist.tent_range {u : ℝ} (hu : 0 < u) {i : ℕ} (hi : Nat.Prime i) (hl : 2 * Real.log ↑i ≤ u) :
+  0 ≤ Twist.tent u i ∧ Twist.tent u i ≤ 1
+Twist.taper_bounds {u : ℝ} (hu : 0 < u) {i : ℕ} (hi : Nat.Prime i) (hl : 2 * Real.log ↑i ≤ u) :
+  0 ≤ Twist.taper u i ∧ Twist.taper u i ≤ 1 / ↑i
+Twist.taper_order {u : ℝ} (hu : 0 < u) {i j : ℕ} (h : i ≤ j) (hi : Nat.Prime i) (hj : Nat.Prime j)
+  (hl : 2 * Real.log ↑j ≤ u) : Twist.taper u j ≤ Twist.taper u i
+Twist.triangle {s : Finset ℕ} {u : ℝ} (hu : 1 ≤ u) (hp : ∀ i ∈ s, Nat.Prime i) :
+  ∑ i ∈ s, Real.log ↑i * Twist.taper u i ≤ u / 4 + 12
+Twist.split_primes (N : ℕ) (u : ℝ) (f : ℕ → ℝ) :
+  ∑ i ∈ Twist.primes u, f i = ∑ i ∈ Twist.good N u, f i + ∑ i ∈ Twist.bad N u, f i
+Twist.mem_primes {u : ℝ} {i : ℕ} : i ∈ Twist.primes u ↔ Nat.Prime i ∧ 5 ≤ i ∧ ↑i ≤ Real.exp u
+Twist.in_primes {u : ℝ} {i : ℕ} (hi : i ∈ Twist.primes u) : Nat.Prime i
+Twist.log_primes {u : ℝ} {i : ℕ} (hi : i ∈ Twist.primes u) : Real.log ↑i ≤ u
+Twist.in_good {u : ℝ} {i N : ℕ} (hi : i ∈ Twist.good N u) : Nat.Prime i
+Twist.log_good {u : ℝ} {i N : ℕ} (hi : i ∈ Twist.good N u) : Real.log ↑i ≤ u
+Twist.primes_mono {u v : ℝ} (h : u ≤ v) : Twist.primes u ⊆ Twist.primes v
+Twist.good_mono {u v : ℝ} (N : ℕ) (h : u ≤ v) : Twist.good N u ⊆ Twist.good N v
+Twist.support_size {u : ℝ} {N : ℕ} {J : Finset ℕ} (hj : J ⊆ Twist.good N u) :
+  0 < ∏ i ∈ J, i ∧ ↑(∏ i ∈ J, i) ≤ Real.exp (↑J.card * u)
+Twist.all_good {i N : ℕ} {v : ℝ} (hv : 0 ≤ v) : i ∈ Twist.allGood N v ↔ Nat.Prime i ∧ ¬i ∣ N ∧ ↑i ≤ v
+Twist.all_good_subset {a b : ℝ} (ha : 0 ≤ a) (h : a ≤ b) (N : ℕ) : Twist.allGood N a ⊆ Twist.allGood N b
+Twist.split_sufficient {T : ℝ} (ht : 2 ≤ T) : 5 ≤ Twist.splitAt T
+Twist.late_indices {w : Twist.Window} {u : ℝ} {i : ℕ} (ht : 2 ≤ w.T) (hi : i ∈ Twist.late w u) :
+  {j ∈ Twist.late w u | j ≤ i} = Twist.allGood w.N ↑i \ Twist.allGood w.N (Twist.splitAt w.T)
+Twist.late_difference {w : Twist.Window} {u : ℝ} {i : ℕ} (E : Twist.Curve) (ht : 2 ≤ w.T) (hi : i ∈ Twist.late w u) :
+  Twist.prefixSum (Twist.late w u) (fun j => Twist.U E j * Real.log ↑j) i =
+    Twist.symSum w E ↑i - Twist.symSum w E (Twist.splitAt w.T)
+Twist.Params.sym_nonneg (P : Twist.Params) : 0 ≤ P.symCost
+Twist.Symmetric.control {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {v : ℝ} (y : Twist.Symmetric P w E)
+  (h : Twist.Window.Admissible P w) (hv : 2 ≤ v) (hx : v ≤ Real.exp w.T) :
+  |Twist.symSum w E v| ≤ P.symCost * w.T ^ 2 * √v
+Twist.centered_prefix {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (y : Twist.Symmetric P w E)
+  (h : Twist.Window.Admissible P w) (ht : 2 ≤ w.T) (ut : u ≤ w.T) {i : ℕ} (hi : i ∈ Twist.late w u) :
+  |Twist.prefixSum (Twist.late w u) (fun j => Twist.U E j * Real.log ↑j) i| ≤ 2 * P.symCost * w.T ^ 2 * √↑i
+Twist.centered_tail {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (y : Twist.Symmetric P w E)
+  (h : Twist.Window.Admissible P w) (ht : 2 ≤ w.T) (hu : 1 ≤ u) (ut : u ≤ w.T) :
+  |∑ i ∈ Twist.late w u, Twist.U E i * Twist.sqWeight u i| ≤ 4 * P.symCost / w.T ^ 3
+Twist.Window.Admissible.prime_info {P : Twist.Params} {w : Twist.Window} {p : ℕ} (h : Twist.Window.Admissible P w)
+  (hp : p ∈ w.sample) : Nat.Prime p ∧ p ≠ 2 ∧ Real.exp w.T < ↑p
+Twist.Window.Admissible.before {P : Twist.Params} {w : Twist.Window} {u : ℝ} {i p : ℕ} (h : Twist.Window.Admissible P w)
+  (hu : u ≤ w.T) (hp : p ∈ w.sample) (hi : i ∈ Twist.primes u) : i < p
+Twist.Local.bound {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {i : ℕ} (e : Twist.Local w E)
+  (hi : i ∈ Twist.good w.N u) : |E.trace i| ≤ 2
+Twist.Local.sq_bound {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {i : ℕ} (e : Twist.Local w E)
+  (hi : i ∈ Twist.good w.N u) : |Twist.U E i| ≤ 3 ∧ |1 - Twist.U E i| ≤ 2
+Twist.Local.linear {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {i p : ℕ} (e : Twist.Local w E)
+  (h : Twist.Window.Admissible P w) (hu : u ≤ w.T) (hp : p ∈ w.sample) (hi : i ∈ Twist.good w.N u) :
+  E.first i p = Twist.signAt i p * E.trace i
+Twist.Local.quadratic {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {i p : ℕ} (e : Twist.Local w E)
+  (h : Twist.Window.Admissible P w) (hu : u ≤ w.T) (hp : p ∈ w.sample) (hi : i ∈ Twist.good w.N u) :
+  E.second i p = Twist.U E i - 1
+Twist.odd_at {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {p : ℕ} (h : Twist.Window.Admissible P w)
+  (r : Twist.RootLaw w E) (f : Twist.Force w E (-1)) (hp : p ∈ w.sample) : (-1) ^ E.rank p = -1
+Twist.cube_signs (I : Finset ℕ) : Twist.Signed I.powerset I Twist.rad
+Twist.cube_pos (I : Finset ℕ) : I.powerset.Nonempty
+Twist.rad_flip (i : ℕ) (X : Finset ℕ) : Twist.rad i (symmDiff X {i}) = -Twist.rad i X
+Twist.rad_keep {i j : ℕ} (h : j ≠ i) (X : Finset ℕ) : Twist.rad j (symmDiff X {i}) = Twist.rad j X
+Twist.word_neg {i : ℕ} {J : Finset ℕ} (hi : i ∈ J) (X : Finset ℕ) :
+  Twist.word Twist.rad J (symmDiff X {i}) = -Twist.word Twist.rad J X
+Twist.cube_cancel {I J : Finset ℕ} (h : J ⊆ I) (hne : J ≠ ∅) : Twist.avg I.powerset (Twist.word Twist.rad J) = 0
+Twist.empty_word.{u_1} {Ω : Type u_1} (x : ℕ → Ω → ℝ) : Twist.word x ∅ = fun x => 1
+Twist.mixed_zero.{u_1} {Ω : Type u_1} (s : Finset Ω) (I : Finset ℕ) (b : ℕ → ℝ) (x : ℕ → Ω → ℝ) (J : Finset ℕ) :
+  Twist.mixedMoment s I b x J 0 = Twist.avg s (Twist.word x J)
+Twist.mixed_empty.{u_1} {Ω : Type u_1} (s : Finset Ω) (I : Finset ℕ) (b : ℕ → ℝ) (x : ℕ → Ω → ℝ) (j : ℕ) :
+  Twist.mixedMoment s I b x ∅ j = Twist.avg s fun p => Twist.score I b x p ^ j
+Twist.expand.{u_1} {Ω : Type u_1} {s : Finset Ω} {I : Finset ℕ} {x : ℕ → Ω → ℝ} (hx : Twist.Signed s I x) (b : ℕ → ℝ)
+  (J : Finset ℕ) (j : ℕ) :
+  Twist.mixedMoment s I b x J (j + 1) = ∑ i ∈ I, b i * Twist.mixedMoment s I b x (symmDiff J {i}) j
+Twist.mixed_comparison.{u_1} {Ω : Type u_1} {s : Finset Ω} {I : Finset ℕ} {x : ℕ → Ω → ℝ} {m : ℕ} {β : ℝ}
+  (hs : s.Nonempty) (hx : Twist.Signed s I x) (hb : 0 ≤ β) (hm : Twist.Mixed s I x m β) (b : ℕ → ℝ) (j : ℕ)
+  {J : Finset ℕ} (hj : J ⊆ I) (h : J.card + j ≤ m) :
+  |Twist.mixedMoment s I b x J j - Twist.mixedMoment I.powerset I b Twist.rad J j| ≤ β * (∑ i ∈ I, |b i|) ^ j
+Twist.walk_zero {I J : Finset ℕ} (b : ℕ → ℝ) (h : J ⊆ I) : Twist.walk I b J 0 = if J = ∅ then 1 else 0
+Twist.walk_step (I : Finset ℕ) (b : ℕ → ℝ) (J : Finset ℕ) (j : ℕ) :
+  Twist.walk I b J (j + 1) = ∑ i ∈ I, |b i| * Twist.walk I b (symmDiff J {i}) j
+Twist.cube_majorant {I J : Finset ℕ} (b : ℕ → ℝ) (j : ℕ) (h : J ⊆ I) :
+  |Twist.mixedMoment I.powerset I b Twist.rad J j| ≤ Twist.walk I b J j
+Twist.walk_nonneg {I J : Finset ℕ} (b : ℕ → ℝ) (j : ℕ) (h : J ⊆ I) : 0 ≤ Twist.walk I b J j
+Twist.pair_flip {J : Finset ℕ} {i j : ℕ} (hne : j ≠ i) (hi : i ∉ J) :
+  symmDiff (insert i J) {j} = insert i (symmDiff J {j})
+Twist.walk_erase {I J : Finset ℕ} {i : ℕ} (b : ℕ → ℝ) (hi : i ∈ I) (j : ℕ) (h : J ⊆ I) (h₀ : i ∉ J) :
+  Twist.walk I b (insert i J) (j + 1) ≤ (↑j + 1) * |b i| * Twist.walk I b J j
+Twist.pairing_step (I : Finset ℕ) (b : ℕ → ℝ) (k : ℕ) :
+  Twist.walk I b ∅ (2 * (k + 1)) ≤ (2 * ↑k + 1) * Twist.variance I b * Twist.walk I b ∅ (2 * k)
+Twist.even_induction (I : Finset ℕ) (b : ℕ → ℝ) (k : ℕ) :
+  Twist.walk I b ∅ (2 * k) ≤ Twist.pairings k * Twist.variance I b ^ k
+Twist.pairing_bound (k : ℕ) : Twist.pairings k ≤ (2 * ↑k) ^ k
+Twist.even_moment.{u_1} {Ω : Type u_1} {s : Finset Ω} {I : Finset ℕ} {x : ℕ → Ω → ℝ} {β : ℝ} (hs : s.Nonempty)
+  (hx : Twist.Signed s I x) (hb : 0 ≤ β) (b : ℕ → ℝ) (k : ℕ) (hm : Twist.Mixed s I x (2 * k) β) :
+  (Twist.avg s fun p => Twist.score I b x p ^ (2 * k)) ≤
+    Twist.pairings k * Twist.variance I b ^ k + β * Twist.mass I b ^ (2 * k)
+Twist.power_moment.{u_1} {Ω : Type u_1} {s : Finset Ω} {I : Finset ℕ} {x : ℕ → Ω → ℝ} {β : ℝ} (hs : s.Nonempty)
+  (hx : Twist.Signed s I x) (hb : 0 ≤ β) (b : ℕ → ℝ) (k : ℕ) (hm : Twist.Mixed s I x (2 * k) β) :
+  (Twist.avg s fun p => Twist.score I b x p ^ (2 * k)) ≤
+    (2 * ↑k * Twist.variance I b) ^ k + β * Twist.mass I b ^ (2 * k)
+Twist.edge_control {i : ℕ} {u : ℝ} (hu : 1 ≤ u) (hi : i ∈ Twist.primes u) :
+  0 ≤ Twist.edgeWeight u i ∧ Twist.edgeWeight u i ≤ Real.log ↑i / √↑i
+Twist.sq_control {i : ℕ} {u : ℝ} (hu : 1 ≤ u) (hi : i ∈ Twist.primes (u / 2)) :
+  0 ≤ Twist.sqWeight u i ∧ Twist.sqWeight u i ≤ Real.log ↑i / √↑i
+Twist.Local.coeff_bound {w : Twist.Window} {E : Twist.Curve} {i : ℕ} {u : ℝ} (a : Twist.Local w E) (hu : 1 ≤ u)
+  (hi : i ∈ Twist.good w.N u) : |Twist.coeff E u i| ≤ 2 * (Real.log ↑i / √↑i)
+Twist.Local.mass {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {I : Finset ℕ} (a : Twist.Local w E) (hu : 1 ≤ u)
+  (hi : I ⊆ Twist.good w.N u) : Twist.mass I (Twist.coeff E u) ≤ 48 * Real.exp (u / 2)
+Twist.Local.coeff_sq {w : Twist.Window} {E : Twist.Curve} {i : ℕ} {u : ℝ} (a : Twist.Local w E) (hu : 1 ≤ u)
+  (hi : i ∈ Twist.good w.N u) : Twist.coeff E u i ^ 2 ≤ 4 * u * (Real.log ↑i / ↑i)
+Twist.Local.variance {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {I : Finset ℕ} (a : Twist.Local w E) (hu : 1 ≤ u)
+  (hi : I ⊆ Twist.good w.N u) : Twist.variance I (Twist.coeff E u) ≤ 16 * u ^ 2
+Twist.Local.log_conductor {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {p : ℕ} (e : Twist.Local w E)
+  (h : Twist.Window.Admissible P w) (hp : p ∈ w.sample) : Real.log ↑(E.level p) ≤ P.d * w.T + (P.K + 2)
+Twist.linear_split {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ} (e : Twist.Local w E)
+  (h : Twist.Window.Admissible P w) (hp : p ∈ w.sample) (ut : u ≤ w.T) {D : Finset ℕ} (hd : D ⊆ Twist.good w.N u) :
+  ∑ i ∈ Twist.primes u, E.first i p * Twist.edgeWeight u i =
+    Twist.score (Twist.good w.N u \ D) (Twist.coeff E u) Twist.signAt p + ∑ i ∈ D, E.first i p * Twist.edgeWeight u i +
+      ∑ i ∈ Twist.bad w.N u, E.first i p * Twist.edgeWeight u i
+Twist.square_split {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ} (e : Twist.Local w E)
+  (h : Twist.Window.Admissible P w) (hp : p ∈ w.sample) (hu : 1 ≤ u) (ut : u ≤ w.T) :
+  ∑ i ∈ Twist.primes (u / 2), E.second i p * Twist.sqWeight u i =
+    -Twist.squares w E u + ∑ i ∈ Twist.bad w.N (u / 2), E.second i p * Twist.sqWeight u i
+Twist.separate {J : Finset ℕ} (hp : ∀ i ∈ J, Nat.Prime i) (hne : J ≠ ∅) : ¬IsSquare ↑(Twist.number J)
+Twist.number_add (J A : Finset ℕ) :
+  Twist.number J * Twist.number A = Twist.number (symmDiff J A) * Twist.number (J ∩ A) ^ 2
+Twist.mem_relations {K : Type} [Field K] {P J : Finset ℕ} :
+  J ∈ Twist.relations K P ↔ J ⊆ P ∧ Twist.HasRoot K (Twist.number J)
+Twist.number_pos {P J : Finset ℕ} (hp : ∀ i ∈ P, Nat.Prime i) (hj : J ⊆ P) : 0 < Twist.number J
+Twist.root_quotient {K : Type} [Field K] {J A : Finset ℕ} [CharZero K] {x y : K} (h : 0 < Twist.number (J ∩ A))
+  (hx : x ^ 2 = ↑(Twist.number J)) (hy : y ^ 2 = ↑(Twist.number A)) :
+  (x * y / ↑(Twist.number (J ∩ A))) ^ 2 = ↑(Twist.number (symmDiff J A))
+Twist.binary_relations {P : Finset ℕ} (K : Type) [Field K] [CharZero K] (hp : ∀ i ∈ P, Nat.Prime i) :
+  Twist.Binary P (Twist.relations K P)
+Twist.Signs.orthogonal {G : Type} [Group G] [Fintype G] {W : Finset (Finset ℕ)} {χ : Finset ℕ → G → ℝ}
+  (h : Twist.Signs W χ) {J : Finset ℕ} (hj : J ∈ W) (hne : J ≠ ∅) : ∑ g, χ J g = 0
+Twist.Signs.row {G : Type} [Group G] [Fintype G] {W : Finset (Finset ℕ)} {χ : Finset ℕ → G → ℝ} {P : Finset ℕ}
+  (h : Twist.Signs W χ) (hb : Twist.Binary P W) {J : Finset ℕ} (hj : J ∈ W) :
+  ∑ K ∈ W, ∑ g, χ J g * χ K g = ↑(Fintype.card G)
+Twist.Signs.energy {G : Type} [Group G] [Fintype G] {W : Finset (Finset ℕ)} {χ : Finset ℕ → G → ℝ} {P : Finset ℕ}
+  (h : Twist.Signs W χ) (hb : Twist.Binary P W) : ∑ g, (∑ J ∈ W, χ J g) ^ 2 = ↑W.card * ↑(Fintype.card G)
+Twist.Signs.card {G : Type} [Group G] [Fintype G] {W : Finset (Finset ℕ)} {χ : Finset ℕ → G → ℝ} {P : Finset ℕ}
+  (h : Twist.Signs W χ) (hb : Twist.Binary P W) : W.card ≤ Fintype.card G
+Twist.RadicalAction.pivots {W : Finset (Finset ℕ)} {P : Finset ℕ} {n : ℕ} (h : Twist.RadicalAction W n)
+  (hb : Twist.Binary P W) : ∃ D ⊆ P, 2 ^ D.card = W.card ∧ 2 ^ D.card ≤ n ∧ ∀ J ∈ W, J ⊆ P \ D → J = ∅
+Twist.action_rule {K : Type} [Field K] [CharZero K] {J : Finset ℕ} {x : K} (g : K ≃ₐ[ℚ] K)
+  (hx : x ^ 2 = ↑(Twist.number J)) : g x = ↑(Twist.action J g) * x
+Twist.radical_nonzero {K : Type} [Field K] [CharZero K] {J : Finset ℕ} {x : K} (hx : x ^ 2 = ↑(Twist.number J))
+  (h : 0 < Twist.number J) : x ≠ 0
+Twist.action_comp {K : Type} [Field K] [CharZero K] {J : Finset ℕ} {x : K} (g f : K ≃ₐ[ℚ] K)
+  (hx : x ^ 2 = ↑(Twist.number J)) (h : 0 < Twist.number J) :
+  Twist.action J (g * f) = Twist.action J g * Twist.action J f
+Twist.action_product {K : Type} [Field K] [CharZero K] {J A : Finset ℕ} {x y : K} (g : K ≃ₐ[ℚ] K)
+  (hx : x ^ 2 = ↑(Twist.number J)) (hy : y ^ 2 = ↑(Twist.number A)) (hj : 0 < Twist.number J) (ha : 0 < Twist.number A)
+  (hm : 0 < Twist.number (J ∩ A)) : Twist.action (symmDiff J A) g = Twist.action J g * Twist.action A g
+Twist.action_moves {K : Type} [Field K] [CharZero K] {J : Finset ℕ} {x : K} [FiniteDimensional ℚ K] [IsGalois ℚ K]
+  (hp : ∀ i ∈ J, Nat.Prime i) (hne : J ≠ ∅) (hx : x ^ 2 = ↑(Twist.number J)) : ∃ g, Twist.action J g = -1
+Twist.bits_add (P J K : Finset ℕ) : Twist.bits P (symmDiff J K) = Twist.bits P J + Twist.bits P K
+Twist.bits_unique {P J K : Finset ℕ} (hj : J ⊆ P) (hk : K ⊆ P) (e : Twist.bits P J = Twist.bits P K) : J = K
+Twist.Binary.dimension {P : Finset ℕ} {W : Finset (Finset ℕ)} (hb : Twist.Binary P W) :
+  2 ^ Module.finrank (ZMod 2) ↥hb.space = W.card
+Twist.RadicalAction.dimension {P : Finset ℕ} {W : Finset (Finset ℕ)} {n : ℕ} (h : Twist.RadicalAction W n)
+  (hb : Twist.Binary P W) :
+  Module.finrank (ZMod 2) ↥hb.space ≤ Nat.log 2 n ∧
+    ∃ D ⊆ P, D.card = Module.finrank (ZMod 2) ↥hb.space ∧ ∀ J ∈ W, J ⊆ P \ D → J = ∅
+Twist.kummer (K : Type) [Field K] [CharZero K] [FiniteDimensional ℚ K] [IsGalois ℚ K] {P : Finset ℕ}
+  (hp : ∀ i ∈ P, Nat.Prime i) : Twist.RadicalAction (Twist.relations K P) (Module.finrank ℚ K)
+Twist.field_pivots (K : Type) [Field K] [CharZero K] [FiniteDimensional ℚ K] [IsGalois ℚ K] {P : Finset ℕ}
+  (hp : ∀ i ∈ P, Nat.Prime i) :
+  ∃ D ⊆ P,
+    D.card = Module.finrank (ZMod 2) ↥⋯.space ∧
+      2 ^ D.card ≤ Module.finrank ℚ K ∧ ∀ J ⊆ P \ D, J ≠ ∅ → ¬Twist.HasRoot K (Twist.number J)
+Twist.Window.Admissible.legendre {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) {a : ℕ}
+  (ha : 0 < a) (hx : ↑a ≤ Real.exp w.T) {p : ℕ} (hp : p ∈ w.sample) : Twist.signAt a p = 1 ∨ Twist.signAt a p = -1
+Twist.Window.Admissible.signed {P : Twist.Params} {w : Twist.Window} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (hu : u ≤ w.T) {I : Finset ℕ} (hi : I ⊆ Twist.good w.N u) : Twist.Signed w.sample I Twist.signAt
+Twist.select_all {P : Twist.Params} {w : Twist.Window} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (q : Twist.QuadraticLifts w) (hb : P.bias w.T ≤ 1) (hu : 0 ≤ u) :
+  ∃ D, Twist.Selected P w u D ∧ Twist.Common P w u D ∧ ↑D.card ≤ 2 * Real.log ↑w.chosen.degree
+Twist.select_primes {P : Twist.Params} {w : Twist.Window} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (q : Twist.QuadraticLifts w) (hb : P.bias w.T ≤ 1) (hu : 0 ≤ u) :
+  ∃ D, Twist.Selected P w u D
+Twist.weight_charge {s : Finset ℕ} {a b : ℕ → ℝ} {z : ℝ} (ha : ∀ i ∈ s, |a i| ≤ 2)
+  (hb : ∀ i ∈ s, 0 ≤ b i ∧ b i ≤ Real.log ↑i / √↑i) (h : ∑ i ∈ s, Real.log ↑i / √↑i ≤ z) : |∑ i ∈ s, a i * b i| ≤ 2 * z
+Twist.Local.bad_linear {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ} (e : Twist.Local w E) {A : ℝ}
+  (g : Twist.BadCost w.N A) (hp : p ∈ w.sample) (hu : 1 ≤ u) :
+  |∑ i ∈ Twist.bad w.N u, E.first i p * Twist.edgeWeight u i| ≤ 2 * A
+Twist.Local.bad_square {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ} (e : Twist.Local w E) {A : ℝ}
+  (g : Twist.BadCost w.N A) (hp : p ∈ w.sample) (hu : 1 ≤ u) :
+  |∑ i ∈ Twist.bad w.N (u / 2), E.second i p * Twist.sqWeight u i| ≤ 2 * A
+Twist.Local.omit {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {p : ℕ}
+  (e : Twist.Local w E) (h : Twist.Window.Admissible P w) (hp : p ∈ w.sample) (hu : 1 ≤ u) (ut : u ≤ w.T)
+  (hd : D ⊆ Twist.good w.N u) {B : ℝ} (g : ∑ i ∈ D, Real.log ↑i / √↑i ≤ B) :
+  |∑ i ∈ D, E.first i p * Twist.edgeWeight u i| ≤ 2 * B
+Twist.Local.square_abs {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (e : Twist.Local w E) (hu : 1 ≤ u) :
+  |Twist.squares w E u| ≤ 2 * (u / 4 + 12)
+Twist.Params.local_pos (P : Twist.Params) : 0 < P.localCost
+Twist.Params.rough_pos (P : Twist.Params) : 0 < P.rough
+Twist.rank_cost {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (a : Twist.Explicit P w E) (hu : 1 ≤ u) (ut : u < w.T)
+  (hd : D ⊆ Twist.good w.N u) {A B : ℝ} (ba : Twist.BadCost w.N A) (bo : ∑ i ∈ D, Real.log ↑i / √↑i ≤ B)
+  (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤
+    P.d * w.T - 2 * Twist.linearScore w E u D p + 2 * Twist.squares w E u + (2 * P.K + 2 + 8 * A + 4 * B)
+Twist.rank_reduced {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (a : Twist.Explicit P w E) (hu : 1 ≤ u) (ut : u < w.T)
+  (hd : D ⊆ Twist.good w.N u) (hc : ↑D.card ≤ P.pivotCap * w.T) (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤ P.d * w.T - 2 * Twist.linearScore w E u D p + 2 * Twist.squares w E u + P.localCost * Twist.loss w.T
+Twist.rank_inequality {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (a : Twist.Explicit P w E) (hu : 1 ≤ u) (ut : u < w.T)
+  (hd : Twist.Selected P w u D) (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤ P.d * w.T - 2 * Twist.linearScore w E u D p + 2 * Twist.squares w E u + P.localCost * Twist.loss w.T
+Twist.rough_rank {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (a : Twist.Explicit P w E) (hu : 1 ≤ u) (ut : u < w.T)
+  (hd : Twist.Selected P w u D) (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤ P.d * w.T + 2 * |Twist.linearScore w E u D p| + u + P.rough * Twist.loss w.T
+Twist.retained_good (w : Twist.Window) (u : ℝ) (D : Finset ℕ) : Twist.retained w u D ⊆ Twist.good w.N u
+Twist.trivial_score {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (hu : 1 ≤ u) (ut : u ≤ w.T) (D : Finset ℕ)
+  (hp : p ∈ w.sample) : |Twist.linearScore w E u D p| ≤ 48 * Real.exp (u / 2)
+Twist.centered_head_log {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (e : Twist.Local w E) (ht : 2 ≤ w.T) (hu : 1 ≤ u) :
+  |∑ i ∈ Twist.early w u, Twist.U E i * Twist.sqWeight u i| ≤ 30 * (1 + Real.log w.T)
+Twist.centered_head {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (e : Twist.Local w E) (ht : 2 ≤ w.T) (hu : 1 ≤ u) :
+  |∑ i ∈ Twist.early w u, Twist.U E i * Twist.sqWeight u i| ≤ 30 * Twist.loss w.T
+Twist.square_half {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (e : Twist.Local w E) (y : Twist.Symmetric P w E) (ht : 2 ≤ w.T) (hu : 1 ≤ u) (ut : u ≤ w.T) :
+  2 * Twist.squares w E u ≤ u / 2 + (84 + 8 * P.symCost) * Twist.loss w.T
+Twist.Params.fine_pos (P : Twist.Params) : 0 < P.fine
+Twist.fine_rank {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (e : Twist.Local w E) (a : Twist.Explicit P w E) (y : Twist.Symmetric P w E) (ht : 2 ≤ w.T) (hu : 1 ≤ u)
+  (ut : u < w.T) {D : Finset ℕ} (hd : Twist.Selected P w u D) {p : ℕ} (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤ P.d * w.T - 2 * Twist.linearScore w E u D p + u / 2 + P.fine * Twist.loss w.T
+Twist.singleton_estimate {s I : Finset ℕ} {x : ℕ → ℕ → ℝ} {β : ℝ} (h : Twist.Mixed s I x 1 β) (b : ℕ → ℝ) :
+  |Twist.avg s (Twist.score I b x)| ≤ β * Twist.mass I b
+Twist.average_detector {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (e : Twist.Local w E)
+  (hs : w.sample.Nonempty) (hu : 1 ≤ u) (ut : u < w.T) {D : Finset ℕ} (hd : Twist.Selected P w u D)
+  (hb : P.bias w.T * Real.exp (u / 2) ≤ 1) {A : ℝ}
+  (hA : ∀ p ∈ w.sample, ↑(E.rank p) * u ≤ P.d * w.T - 2 * Twist.linearScore w E u D p + u / 2 + A) :
+  Twist.rankMean w E * u ≤ P.d * w.T + u / 2 + A + 96
+Twist.mean_detector {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (e : Twist.Local w E) (a : Twist.Explicit P w E) (y : Twist.Symmetric P w E) (hs : w.sample.Nonempty) (ht : 2 ≤ w.T)
+  (hu : 1 ≤ u) (ut : u < w.T) {D : Finset ℕ} (hd : Twist.Selected P w u D) (hb : P.bias w.T * Real.exp (u / 2) ≤ 1) :
+  Twist.rankMean w E * u ≤ P.d * w.T + u / 2 + P.fine * Twist.loss w.T + 96
+Twist.mean_bound {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {ρ ε : ℝ} (h : Twist.Core P w E)
+  (y : Twist.Symmetric P w E) (ht : 2 ≤ w.T) (hr : 0 < ρ) (hr' : ρ < 2 * P.sigma) (hu : 1 / ρ ≤ w.T)
+  (hb : P.bias w.T ≤ 1) (hf : P.bias w.T * Real.exp (ρ / 2 * w.T) ≤ 1)
+  (hd : (P.fine + 96) * Twist.loss w.T ≤ ε * ρ * w.T) : Twist.rankMean w E ≤ P.d / ρ + 1 / 2 + ε
+Twist.first_moment {P : Twist.Params} {ρ ε : ℝ} (hr : 0 < ρ) (hr' : ρ < 2 * P.sigma) (he : 0 < ε) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve), Twist.Core P w E → Twist.Symmetric P w E → Twist.rankMean w E ≤ P.d / ρ + 1 / 2 + ε
+Twist.optimized_mean {ε : ℝ} (P : Twist.Params) (he : 0 < ε) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Core P w E → Twist.Symmetric P w E → Twist.rankMean w E ≤ P.d / (2 * P.sigma) + 1 / 2 + 2 * ε
+Twist.common_selection {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Core P w E)
+  (hb : P.bias w.T ≤ 1) (hu : 0 ≤ u) : ∃ D, Twist.Selected P w u D ∧ Twist.Common P w u D
+Twist.factorial_lower (n : ℕ) : ↑n * Real.log ↑n - ↑n ≤ Real.log ↑n.factorial
+Twist.reciprocal_charge {s : Finset ℕ} (hs : ∀ p ∈ s, Nat.Prime p) : ∑ p ∈ s, Real.log ↑p / ↑p * (1 / ↑p) ≤ 10
+Twist.higher_factor {p : ℕ} (h : Nat.Prime p) (n : ℕ) :
+  ↑(n.factorial.factorization p) * Real.log ↑p ≤ ↑n * (Real.log ↑p / ↑p + 2 * (Real.log ↑p / ↑p * (1 / ↑p)))
+Twist.mem_smallPrimes {i : ℕ} {y : ℝ} (h : 0 ≤ y) : i ∈ Twist.smallPrimes y ↔ Nat.Prime i ∧ ↑i ≤ y
+Twist.primary_weight {n : ℕ} (hn : 0 < n) : Real.log ↑n - 21 ≤ ∑ p ∈ n.factorial.primeFactors, Real.log ↑p / ↑p
+Twist.mertens {y : ℝ} (hy : 1 ≤ y) : Real.log y - 22 ≤ ∑ p ∈ Twist.smallPrimes y, Real.log ↑p / ↑p
+Twist.Band.mem_indices {L : ℝ} {j : ℕ} (hl : 0 ≤ L) : j ∈ Twist.Band.indices L ↔ ↑j ≤ L
+Twist.Band.active {u L : ℝ} {N p : ℕ} {I : Finset ℕ} (hu : 0 < u) (hl : 0 < L) (hi : I ⊆ Twist.good N u) (hp : p ∈ I) :
+  Twist.Band.index u L p ∈ Twist.Band.indices L
+Twist.Band.location {u L : ℝ} {N j p : ℕ} {I : Finset ℕ} (hu : 0 < u) (hl : 0 < L) (hi : I ⊆ Twist.good N u)
+  (hp : p ∈ Twist.Band.part I u L j) :
+  Twist.Band.top u L j - u / L < Real.log ↑p ∧ Real.log ↑p ≤ Twist.Band.top u L j ∧ 1 - Real.log ↑p / u ≤ (↑j + 1) / L
+Twist.Band.shorter {u L : ℝ} {N j : ℕ} {I : Finset ℕ} (hu : 0 < u) (hl : 0 < L) (hi : I ⊆ Twist.good N u) :
+  Twist.Band.part I u L j ⊆ Twist.good N (Twist.Band.top u L j)
+Twist.Band.top_nonneg {u L : ℝ} {j : ℕ} (hu : 0 < u) (hl : 0 < L) (hj : j ∈ Twist.Band.indices L) :
+  0 ≤ Twist.Band.top u L j
+Twist.Params.exponent_pos (P : Twist.Params) : 0 < P.exponent
+Twist.choose_order {P : Twist.Params} {b : ℝ} (hb : 0 < b) (ha : b < P.exponent) : Nonempty (Twist.Choice P b)
+Twist.Choice.gap_pos {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : 0 < a.gap
+Twist.Choice.A_pos {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : 0 < a.A
+Twist.Choice.A_one {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : 1 < a.A
+Twist.Choice.slope_pos {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : 0 < a.slope
+Twist.Choice.slope_one {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : a.slope < 1
+Twist.Choice.majorant_pos {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) : 0 < a.majorant
+Twist.Choice.order_parameters {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) :
+  ∃ δ η, 0 < δ ∧ 0 < η ∧ η < P.sigma ∧ a.A = P.d * (1 + δ) ∧ a.slope = (P.sigma - η) / a.A
+Twist.Band.exponent_ceiling (P : Twist.Params) : P.exponent ≤ 1 / 4
+Twist.Band.base_one (P : Twist.Params) : 1 ≤ Twist.Band.base P
+Twist.Band.Regime.l_one {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : 1 < L
+Twist.Band.Regime.l_pos {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : 0 < L
+Twist.Band.Regime.l_le {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : L ≤ R
+Twist.Band.Regime.r_pos {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : 0 < R
+Twist.Band.Regime.t_pos {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : 0 < T
+Twist.Band.Regime.support_eq {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) :
+  Twist.Band.width P T R L * R = (P.d + 4 / L) * T
+Twist.Band.Regime.support_upper {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) :
+  Twist.Band.width P T R L ≤ (P.d + 4) * T / R
+Twist.Band.Regime.enough {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : L ≤ Twist.Band.width P T R L
+Twist.Band.Regime.small {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) :
+  Twist.Band.width P T R L ≤ T / L
+Twist.Band.Regime.before {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) : Twist.Band.width P T R L < T
+Twist.Band.cube_small {A : ℝ} (ha : 0 < A) : ∀ᶠ (x : ℝ) in Filter.atTop, A * Real.log x ^ 3 ≤ x
+Twist.Band.small_cost {P : Twist.Params} {T L : ℝ} (ht : 0 < T) (hl : 1 ≤ Real.log T) (pl : 0 < L) (h : L ≤ Real.log T)
+  (b : 2 * P.rough ^ 2 * Real.log T ^ 3 ≤ T) : P.rough * Twist.loss T ≤ T / L
+Twist.Band.expense_pos (P : Twist.Params) : 0 < Twist.Band.expense P
+Twist.Band.small_bias {P : Twist.Params} {T L : ℝ} (hl : 1 ≤ Real.log T) (pl : 0 < L) (h : L ≤ Real.log T)
+  (b : Twist.Band.expense P / P.sigma * Real.log T ^ 3 ≤ T) : P.bias T * Real.exp (P.sigma * (1 - 1 / L) * T) ≤ 1
+Twist.Band.short_sum {s : Finset ℕ} {v a : ℝ} (hv : 0 ≤ v) (ha : 0 < a)
+  (hs : ∀ p ∈ s, Nat.Prime p ∧ v - a < Real.log ↑p ∧ Real.log ↑p ≤ v) : ∑ p ∈ s, Real.log ↑p / ↑p ≤ a + 25
+Twist.Band.band_sum {N j : ℕ} {I : Finset ℕ} {u L : ℝ} (hl : 0 < L) (hu : L ≤ u) (hi : I ⊆ Twist.good N u)
+  (hj : j ∈ Twist.Band.indices L) : ∑ p ∈ Twist.Band.part I u L j, Real.log ↑p / ↑p ≤ 26 * (u / L)
+Twist.Band.band_coeff {w : Twist.Window} {E : Twist.Curve} {u L : ℝ} {j p : ℕ} {I : Finset ℕ} (e : Twist.Local w E)
+  (hl : 1 ≤ L) (hu : L ≤ u) (hi : I ⊆ Twist.good w.N u) (hp : p ∈ Twist.Band.part I u L j) :
+  Twist.coeff E u p ^ 2 ≤ 4 * ((↑j + 1) / L) ^ 2 * u * (Real.log ↑p / ↑p)
+Twist.Band.band_variance {w : Twist.Window} {E : Twist.Curve} {u L : ℝ} {j : ℕ} {I : Finset ℕ} (e : Twist.Local w E)
+  (hl : 1 ≤ L) (hu : L ≤ u) (hi : I ⊆ Twist.good w.N u) (hj : j ∈ Twist.Band.indices L) :
+  Twist.variance (Twist.Band.part I u L j) (Twist.coeff E u) ≤ 104 * (↑j + 1) ^ 2 * u ^ 2 / L ^ 3
+Twist.Band.band_mass {w : Twist.Window} {E : Twist.Curve} {u L : ℝ} {j : ℕ} {I : Finset ℕ} (e : Twist.Local w E)
+  (hl : 1 ≤ L) (hu : L ≤ u) (hi : I ⊆ Twist.good w.N u) (hj : j ∈ Twist.Band.indices L) :
+  Twist.mass (Twist.Band.part I u L j) (Twist.coeff E u) ≤ 48 * Real.exp (Twist.Band.top u L j / 2)
+Twist.flag_yes {P : Prop} (h : P) : Twist.flag P = 1
+Twist.flag_no {P : Prop} (h : ¬P) : Twist.flag P = 0
+Twist.prob_eq (s : Finset ℕ) (P : ℕ → Prop) [DecidablePred P] : Twist.prob s P = ↑(Finset.filter P s).card / ↑s.card
+Twist.prob_mono {s : Finset ℕ} {P Q : ℕ → Prop} (h : ∀ p ∈ s, P p → Q p) : Twist.prob s P ≤ Twist.prob s Q
+Twist.prob_congr {s : Finset ℕ} {P Q : ℕ → Prop} (h : ∀ p ∈ s, P p ↔ Q p) : Twist.prob s P = Twist.prob s Q
+Twist.prob_unit {s : Finset ℕ} (hs : s.Nonempty) (P : ℕ → Prop) : Twist.prob s P ≤ 1
+Twist.prob_none {s : Finset ℕ} {P : ℕ → Prop} (h : ∀ p ∈ s, ¬P p) : Twist.prob s P = 0
+Twist.even_markov {s : Finset ℕ} {P : ℕ → Prop} {x : ℕ → ℝ} {t : ℝ} (ht : 0 ≤ t) (h : ∀ p ∈ s, P p → t ≤ |x p|)
+  (k : ℕ) : Twist.prob s P * t ^ (2 * k) ≤ Twist.avg s fun p => x p ^ (2 * k)
+Twist.detector_moment {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {D : Finset ℕ} {k : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (hs : w.sample.Nonempty) (hu : 1 ≤ u) (ut : u ≤ w.T)
+  (hd : Twist.Selected P w u D) (hk : 2 * ↑k * u ≤ w.T) :
+  (Twist.avg w.sample fun p => Twist.linearScore w E u D p ^ (2 * k)) ≤
+    (32 * ↑k * u ^ 2) ^ k + P.bias w.T * Real.exp (↑k * u) * (48 ^ 2) ^ k
+Twist.Band.local_moment {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u L : ℝ} {D : Finset ℕ} {j k : ℕ}
+  (h : Twist.Core P w E) (hs : w.sample.Nonempty) (hl : 1 ≤ L) (hu : L ≤ u) (ut : u ≤ w.T) (hd : Twist.Common P w u D)
+  (hj : j ∈ Twist.Band.indices L) (hk : 2 * ↑k * Twist.Band.top u L j ≤ w.T)
+  (hf : P.bias w.T * Real.exp (↑k * Twist.Band.top u L j) ≤ 1) :
+  (Twist.avg w.sample fun p => Twist.Band.piece w E u L D j p ^ (2 * k)) ≤
+    (2 * ↑k * (104 * (↑j + 1) ^ 2 * u ^ 2 / L ^ 3)) ^ k + (48 ^ 2) ^ k
+Twist.Band.support_slack {L : ℝ} (hl : 8 ≤ L) (j : ℕ) : (1 + (↑j - 4) / L) * (1 - ↑j / L) ≤ 1 - 3 / L
+Twist.Band.base_slack {L : ℝ} (P : Twist.Params) (hl : 8 ≤ L) :
+  P.exponent * (P.d + 4 / L) * (1 - 3 / L) ≤ P.sigma * (1 - 1 / L)
+Twist.Band.Regime.order_bound {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) (j : ℕ) :
+  ↑(Twist.Band.order P R L j) ≤ P.exponent * R * (1 + (↑j - 4) / L)
+Twist.Band.Regime.twice_order {P : Twist.Params} {T R L : ℝ} {j : ℕ} (r : Twist.Band.Regime P T R L)
+  (hj : j ∈ Twist.Band.indices L) : ↑(Twist.Band.order P R L j) ≤ 2 * P.exponent * R
+Twist.Band.Regime.order_le {P : Twist.Params} {T R L : ℝ} {j : ℕ} (r : Twist.Band.Regime P T R L)
+  (hj : j ∈ Twist.Band.indices L) : ↑(Twist.Band.order P R L j) ≤ R
+Twist.Band.Regime.budget {P : Twist.Params} {T R L : ℝ} {j : ℕ} (r : Twist.Band.Regime P T R L)
+  (hj : j ∈ Twist.Band.indices L) :
+  ↑(Twist.Band.order P R L j) * Twist.Band.top (Twist.Band.width P T R L) L j ≤ P.sigma * (1 - 1 / L) * T
+Twist.Band.Regime.limit {P : Twist.Params} {T R L : ℝ} {j : ℕ} (r : Twist.Band.Regime P T R L)
+  (hj : j ∈ Twist.Band.indices L) : 2 * ↑(Twist.Band.order P R L j) * Twist.Band.top (Twist.Band.width P T R L) L j ≤ T
+Twist.Band.Regime.absorbs {P : Twist.Params} {T R L : ℝ} {j : ℕ} (r : Twist.Band.Regime P T R L)
+  (hj : j ∈ Twist.Band.indices L) :
+  P.bias T * Real.exp (↑(Twist.Band.order P R L j) * Twist.Band.top (Twist.Band.width P T R L) L j) ≤ 1
+Twist.Band.threshold_pos {T L : ℝ} (ht : 0 < T) (hl : 0 < L) (j : ℕ) : 0 < Twist.Band.threshold T L j
+Twist.Band.reciprocal_squares (m : ℕ) : ∑ j ∈ Finset.range m, 1 / (↑j + 1) ^ 2 ≤ 2 - 2 / (↑m + 1)
+Twist.Band.small_thresholds {T L : ℝ} (ht : 0 < T) (hl : 0 < L) :
+  ∑ j ∈ Twist.Band.indices L, Twist.Band.threshold T L j < T / L
+Twist.Band.split_sum {N : ℕ} {I : Finset ℕ} {u L : ℝ} (hi : I ⊆ Twist.good N u) (hu : 0 < u) (hl : 0 < L) (b : ℕ → ℝ)
+  (p : ℕ) :
+  Twist.score I b Twist.signAt p = ∑ j ∈ Twist.Band.indices L, Twist.score (Twist.Band.part I u L j) b Twist.signAt p
+Twist.Band.large_part {N : ℕ} {I : Finset ℕ} {u L T : ℝ} (hi : I ⊆ Twist.good N u) (hu : 0 < u) (hl : 0 < L)
+  (ht : 0 < T) {b : ℕ → ℝ} {p : ℕ} (h : T / L ≤ |Twist.score I b Twist.signAt p|) :
+  ∃ j ∈ Twist.Band.indices L, Twist.Band.threshold T L j ≤ |Twist.score (Twist.Band.part I u L j) b Twist.signAt p|
+Twist.Band.probability_cover {s I : Finset ℕ} {A : ℕ → Prop} {B : ℕ → ℕ → Prop} (h : ∀ p ∈ s, A p → ∃ j ∈ I, B j p) :
+  Twist.prob s A ≤ ∑ j ∈ I, Twist.prob s (B j)
+Twist.Band.Regime.scale_id {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) (j : ℕ) :
+  Twist.Band.ratio P R L j * Twist.Band.threshold T L j ^ 2 = 2500 * (P.d + 4) ^ 2 * (↑j + 1) ^ 2 * T ^ 2 / (L ^ 3 * R)
+Twist.Band.Regime.control_mass {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) (j : ℕ) :
+  48 ^ 2 ≤ Twist.Band.ratio P R L j * Twist.Band.threshold T L j ^ 2
+Twist.Band.Regime.control_variance {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) {j : ℕ}
+  (hj : j ∈ Twist.Band.indices L) :
+  2 * ↑(Twist.Band.order P R L j) * (104 * (↑j + 1) ^ 2 * Twist.Band.width P T R L ^ 2 / L ^ 3) ≤
+    Twist.Band.ratio P R L j * Twist.Band.threshold T L j ^ 2
+Twist.Choice.length_eq {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (T : ℝ) :
+  a.length R T * R = a.A * T
+Twist.Choice.moment_bound {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) (hr : 0 ≤ R) : ↑(a.moment R) ≤ a.slope * R
+Twist.Choice.moment_le {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) (hr : 0 ≤ R) : ↑(a.moment R) ≤ R
+Twist.Choice.length_lower {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T) :
+  1 ≤ a.length R T
+Twist.Choice.length_upper {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : a.A < R) (ht : 0 < T) :
+  a.length R T < T
+Twist.Choice.length_gap {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : 0 ≤ T)
+  (h : a.A / a.gap ≤ R) : a.length R T ≤ a.gap * T
+Twist.Choice.budget {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T) :
+  ↑(a.moment R) * a.length R T ≤ a.slope * a.A * T
+Twist.Choice.product_limit {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T) :
+  2 * ↑(a.moment R) * a.length R T < T
+Twist.Choice.absorption {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T)
+  (hs : P.bias T * Real.exp (a.slope * a.A * T) ≤ 1) : P.bias T * Real.exp (↑(a.moment R) * a.length R T) ≤ 1
+Twist.Choice.growing_order {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) {s : ℝ} (h : s < a.slope) :
+  ∀ᶠ (R : ℝ) in Filter.atTop, s * R ≤ ↑(a.moment R)
+Twist.Choice.scale_id {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (T : ℝ) :
+  a.majorant / R * (a.gap * T) ^ 2 = (32 * a.A ^ 2 + 48 ^ 2) * T ^ 2 / R
+Twist.Choice.control_variance {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (T : ℝ) :
+  32 * ↑(a.moment R) * a.length R T ^ 2 ≤ a.majorant / R * (a.gap * T) ^ 2
+Twist.Choice.control_mass {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T)
+  (ht' : 1 ≤ T) : 48 ^ 2 ≤ a.majorant / R * (a.gap * T) ^ 2
+Twist.Choice.absorb_both {P : Twist.Params} {b R T : ℝ} (a : Twist.Choice P b) (hr : 0 < R) (ht : R ≤ T) (ht' : 1 ≤ T)
+  (hs : P.bias T * Real.exp (a.slope * a.A * T) ≤ 1) :
+  (32 * ↑(a.moment R) * a.length R T ^ 2) ^ a.moment R +
+      P.bias T * Real.exp (↑(a.moment R) * a.length R T) * (48 ^ 2) ^ a.moment R ≤
+    2 * (a.majorant / R) ^ a.moment R * (a.gap * T) ^ (2 * a.moment R)
+Twist.Choice.force_score {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) {w : Twist.Window} {E : Twist.Curve}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (f : Twist.Explicit P w E) (hr : a.A < R)
+  (hg : a.A / a.gap ≤ R) (ht : R ≤ w.T) (hs : P.rough * Twist.loss w.T ≤ a.gap * w.T) {D : Finset ℕ}
+  (hd : Twist.Selected P w (a.length R w.T) D) {p : ℕ} (hp : p ∈ w.sample) (he : R ≤ ↑(E.rank p)) :
+  a.gap * w.T ≤ |Twist.linearScore w E (a.length R w.T) D p|
+Twist.Choice.markov_step {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) {w : Twist.Window} {E : Twist.Curve}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (f : Twist.Explicit P w E) (hr : a.A < R)
+  (hg : a.A / a.gap ≤ R) (ht : R ≤ w.T) (hs : P.rough * Twist.loss w.T ≤ a.gap * w.T) {D : Finset ℕ}
+  (hd : Twist.Selected P w (a.length R w.T) D) :
+  (Twist.prob w.sample fun p => R ≤ ↑(E.rank p)) * (a.gap * w.T) ^ (2 * a.moment R) ≤
+    Twist.avg w.sample fun p => Twist.linearScore w E (a.length R w.T) D p ^ (2 * a.moment R)
+Twist.Choice.large_rank {P : Twist.Params} {b R : ℝ} (a : Twist.Choice P b) {w : Twist.Window} {E : Twist.Curve}
+  (h : Twist.Core P w E) (hr : a.A < R) (hg : a.A / a.gap ≤ R) (ht : R ≤ w.T) (hb : P.bias w.T ≤ 1)
+  (hs : P.rough * Twist.loss w.T ≤ a.gap * w.T) (hf : P.bias w.T * Real.exp (a.slope * a.A * w.T) ≤ 1) :
+  Twist.tail w.sample E.rank R ≤ 2 * (a.majorant / R) ^ a.moment R
+Twist.Band.Regime.detects {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {R L : ℝ}
+  (r : Twist.Band.Regime P w.T R L) (h : Twist.Core P w E) {D : Finset ℕ}
+  (hd : Twist.Selected P w (Twist.Band.width P w.T R L) D) {p : ℕ} (hp : p ∈ w.sample) (he : R ≤ ↑(E.rank p)) :
+  w.T / L ≤ |Twist.linearScore w E (Twist.Band.width P w.T R L) D p|
+Twist.Band.Regime.price {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {R L : ℝ}
+  (r : Twist.Band.Regime P w.T R L) (h : Twist.Core P w E) (hs : w.sample.Nonempty) {D : Finset ℕ}
+  (hd : Twist.Common P w (Twist.Band.width P w.T R L) D) {j : ℕ} (hj : j ∈ Twist.Band.indices L) :
+  (Twist.prob w.sample fun p =>
+      Twist.Band.threshold w.T L j ≤ |Twist.Band.piece w E (Twist.Band.width P w.T R L) L D j p|) ≤
+    Twist.Band.bound P R L j
+Twist.Band.Regime.cover {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {R L : ℝ}
+  (r : Twist.Band.Regime P w.T R L) (h : Twist.Core P w E) (hb : P.bias w.T ≤ 1) :
+  Twist.tail w.sample E.rank R ≤ ∑ j ∈ Twist.Band.indices L, Twist.Band.bound P R L j
+Twist.Band.log_index (j : ℕ) : 12 * Real.log (↑j + 1) ≤ ↑j + 12 * Real.log 12
+Twist.Band.Regime.order_floor {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) (j : ℕ) :
+  P.exponent * R * (L + ↑j - 4) - L ≤ ↑(Twist.Band.order P R L j) * L
+Twist.Band.Regime.log_floor {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) (j : ℕ) :
+  P.exponent * R * (Real.log L - 4) - L ≤ ↑(Twist.Band.order P R L j) * Real.log L
+Twist.Band.Regime.log_cost {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) {j : ℕ}
+  (hj : j ∈ Twist.Band.indices L) :
+  ↑(Twist.Band.order P R L j) * (Real.log (Twist.Band.base P) + 6 * Real.log (↑j + 1)) ≤
+    P.exponent * R * (2 * Real.log (Twist.Band.base P) + ↑j + 12 * Real.log 12)
+Twist.Band.Regime.power_price {P : Twist.Params} {T R L : ℝ} (r : Twist.Band.Regime P T R L) {j : ℕ}
+  (hj : j ∈ Twist.Band.indices L) :
+  Twist.Band.ratio P R L j ^ Twist.Band.order P R L j ≤
+    Real.exp (Twist.Band.charge P * R - P.exponent * R * (L + Real.log L))
+Twist.Band.Regime.summed {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {R L : ℝ}
+  (r : Twist.Band.Regime P w.T R L) (h : Twist.Core P w E) (hb : P.bias w.T ≤ 1) :
+  Twist.tail w.sample E.rank R ≤ Twist.Band.edge P (Twist.Band.charge P + 2) R
+Twist.Band.edge_mono {P : Twist.Params} {R K K' : ℝ} (h : K ≤ K') (hr : 0 ≤ R) :
+  Twist.Band.edge P K R ≤ Twist.Band.edge P K' R
+Twist.Band.edge_one {P : Twist.Params} {R U K : ℝ} (h : 2 * P.exponent * U ≤ K) (hr : 2 ≤ R) (hu : R ≤ U) :
+  1 ≤ Twist.Band.edge P K R
+Twist.individual {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} {p : ℕ}
+  (h : Twist.Window.Admissible P w) (e : Twist.Local w E) (a : Twist.Explicit P w E) (hu : 1 ≤ u) (ut : u < w.T)
+  (hp : p ∈ w.sample) : ↑(E.rank p) * u ≤ P.d * w.T + 96 * Real.exp (u / 2) + u + P.rough * Twist.loss w.T
+Twist.length_bounds {δ : ℝ} (hd : 0 < δ) (hd' : δ ≤ 1 / 2) :
+  ∀ᶠ (T : ℝ) in Filter.atTop,
+    1 ≤ Twist.lengthAt T ∧
+      Twist.lengthAt T ≤ δ * T ∧
+        (2 - 2 * δ) * Real.log T ≤ Twist.lengthAt T ∧ 96 * Real.exp (Twist.lengthAt T / 2) ≤ δ * T
+Twist.mestre (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Window.Admissible P w →
+            Twist.Local w E → Twist.Explicit P w E → ∀ p ∈ w.sample, ↑(E.rank p) * Real.log w.T ≤ (P.d / 2 + ε) * w.T
+Twist.rank_cutoff (P : Twist.Params) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Window.Admissible P w → Twist.Local w E → Twist.Explicit P w E → ∀ p ∈ w.sample, ↑(E.rank p) ≤ w.T
+Twist.Band.rank_scales (P : Twist.Params) :
+  ∀ᶠ (R : ℝ) in Filter.atTop, 8 ≤ Real.log R ∧ Real.log R ^ 3 ≤ R ∧ (P.d + 4) * Real.log R ≤ R
+Twist.Band.time_scales (P : Twist.Params) :
+  ∀ᶠ (T : ℝ) in Filter.atTop,
+    P.bias T ≤ 1 ∧
+      ∀ (L : ℝ),
+        1 ≤ L → L ≤ Real.log T → P.rough * Twist.loss T ≤ T / L ∧ P.bias T * Real.exp (P.sigma * (1 - 1 / L) * T) ≤ 1
+Twist.Band.endpoint_tail (P : Twist.Params) :
+  ∃ K T₀,
+    0 < K ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              w.sample.Nonempty ∧ ∀ (R : ℝ), 2 ≤ R → Twist.tail w.sample E.rank R ≤ Twist.Band.edge P K R
+Twist.Choice.power_estimate {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) :
+  ∀ᶠ (R : ℝ) in Filter.atTop, (a.majorant / R) ^ a.moment R ≤ Twist.decay b R
+Twist.bounded_decay {b R : ℝ} (hb : 0 < b) (hr : 0 ≤ R) {U : ℝ} (hu : R ≤ U) :
+  1 ≤ Real.exp (b * U ^ 2) * Twist.decay b R
+Twist.decay_mono {b R c : ℝ} (h : c ≤ b) (hr : 1 ≤ R) : Twist.decay b R ≤ Twist.decay c R
+Twist.geometricBound {z : ℝ} (hz : 0 ≤ z) (h : z < 1) (m : ℕ) : ∑ j ∈ Finset.range m, z ^ j ≤ 1 / (1 - z)
+Twist.deltaSum (g : ℕ → ℝ) (n : ℕ) : ∑ j ∈ Finset.range (n + 1), Twist.delta g j = g n
+Twist.deltaBound {g : ℕ → ℝ} (hg : ∀ (n : ℕ), 0 ≤ g n) (j : ℕ) : Twist.delta g j ≤ g j
+Twist.truncateDelta (g : ℕ → ℝ) {n M : ℕ} (h : n ≤ M) :
+  g n = ∑ j ∈ Finset.range (M + 1), if j ≤ n then Twist.delta g j else 0
+Twist.finite_summation.{u_1} {α : Type u_1} (s : Finset α) (r : α → ℕ) (g : ℕ → ℝ) :
+  ∑ e ∈ s, g (r e) = ∑ j ∈ Finset.range (s.sup r + 1), Twist.delta g j * ↑{e ∈ s | j ≤ r e}.card
+Twist.logShift (j : ℕ) : ↑j * Real.log (2 + ↑j) ≤ ↑j * Real.log ↑j + 2
+Twist.logGrowth (j : ℕ) : ↑j * Real.log 2 - Real.log 2 ≤ ↑j * Real.log ↑j
+Twist.momentDecay {a c : ℝ} (hc : 0 < c) (ha : c < a) (j : ℕ) :
+  Twist.rankWeight c j * Twist.decay a ↑j ≤
+    Real.exp (2 * c + (a - c) * Real.log 2) * Real.exp (-(a - c) * Real.log 2) ^ j
+Twist.Choice.uniform {P : Twist.Params} {b : ℝ} (a : Twist.Choice P b) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E → w.sample.Nonempty ∧ ∀ (R : ℝ), 0 ≤ R → Twist.tail w.sample E.rank R ≤ C * Twist.decay b R
+Twist.uniform_tail {P : Twist.Params} {b : ℝ} (hb : 0 < b) (ha : b < P.exponent) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E → w.sample.Nonempty ∧ ∀ (R : ℝ), 0 ≤ R → Twist.tail w.sample E.rank R ≤ C * Twist.decay b R
+Twist.sumFromTail {r : ℕ → ℕ} {a c K : ℝ} (hK : 0 < K) (hc : 0 < c) (ha : c < a) (s : Finset ℕ)
+  (h : ∀ (j : ℕ), ↑{e ∈ s | j ≤ r e}.card ≤ K * Twist.decay a ↑j) :
+  ∑ e ∈ s, Twist.rankWeight c (r e) ≤
+    K * (Real.exp (2 * c + (a - c) * Real.log 2) * (1 / (1 - Real.exp (-(a - c) * Real.log 2))))
+Twist.tail_card (s : Finset ℕ) (r : ℕ → ℕ) (j : ℕ) : Twist.tail s r ↑j = ↑{p ∈ s | j ≤ r p}.card / ↑s.card
+Twist.moment_from_tail {r : ℕ → ℕ} {a c : ℝ} (hc : 0 < c) (ha : c < a) {K : ℝ} (hK : 0 < K) {s : Finset ℕ}
+  (hs : s.Nonempty) (h : ∀ (R : ℝ), 0 ≤ R → Twist.tail s r R ≤ K * Twist.decay a R) :
+  Twist.exponentialMean s r c ≤
+    K * (Real.exp (2 * c + (a - c) * Real.log 2) * (1 / (1 - Real.exp (-(a - c) * Real.log 2))))
+Twist.uniform_moment {c : ℝ} {P : Twist.Params} (hc : 0 < c) (h : c < P.exponent) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve), Twist.Core P w E → w.sample.Nonempty ∧ Twist.exponentialMean w.sample E.rank c ≤ C
+Twist.Band.first_shift {x : ℝ} (hx : 3 ≤ x) : Real.log (2 + x) ≤ Real.log 2 + Real.log x
+Twist.Band.second_shift {x : ℝ} (hx : 3 ≤ x) : Real.log (Real.log (3 + x)) ≤ Real.log 2 + Real.log (Real.log x)
+Twist.Band.below {P : Twist.Params} {c : ℝ} (K A : ℝ) (hc : c < P.exponent) : Twist.Band.Saving P K c A
+Twist.Band.at_edge (P : Twist.Params) (K : ℝ) :
+  Twist.Band.Saving P K P.exponent (-(K + 2 * P.exponent * Real.log 2 + 1))
+Twist.Band.paid {P : Twist.Params} {x K c A : ℝ} (hx : 3 ≤ x) (hc : 0 ≤ c)
+  (h : K + A + (P.exponent + c) * Real.log 2 + 1 ≤ (P.exponent - c) * Real.log (Real.log x)) :
+  Twist.Band.weight P c A x * Twist.Band.edge P K x ≤ Real.exp (-x)
+Twist.Band.geometric_majorant {P : Twist.Params} {K c A : ℝ} (hc : 0 ≤ c) (h : Twist.Band.Saving P K c A) :
+  ∃ M,
+    1 ≤ M ∧
+      ∀ (s : Finset ℕ) (r : ℕ → ℕ),
+        s.Nonempty →
+          (∀ (R : ℝ), 2 ≤ R → Twist.tail s r R ≤ Twist.Band.edge P K R) →
+            ∀ (j : ℕ), Twist.Band.weight P c A ↑j * Twist.tail s r ↑j ≤ M * Real.exp (-1) ^ j
+Twist.Band.integrate {P : Twist.Params} {K c A : ℝ} (hc : 0 ≤ c) (h : Twist.Band.Saving P K c A) :
+  ∃ C,
+    0 < C ∧
+      ∀ (s : Finset ℕ) (r : ℕ → ℕ),
+        s.Nonempty →
+          (∀ (R : ℝ), 2 ≤ R → Twist.tail s r R ≤ Twist.Band.edge P K R) →
+            (Twist.avg s fun p => Twist.Band.weight P c A ↑(r p)) ≤ C
+Twist.Band.endpoint_moment {P : Twist.Params} {c : ℝ} (hc : 0 ≤ c) (hl : c < P.exponent) (A : ℝ) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E → w.sample.Nonempty ∧ (Twist.avg w.sample fun p => Twist.Band.weight P c A ↑(E.rank p)) ≤ C
+Twist.Band.first_critical (P : Twist.Params) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E → w.sample.Nonempty ∧ Twist.exponentialMean w.sample E.rank P.exponent ≤ C
+Twist.Band.both_critical (P : Twist.Params) :
+  ∃ D C T₀,
+    0 < D ∧
+      0 < C ∧
+        ∀ (w : Twist.Window),
+          T₀ ≤ w.T →
+            ∀ (E : Twist.Curve),
+              Twist.Core P w E →
+                w.sample.Nonempty ∧ (Twist.avg w.sample fun p => Twist.Band.weight P P.exponent (-D) ↑(E.rank p)) ≤ C
+Twist.Band.algebraic_edge (P : Twist.Params) :
+  ∃ K T₀,
+    0 < K ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.WeakBSD w E →
+                w.sample.Nonempty ∧ ∀ (R : ℝ), 2 ≤ R → Twist.tail w.sample E.algebraic R ≤ Twist.Band.edge P K R
+Twist.Band.algebraic_weight {P : Twist.Params} {c : ℝ} (hc : 0 ≤ c) (hl : c < P.exponent) (A : ℝ) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.WeakBSD w E →
+                w.sample.Nonempty ∧ (Twist.avg w.sample fun p => Twist.Band.weight P c A ↑(E.algebraic p)) ≤ C
+Twist.Turan.off_diagonal {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) {x : ℝ} (hx : x ∈ Set.Icc 0 1) (i j : ℕ) :
+  g (x + ↑i - ↑j) = (if i = j then g x else 0) + if i + 1 = j then g (1 - x) else 0
+Twist.Turan.cross {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) {x : ℝ} (hx : x ∈ Set.Icc 0 1) (m : ℕ) :
+  ∑ i ∈ Finset.range (m + 1), ∑ j ∈ Finset.range (m + 1), g (x + ↑i - ↑j) = (↑m + 1) * g x + ↑m * g (1 - x)
+Twist.Turan.same_row {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) (m : ℕ) :
+  ∑ i ∈ Finset.range (m + 1), ∑ j ∈ Finset.range (m + 1), g (↑i - ↑j) = ↑m + 1
+Twist.Turan.finite_rows {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) {x : ℝ} (hx : x ∈ Set.Icc 0 1) (m : ℕ) :
+  (↑m + 1) * g x + ↑m * g (1 - x) ≤ ↑m + 1
+Twist.Turan.reflection {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) {x : ℝ} (hx : x ∈ Set.Icc 0 1) : g x + g (1 - x) ≤ 1
+Twist.Turan.paired_integral {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) :
+  ∫ (t : ℝ) in -1..1, g t = ∫ (t : ℝ) in 0..1, g t + g (1 - t)
+Twist.Turan.upper {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) : ∫ (t : ℝ) in -1..1, g t ≤ 1
+Twist.Turan.product (x y : ℝ) :
+  (fun t => Twist.Turan.segment x t * Twist.Turan.segment y t) =
+    (Set.Ioc (max x y) (min (x + 1) (y + 1))).indicator fun x => 1
+Twist.Turan.product_integrable (x y : ℝ) :
+  MeasureTheory.Integrable (fun t => Twist.Turan.segment x t * Twist.Turan.segment y t) MeasureTheory.volume
+Twist.Turan.overlap (x y : ℝ) :
+  ∫ (t : ℝ), Twist.Turan.segment x t * Twist.Turan.segment y t = Twist.Turan.triangle (x - y)
+Twist.Turan.triangle_positive : Twist.Turan.Positive Twist.Turan.triangle
+Twist.Turan.triangle_test : Twist.Turan.TestFunction Twist.Turan.triangle
+Twist.Turan.attains : ∫ (t : ℝ) in -1..1, Twist.Turan.triangle t = 1
+Twist.Turan.extremal :
+  Twist.Turan.TestFunction Twist.Turan.triangle ∧
+    ∀ (g : ℝ → ℝ), Twist.Turan.TestFunction g → ∫ (t : ℝ) in -1..1, g t ≤ ∫ (t : ℝ) in -1..1, Twist.Turan.triangle t
+Twist.Turan.conductor_term {g : ℝ → ℝ} (h : Twist.Turan.TestFunction g) (hg : 0 < ∫ (t : ℝ) in -1..1, g t) {d ρ : ℝ}
+  (hd : 0 < d) (hr : 0 < ρ) : d / ρ + 1 / 2 ≤ d / (ρ * ∫ (t : ℝ) in -1..1, g t) + 1 / 2
+Twist.parity_floor {n : ℕ} (h : (-1) ^ n = -1) : 3 - 2 * Twist.flag (n = 1) ≤ ↑n
+Twist.odd_floor {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} (h : Twist.Window.Admissible P w)
+  (hs : w.sample.Nonempty) (root : Twist.RootLaw w E) (f : Twist.Force w E (-1)) :
+  (3 - 2 * Twist.prob w.sample fun p => E.rank p = 1) ≤ Twist.rankMean w E
+Twist.share_positive (P : Twist.Params) : 0 < P.share ↔ 9 / 10 + P.lam + P.kappa / 5 < P.theta
+Twist.fixed_share (P : Twist.Params) (hk : P.kappa = 0) (hl : P.lam = 0) (ht : P.theta = 1) : P.share = 1 / 4
+Twist.theorem2 (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Core P w E →
+            Twist.Symmetric P w E →
+              Twist.RootLaw w E →
+                Twist.Force w E (-1) → w.sample.Nonempty ∧ P.share - ε ≤ Twist.prob w.sample fun p => E.rank p = 1
+Twist.theorem2_gzk (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Core P w E →
+            Twist.Symmetric P w E →
+              Twist.RootLaw w E →
+                Twist.Force w E (-1) →
+                  Twist.GZK w E →
+                    w.sample.Nonempty ∧
+                      P.share - ε ≤ Twist.prob w.sample fun p => E.rank p = 1 ∧ E.algebraic p = 1 ∧ E.finiteSha p
+Twist.cyclotomic_budget {Q : ℕ} {T K : ℝ} {P : Twist.Params} {F : Twist.Cell} (hq : 0 < Q) (hf : 0 < F.disc)
+  (hd : F.disc ≤ Q ^ F.degree) (hn : F.degree ≤ Q) (hk : 1 ≤ K) (ht : 1 ≤ T) (hu : ↑Q ≤ K * Real.exp (P.lam * T)) :
+  F.cost T ≤ (2 + K + P.lam) * K * P.scale T
+Twist.modulus_smaller {K : ℝ} (P : Twist.Params) (hk : 0 < K) :
+  ∀ᶠ (T : ℝ) in Filter.atTop, K * Real.exp (P.lam * T) < Real.exp T
+Twist.density_deriv {v : ℝ} (hv : 1 < v) : HasDerivAt (fun x => -(Real.log x)⁻¹) (Twist.densityWeight v) v
+Twist.density_continuous {X Y : ℝ} (hx : 1 < X) (h : X ≤ Y) : ContinuousOn Twist.densityWeight (Set.uIcc X Y)
+Twist.affine_integrable {X Y : ℝ} (hx : 1 < X) (h : X ≤ Y) (δ b : ℝ) :
+  IntervalIntegrable (fun v => Twist.affine X δ b v * Twist.densityWeight v) MeasureTheory.volume X Y
+Twist.affine_value {X Y : ℝ} (hx : 1 < X) (h : X ≤ Y) (δ b : ℝ) :
+  Twist.removeLog X Y (Twist.affine X δ b) = (δ * ∫ (v : ℝ) in X..Y, (Real.log v)⁻¹) + b * (Real.log X)⁻¹
+Twist.remove_mono {X Y : ℝ} {A B : ℝ → ℝ} (hx : 1 < X) (h : X ≤ Y)
+  (ha : IntervalIntegrable (fun v => A v * Twist.densityWeight v) MeasureTheory.volume X Y)
+  (hb : IntervalIntegrable (fun v => B v * Twist.densityWeight v) MeasureTheory.volume X Y)
+  (hm : ∀ v ∈ Set.Icc X Y, A v ≤ B v) : Twist.removeLog X Y A ≤ Twist.removeLog X Y B
+Twist.integrable_increment {X Y : ℝ} (hx : 1 < X) (h : X ≤ Y) (p : ℕ) :
+  IntervalIntegrable (Twist.increment p) MeasureTheory.volume X Y
+Twist.integrate_increment {X Y : ℝ} {p : ℕ} (hx : 1 < X) (hp : X < ↑p) (hq : ↑p ≤ Y) :
+  ∫ (v : ℝ) in X..Y, Twist.increment p v = 1 - Real.log ↑p * (Real.log Y)⁻¹
+Twist.log_steps (s : Finset ℕ) : (fun v => Twist.logCount s v * Twist.densityWeight v) = ∑ p ∈ s, Twist.increment p
+Twist.integration_count {X Y : ℝ} {s : Finset ℕ} (hx : 1 < X) (h : X ≤ Y) (hs : ∀ p ∈ s, X < ↑p ∧ ↑p ≤ Y) :
+  Twist.removeLog X Y (Twist.logCount s) = ↑s.card
+Twist.stair_value {u v : ℝ} (h : v ≤ u / 2) :
+  Twist.primeStairs u v = ∑ p ∈ Twist.smallPrimes (Real.exp v), Real.log ↑p / ↑p
+Twist.step_integrable {u : ℝ} (h : 0 ≤ u) (i : ℕ) : IntervalIntegrable (Twist.primeStep i) MeasureTheory.volume 0 u
+Twist.step_value {u : ℝ} {p : ℕ} (hu : 1 ≤ u) (h : p ∈ Twist.smallPrimes (Real.exp (u / 2))) :
+  ∫ (v : ℝ) in 0..u / 2, Twist.primeStep p v = u / 2 * Twist.sqWeight u p
+Twist.stairs_integral {u : ℝ} (hu : 1 ≤ u) :
+  ∫ (v : ℝ) in 0..u / 2, Twist.primeStairs u v = u / 2 * ∑ p ∈ Twist.smallPrimes (Real.exp (u / 2)), Twist.sqWeight u p
+Twist.triangle_lower {u : ℝ} (hu : 1 ≤ u) : u / 4 - 22 ≤ ∑ p ∈ Twist.smallPrimes (Real.exp (u / 2)), Twist.sqWeight u p
+Twist.tiny_primes {u : ℝ} (hu : 1 ≤ u) : ∑ i ∈ Twist.smallPrimes (Real.exp (u / 2)) with ¬5 ≤ i, Twist.sqWeight u i ≤ 5
+Twist.triangle_primes {u : ℝ} (hu : 1 ≤ u) : u / 4 - 27 ≤ ∑ p ∈ Twist.primes (u / 2), Twist.sqWeight u p
+Twist.good_triangle {u : ℝ} {N : ℕ} (hn : 0 < N) (hu : 1 ≤ u) :
+  |∑ p ∈ Twist.good N (u / 2), Twist.sqWeight u p - u / 4| ≤ 27 + 25 * √(1 + Real.log ↑N)
+Twist.square_value {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Window.Admissible P w)
+  (e : Twist.Local w E) (y : Twist.Symmetric P w E) (ht : 2 ≤ w.T) (hu : 1 ≤ u) (ut : u ≤ w.T) :
+  |Twist.squares w E u - u / 4| ≤ 27 + 25 * √(1 + Real.log ↑w.N) + 30 * (1 + Real.log w.T) + 4 * P.symCost / w.T ^ 3
+Twist.Precise.available (P : Twist.Params) :
+  ∀ᶠ (T : ℝ) in Filter.atTop,
+    2 ≤ T ∧
+      P.bias T ≤ 1 ∧
+        1 ≤ Twist.Precise.length P T ∧
+          Twist.Precise.length P T < T ∧
+            P.sigma * T ≤ Twist.Precise.length P T ∧ P.bias T * Real.exp (Twist.Precise.length P T / 2) ≤ 1
+Twist.Precise.coordinates_one (w : Twist.Window) : 1 ≤ Twist.Precise.coordinates w
+Twist.Precise.noise_log (w : Twist.Window) : 1 + Real.log w.T ≤ Twist.Precise.noise w
+Twist.Precise.noise_one {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  1 ≤ Twist.Precise.noise w
+Twist.Precise.exact_losses {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Core P w E)
+  (y : Twist.Symmetric P w E) (t : 2 ≤ w.T) (a : 1 ≤ u) (b : u < w.T) {D : Finset ℕ} (d : Twist.Selected P w u D)
+  (k : ↑D.card ≤ 2 * Real.log ↑w.chosen.degree) (p : ℕ) (hp : p ∈ w.sample) :
+  ↑(E.rank p) * u ≤
+    P.d * w.T - 2 * Twist.linearScore w E u D p + u / 2 + Twist.Precise.fixedCost P * Twist.Precise.noise w
+Twist.Precise.cost_mean {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} {u : ℝ} (h : Twist.Core P w E)
+  (y : Twist.Symmetric P w E) (t : 2 ≤ w.T) (hb : P.bias w.T ≤ 1) (a : 1 ≤ u) (b : u < w.T)
+  (z : P.bias w.T * Real.exp (u / 2) ≤ 1) :
+  w.sample.Nonempty ∧
+    Twist.rankMean w E * u ≤ P.d * w.T + u / 2 + Twist.Precise.fixedCost P * Twist.Precise.noise w + 96
+Twist.Precise.constant_pos (P : Twist.Params) : 0 < Twist.Precise.constant P
+Twist.Precise.divide {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} (h : Twist.Window.Admissible P w)
+  (u : P.sigma * w.T ≤ Twist.Precise.length P w.T)
+  (m :
+    Twist.rankMean w E * Twist.Precise.length P w.T ≤
+      P.d * w.T + Twist.Precise.length P w.T / 2 + Twist.Precise.fixedCost P * Twist.Precise.noise w + 96) :
+  Twist.rankMean w E ≤ P.d / (2 * P.sigma) + 1 / 2 + Twist.Precise.constant P * Twist.Precise.noise w / w.T
+Twist.Precise.mean_rate (P : Twist.Params) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Core P w E →
+            Twist.Symmetric P w E →
+              w.sample.Nonempty ∧
+                Twist.rankMean w E ≤
+                  P.d / (2 * P.sigma) + 1 / 2 + Twist.Precise.constant P * Twist.Precise.noise w / w.T
+Twist.Precise.odd_rate (P : Twist.Params) :
+  ∃ T₀,
+    ∀ (w : Twist.Window),
+      T₀ ≤ w.T →
+        ∀ (E : Twist.Curve),
+          Twist.Core P w E →
+            Twist.Symmetric P w E →
+              Twist.RootLaw w E →
+                Twist.Force w E (-1) →
+                  w.sample.Nonempty ∧
+                    P.share - Twist.Precise.constant P / 2 * Twist.Precise.noise w / w.T ≤
+                      Twist.prob w.sample fun p => E.rank p = 1
+Twist.Precise.loss_mono {x y : ℝ} (hx : 1 ≤ x) (hy : x ≤ y) : Twist.loss x ≤ Twist.loss y
+Twist.Precise.loss_le {x : ℝ} (h : 1 ≤ x) : Twist.loss x ≤ x
+Twist.Precise.general_size {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  Twist.Precise.noise w ≤ (3 + P.level + P.pivotCap) * Twist.loss w.T
+Twist.Precise.small_degree {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) (hl : P.lam = 0) :
+  Twist.Precise.coordinates w ≤ (1 + 2 * P.extra + 2 * P.B) * (1 + Real.log w.T)
+Twist.Precise.smallFactor_pos (P : Twist.Params) : 0 < Twist.Precise.smallFactor P
+Twist.Precise.small_size {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) (hk : P.kappa = 0)
+  (hl : P.lam = 0) : Twist.Precise.noise w ≤ Twist.Precise.smallFactor P * (1 + Real.log w.T)
+Twist.Precise.time_rate {T : ℝ} (ht : 0 < T) : Twist.loss T / T = √((1 + Real.log T) / T)
+Twist.Precise.rate_from (P : Twist.Params) (q : ℝ → ℝ) {k : ℝ} (hk : 0 < k)
+  (h : ∀ (w : Twist.Window), Twist.Window.Admissible P w → Twist.Precise.noise w ≤ k * q w.T) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  Twist.Force w E (-1) →
+                    w.sample.Nonempty ∧ P.share - C * (q w.T / w.T) ≤ Twist.prob w.sample fun p => E.rank p = 1
+Twist.Precise.general_rate (P : Twist.Params) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  Twist.Force w E (-1) →
+                    w.sample.Nonempty ∧
+                      P.share - C * √((1 + Real.log w.T) / w.T) ≤ Twist.prob w.sample fun p => E.rank p = 1
+Twist.Precise.low_growth (P : Twist.Params) (hk : P.kappa = 0) (hl : P.lam = 0) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  Twist.Force w E (-1) →
+                    w.sample.Nonempty ∧
+                      P.share - C * ((1 + Real.log w.T) / w.T) ≤ Twist.prob w.sample fun p => E.rank p = 1
+Twist.PrefixCounts.integral {s : Finset ℕ} {T H δ E : ℝ} (b : Twist.PrefixCounts s T H δ E)
+  (hs : Twist.InWindow s (Real.exp T) H) (ht : 0 < T) (hh : 0 ≤ H) :
+  |↑s.card - δ * ∫ (v : ℝ) in Real.exp T..Real.exp T + H, (Real.log v)⁻¹| ≤ δ * E / T
+Twist.equal_weights {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) :
+  |↑w.sample.card - w.chosen.density * ∫ (v : ℝ) in Real.exp w.T..Real.exp w.T + w.H, (Real.log v)⁻¹| ≤
+    w.chosen.density * P.width w.T / w.T
+Twist.Params.bias_vanishes (P : Twist.Params) {ε : ℝ} (he : 0 < ε) : ∀ᶠ (T : ℝ) in Filter.atTop, P.bias T ≤ ε
+Twist.upper_logs {P : Twist.Params} {w : Twist.Window} (h : Twist.Window.Admissible P w) :
+  Twist.logCount w.sample (Real.exp w.T + w.H) ≤ ↑w.sample.card * (w.T + 1)
+Twist.size_ratio {P : Twist.Params} {w : Twist.Window} {ε : ℝ} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (he : 0 < ε) (hb : P.bias w.T ≤ 1) (hc : P.bias w.T ≤ ε) (ht : 4 / ε ≤ w.T) :
+  |↑w.sample.card * w.T / (w.chosen.density * w.H) - 1| ≤ ε
+Twist.sample_asymptotic {ε : ℝ} (P : Twist.Params) (he : 0 < ε) :
+  ∃ t,
+    ∀ (w : Twist.Window),
+      t ≤ w.T →
+        Twist.Window.Admissible P w →
+          Twist.Window.Chebotarev P w → w.sample.Nonempty ∧ |↑w.sample.card * w.T / (w.chosen.density * w.H) - 1| ≤ ε
+Twist.theorem1 {ε : ℝ} (P : Twist.Params) (he : 0 < ε) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              w.sample.Nonempty ∧
+                ∀ (R : ℕ),
+                  2 ≤ R →
+                    (Twist.prob w.sample fun p => R ≤ E.rank p) ≤ C * Real.exp (-(P.exponent - ε) * (↑R * Real.log ↑R))
+Twist.theorem1_moment {c : ℝ} {P : Twist.Params} (hc : 0 < c) (h : c < P.exponent) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              w.sample.Nonempty ∧
+                (Twist.avg w.sample fun p => Real.exp (c * ↑(E.rank p) * Real.log (2 + ↑(E.rank p)))) ≤ C
+Twist.algebraic_tail {ε : ℝ} (P : Twist.Params) (he : 0 < ε) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.WeakBSD w E →
+                w.sample.Nonempty ∧
+                  ∀ (R : ℕ),
+                    2 ≤ R →
+                      (Twist.prob w.sample fun p => R ≤ E.algebraic p) ≤
+                        C * Real.exp (-(P.exponent - ε) * (↑R * Real.log ↑R))
+Twist.algebraic_moment {c : ℝ} {P : Twist.Params} (hc : 0 < c) (h : c < P.exponent) :
+  ∃ C T₀,
+    0 < C ∧
+      ∀ (w : Twist.Window),
+        T₀ ≤ w.T →
+          ∀ (E : Twist.Curve),
+            Twist.Core P w E →
+              Twist.WeakBSD w E →
+                w.sample.Nonempty ∧
+                  (Twist.avg w.sample fun p => Real.exp (c * ↑(E.algebraic p) * Real.log (2 + ↑(E.algebraic p)))) ≤ C
+Twist.character_class.{u_1, u_2} {G : Type u_1} [Group G] {c g : G} {U : Type u_2} [CommGroup U] (χ : G →* U)
+  (h : IsConj c g) : χ c = χ g
+Twist.product_class.{u_1} {G : Type u_1} [Group G] {g c : G} {v e : ℤˣ} : IsConj (c, e) (g, v) ↔ IsConj c g ∧ e = v
+Twist.product_card.{u_1} {G : Type u_1} [Group G] (c : G) (e : ℤˣ) : (Twist.clSet (c, e)).ncard = (Twist.clSet c).ncard
+Twist.unit_degree : Nat.card ℤˣ = 2
+Twist.product_degree.{u_2} (G : Type u_2) : Nat.card (G × ℤˣ) = 2 * Nat.card G
+Twist.RelativeDisc.unramified {F M : Twist.Cell} {a p : ℕ} (r : Twist.RelativeDisc F M a) (hp : Nat.Prime p)
+  (h₂ : ¬p ∣ 2) (ha : ¬p ∣ a) : p ∣ M.disc ↔ p ∣ F.disc
+Twist.Represents.regular.{u_1} {G : Type u_1} [Group G] {F : Twist.Cell} {c : G} {f : ℕ → G} {T H : ℝ} [Finite G]
+  (r : Twist.Represents F c f T H) : Twist.Regular F T H
+Twist.Represents.sample.{u_1} {G : Type u_1} [Group G] {F : Twist.Cell} {c : G} {f : ℕ → G} {T H : ℝ}
+  (r : Twist.Represents F c f T H) (N p : ℕ) :
+  p ∈ F.sample N ↔ Nat.Prime p ∧ Real.exp T < ↑p ∧ ↑p ≤ Real.exp T + H ∧ ¬p ∣ 2 * N * F.disc ∧ IsConj c (f p)
+Twist.Represents.above.{u_1} {G : Type u_1} [Group G] {F M : Twist.Cell} {a : ℕ} {c : G} {f : ℕ → G} {e : ℤˣ}
+  {g : ℕ → ℤˣ} {T H : ℝ} (r : Twist.Represents F c f T H) (s : Twist.Represents M (c, e) (fun p => (f p, g p)) T H)
+  (d : Twist.RelativeDisc F M a) (h : 0 < a) : M.degree = 2 * F.degree ∧ M.size = F.size ∧ Twist.Step F M a
+Twist.Represents.tagged.{u_1} {G : Type u_1} [Group G] {F M : Twist.Cell} {a N : ℕ} {c : G} {f : ℕ → G} {e : ℤˣ}
+  {g : ℕ → ℤˣ} {T H : ℝ} (r : Twist.Represents F c f T H) (s : Twist.Represents M (c, e) (fun p => (f p, g p)) T H)
+  (d : Twist.RelativeDisc F M a) (ha : ∀ (p : ℕ), Nat.Prime p → Real.exp T < ↑p → ¬p ∣ 2 * N → ¬p ∣ a) (p : ℕ) :
+  p ∈ M.sample N ↔ p ∈ F.sample N ∧ g p = e
+Twist.Represents.toLift.{u_1} {G : Type u_1} [Group G] {F M : Twist.Cell} {a N : ℕ} {c : G} {f : ℕ → G} {e : ℤˣ}
+  {g : ℕ → ℤˣ} {T H : ℝ} (r : Twist.Represents F c f T H) (s : Twist.Represents M (c, e) (fun p => (f p, g p)) T H)
+  (d : Twist.RelativeDisc F M a) (ha : 0 < a) (hx : ↑a ≤ Real.exp T)
+  (hχ : ∀ p ∈ F.sample N, ↑(g p) = Twist.symbol (↑a) p) : Twist.Lift F M N a (Twist.signAt a) ↑↑e
+Twist.Composita.lifts {w : Twist.Window} (h : Twist.Composita w) : Twist.QuadraticLifts w
+Twist.make_core {P : Twist.Params} {w : Twist.Window} {E : Twist.Curve} (h : Twist.Window.Admissible P w)
+  (r : Twist.Window.Chebotarev P w) (q : Twist.Composita w) (e : Twist.Local w E) (a : Twist.Explicit P w E) :
+  Twist.Core P w E
+Twist.Restriction.force {w : Twist.Window} {E : Twist.Curve} {s : ℤ} (l : Twist.Restriction w E s) : Twist.Force w E s
+Twist.sign_in_base.{u_1} {G : Type u_1} [Group G] {w : Twist.Window} {c : G} {f : ℕ → G}
+  (r : Twist.Represents w.original c f w.T w.H) (χ : G →* ℤˣ)
+  (h : ∀ p ∈ w.original.sample w.N, Twist.symbol (-↑w.N) p = ↑(χ (f p))) (p : ℕ) (hp : p ∈ w.original.sample w.N) :
+  Twist.symbol (-↑w.N) p = ↑(χ c)
+Twist.sign_incompatible.{u_1} {G : Type u_1} [Group G] {w : Twist.Window} {E : Twist.Curve} {s : ℤ} {c : G} {f : ℕ → G}
+  (r : Twist.Represents w.original c f w.T w.H) (χ : G →* ℤˣ)
+  (h : ∀ p ∈ w.original.sample w.N, Twist.symbol (-↑w.N) p = ↑(χ (f p))) (hs : E.baseRoot * ↑(χ c) ≠ s) :
+  Twist.rootSample w.original w.N E s = ∅
+Twist.sign_compatible.{u_1} {G : Type u_1} [Group G] {w : Twist.Window} {E : Twist.Curve} {s : ℤ} {c : G} {f : ℕ → G}
+  (r : Twist.Represents w.original c f w.T w.H) (χ : G →* ℤˣ)
+  (h : ∀ p ∈ w.original.sample w.N, Twist.symbol (-↑w.N) p = ↑(χ (f p))) (hs : E.baseRoot * ↑(χ c) = s)
+  (he : w.chosen = w.original) (n : 0 < w.N) : Twist.Restriction w E s
+Twist.sign_adjoined.{u_1} {G : Type u_1} [Group G] {w : Twist.Window} {E : Twist.Curve} {s : ℤ} {c : G} {f : ℕ → G}
+  {e : ℤˣ} {g : ℕ → ℤˣ} (r : Twist.Represents w.original c f w.T w.H)
+  (m : Twist.Represents w.chosen (c, e) (fun p => (f p, g p)) w.T w.H) (d : Twist.RelativeDisc w.original w.chosen w.N)
+  (h : ∀ p ∈ w.original.sample w.N, Twist.symbol (-↑w.N) p = ↑(g p)) (hs : E.baseRoot * ↑e = s) (he : E.baseRoot ≠ 0)
+  (n : 0 < w.N) : Twist.Restriction w E s
+Twist.transition_symmetry (x : ℝ) : x.smoothTransition + (1 - x).smoothTransition = 1
+Twist.transition_cut : Twist.Cut Twist.transition
+Twist.transition_smooth (n : ℕ) : ContDiff ℝ (↑n) Twist.transition
+Twist.transition_antitone : Antitone Twist.transition
+Twist.tests_smooth {f : ℝ → ℝ} {c : ℝ} (h : Twist.Test Twist.transition f c) (n : ℕ) : ContDiff ℝ (↑n) f
+Twist.Cut.support {ψ f : ℝ → ℝ} {c : ℝ} (q : Twist.Cut ψ) (h : Twist.Test ψ f c) :
+  Function.support f ⊆ Set.Icc (1 / 16) (15 / 16)
+Twist.cut_integral {ψ : ℝ → ℝ} (q : Twist.Cut ψ) (h : Continuous ψ) {u : ℝ} (hu : 1 / 2 ≤ u) :
+  ∫ (v : ℝ) in 0..u, ψ v = 1 / 4
+Twist.test_integral {ψ : ℝ → ℝ} (q : Twist.Cut ψ) (h : Continuous ψ) {f : ℝ → ℝ} {c : ℝ} (a : Twist.Test ψ f c) :
+  ∫ (v : ℝ) in 0..1, f v = c
+Twist.cost_bound {f : ℝ → ℝ} {c : ℝ} (h : Twist.Test Twist.transition f c) (A : (ℝ → ℝ) → ℝ) : A f ≤ Twist.testCost A
+Twist.CorollaryR.specialize {P : Twist.Params} {w : Twist.Window} (r : Twist.CorollaryR P w) :
+  Twist.Window.Chebotarev P w
+Twist.Data.step {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) : Twist.Step w.original w.chosen w.N
+Twist.Data.regular {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) : Twist.Regular w.original w.T w.H ∧ Twist.Regular w.chosen w.T w.H
+Twist.Data.admissible {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) (hx : Real.exp 1 ≤ X) : Twist.Window.Admissible P w
+Twist.Data.core {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) (hx : Real.exp 1 ≤ X) : Twist.Core P w E
+Twist.Data.odd {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} (h : Twist.Data P X w E (some (-1))) :
+  Twist.Force w E (-1)
+Twist.Article.sample.{u_1} {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ} {G : Type u_1}
+  [Group G] {c : G} {f : ℕ → G} (h : Twist.Data P X w E s) (px : 0 < X) (r : Twist.Represents w.original c f w.T w.H)
+  (root : ∀ p ∈ w.original.sample w.N, E.root p = E.baseRoot * Twist.symbol (-↑w.N) p) :
+  ↑w.sample =
+    {p |
+      Nat.Prime p ∧
+        X < ↑p ∧ ↑p ≤ X + w.H ∧ ¬p ∣ 2 * w.N * w.original.disc ∧ IsConj c (f p) ∧ ∀ (e : ℤ), s = some e → E.root p = e}
+Twist.Article.counting (I : Finset ℕ) (q : ℕ → Prop) : Twist.prob I q = ↑{p | p ∈ I ∧ q p}.ncard / ↑I.card
+Twist.Article.time_bound {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) {t : ℝ} (hx : Real.exp (max 1 t) ≤ X) : t ≤ w.T ∧ Twist.Core P w E
+Twist.sum_of_average (s : Finset ℕ) (f : ℕ → ℝ) : ↑s.card * Twist.avg s f = ∑ p ∈ s, f p
+Twist.union_average.{u_1} {ι : Type u_1} {J : Finset ι} {u : ι → Finset ℕ} (hd : (↑J).PairwiseDisjoint u) (f : ℕ → ℝ) :
+  Twist.avg (J.biUnion u) f = (∑ j ∈ J, ↑(u j).card * Twist.avg (u j) f) / ∑ j ∈ J, ↑(u j).card
+Twist.union_interval.{u_1} {ι : Type u_1} {J : Finset ι} {u : ι → Finset ℕ} {f : ℕ → ℝ} {b a : ℝ}
+  (hd : (↑J).PairwiseDisjoint u) (hs : ∃ j ∈ J, (u j).Nonempty)
+  (h : ∀ j ∈ J, (u j).Nonempty → a ≤ Twist.avg (u j) f ∧ Twist.avg (u j) f ≤ b) :
+  a ≤ Twist.avg (J.biUnion u) f ∧ Twist.avg (J.biUnion u) f ≤ b
+Twist.Article.rank_tails (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ),
+            Twist.Data P X w E s →
+              w.sample.Nonempty ∧
+                ∀ (R : ℕ),
+                  2 ≤ R →
+                    ↑{p | p ∈ w.sample ∧ R ≤ E.rank p}.ncard / ↑w.sample.card ≤
+                      C * Real.exp (-((P.theta - 1 / 2 - P.lam) / (2 + P.kappa) - ε) * (↑R * Real.log ↑R))
+Twist.Article.moments (P : Twist.Params) {c : ℝ} (hc : 0 < c) (h : c < (P.theta - 1 / 2 - P.lam) / (2 + P.kappa)) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ),
+            Twist.Data P X w E s →
+              w.sample.Nonempty ∧
+                (∑ p ∈ w.sample, Real.exp (c * ↑(E.rank p) * Real.log (2 + ↑(E.rank p)))) / ↑w.sample.card ≤ C
+Twist.Article.refined_tail (P : Twist.Params) :
+  ∃ K X₀,
+    0 < K ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ),
+            Twist.Data P X w E s →
+              w.sample.Nonempty ∧
+                ∀ (R : ℝ),
+                  2 ≤ R →
+                    ↑{p | p ∈ w.sample ∧ R ≤ ↑(E.rank p)}.ncard / ↑w.sample.card ≤
+                      Real.exp
+                        (K * R - (P.theta - 1 / 2 - P.lam) / (2 + P.kappa) * R * (Real.log R + Real.log (Real.log R)))
+Twist.Article.critical_moments (P : Twist.Params) {c : ℝ} (hc : 0 ≤ c)
+  (h : c < (P.theta - 1 / 2 - P.lam) / (2 + P.kappa)) (A : ℝ) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ),
+            Twist.Data P X w E s →
+              w.sample.Nonempty ∧
+                (∑ p ∈ w.sample,
+                      Real.exp
+                        ((P.theta - 1 / 2 - P.lam) / (2 + P.kappa) * ↑(E.rank p) * Real.log (2 + ↑(E.rank p)) +
+                            c * ↑(E.rank p) * Real.log (Real.log (3 + ↑(E.rank p))) +
+                          A * ↑(E.rank p))) /
+                    ↑w.sample.card ≤
+                  C
+Twist.Article.double_endpoint (P : Twist.Params) :
+  ∃ D C X₀,
+    0 < D ∧
+      0 < C ∧
+        3 ≤ X₀ ∧
+          ∀ X ≥ X₀,
+            ∀ (w : Twist.Window) (E : Twist.Curve) (s : Option ℤ),
+              Twist.Data P X w E s →
+                w.sample.Nonempty ∧
+                  (∑ p ∈ w.sample,
+                        Real.exp
+                          (P.exponent * ↑(E.rank p) * Real.log (2 + ↑(E.rank p)) +
+                              P.exponent * ↑(E.rank p) * Real.log (Real.log (3 + ↑(E.rank p))) -
+                            D * ↑(E.rank p))) /
+                      ↑w.sample.card ≤
+                    C
+Twist.Article.odd_classes (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ X₀,
+    3 ≤ X₀ ∧
+      ∀ X ≥ X₀,
+        ∀ (w : Twist.Window) (E : Twist.Curve),
+          Twist.Data P X w E (some (-1)) →
+            Twist.Symmetric P w E →
+              Twist.RootLaw w E →
+                w.sample.Nonempty ∧
+                  5 / 4 - (2 + P.kappa) / (4 * (P.theta - 1 / 2 - P.lam)) - ε ≤
+                    ↑{p | p ∈ w.sample ∧ E.rank p = 1}.ncard / ↑w.sample.card
+Twist.Article.quantified_odd (P : Twist.Params) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve),
+            Twist.Data P X w E (some (-1)) →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  w.sample.Nonempty ∧
+                    5 / 4 - (2 + P.kappa) / (4 * (P.theta - 1 / 2 - P.lam)) -
+                        C * √((1 + Real.log (Real.log X)) / Real.log X) ≤
+                      ↑{p | p ∈ w.sample ∧ E.rank p = 1}.ncard / ↑w.sample.card
+Twist.Article.dyadic_odd (P : Twist.Params) (hk : P.kappa = 0) (hl : P.lam = 0) (hθ : P.theta = 1) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve),
+            Twist.Data P X w E (some (-1)) →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  w.sample.Nonempty ∧
+                    1 / 4 - C * ((1 + Real.log (Real.log X)) / Real.log X) ≤
+                      ↑{p | p ∈ w.sample ∧ E.rank p = 1}.ncard / ↑w.sample.card
+Twist.Article.odd_joint (P : Twist.Params) {ε : ℝ} (he : 0 < ε) :
+  ∃ X₀,
+    3 ≤ X₀ ∧
+      ∀ X ≥ X₀,
+        ∀ (w : Twist.Window) (E : Twist.Curve),
+          Twist.Data P X w E (some (-1)) →
+            Twist.Symmetric P w E →
+              Twist.RootLaw w E →
+                Twist.GZK w E →
+                  w.sample.Nonempty ∧
+                    5 / 4 - (2 + P.kappa) / (4 * (P.theta - 1 / 2 - P.lam)) - ε ≤
+                      ↑{p | p ∈ w.sample ∧ E.rank p = 1 ∧ E.algebraic p = 1 ∧ E.finiteSha p}.ncard / ↑w.sample.card
+Twist.Article.joint_identity {w : Twist.Window} {E : Twist.Curve} (z : Twist.GZK w E) :
+  {p | p ∈ w.sample ∧ E.rank p = 1 ∧ E.algebraic p = 1 ∧ E.finiteSha p} = {p | p ∈ w.sample ∧ E.rank p = 1}
+Twist.Article.joint_rate (P : Twist.Params) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve),
+            Twist.Data P X w E (some (-1)) →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  Twist.GZK w E →
+                    w.sample.Nonempty ∧
+                      5 / 4 - (2 + P.kappa) / (4 * (P.theta - 1 / 2 - P.lam)) -
+                          C * √((1 + Real.log (Real.log X)) / Real.log X) ≤
+                        ↑{p | p ∈ w.sample ∧ E.rank p = 1 ∧ E.algebraic p = 1 ∧ E.finiteSha p}.ncard / ↑w.sample.card
+Twist.Article.joint_dyadic (P : Twist.Params) (hk : P.kappa = 0) (hl : P.lam = 0) (hθ : P.theta = 1) :
+  ∃ C X₀,
+    0 < C ∧
+      3 ≤ X₀ ∧
+        ∀ X ≥ X₀,
+          ∀ (w : Twist.Window) (E : Twist.Curve),
+            Twist.Data P X w E (some (-1)) →
+              Twist.Symmetric P w E →
+                Twist.RootLaw w E →
+                  Twist.GZK w E →
+                    w.sample.Nonempty ∧
+                      1 / 4 - C * ((1 + Real.log (Real.log X)) / Real.log X) ≤
+                        ↑{p | p ∈ w.sample ∧ E.rank p = 1 ∧ E.algebraic p = 1 ∧ E.finiteSha p}.ncard / ↑w.sample.card
+Twist.Article.algebraic_identity {w : Twist.Window} {E : Twist.Curve} (h : Twist.WeakBSD w E) (R : ℝ) :
+  {p | p ∈ w.sample ∧ R ≤ ↑(E.algebraic p)} = {p | p ∈ w.sample ∧ R ≤ ↑(E.rank p)}
+Twist.Article.fixed_bounds (P : Twist.Params) (hk : P.kappa = 0) (hl : P.lam = 0) (ht : P.theta = 1) :
+  P.exponent = 1 / 4 ∧ P.share = 1 / 4
+Twist.Article.normalization {P : Twist.Params} {X : ℝ} {w : Twist.Window} {E : Twist.Curve} {s : Option ℤ}
+  (h : Twist.Data P X w E s) (hx : Real.exp 1 ≤ X) :
+  |↑w.sample.card - ↑w.chosen.size / ↑w.chosen.degree * ∫ (v : ℝ) in X..X + w.H, (Real.log v)⁻¹| ≤
+    ↑w.chosen.size / ↑w.chosen.degree * P.width (Real.log X) / Real.log X
+Twist.Article.character_normalization {p i : ℕ} [hp : Fact (Nat.Prime p)] [hi : Fact (Nat.Prime i)] (p₂ : p ≠ 2)
+  (i₂ : i ≠ 2) : legendreSym i ((-1) ^ ((p - 1) / 2) * ↑p) = legendreSym p ↑i
+Twist.Article.conditional_rank_transfer {w : Twist.Window} {E : Twist.Curve} (b : Twist.WeakBSD w E) (f : ℕ → ℝ) :
+  (∑ p ∈ w.sample, f (E.algebraic p)) / ↑w.sample.card = (∑ p ∈ w.sample, f (E.rank p)) / ↑w.sample.card
+'Twist.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.abel_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logTwoLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logTwoUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.primeLeLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.halfRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.initial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.halve_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.SmoothBound.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.dyadic_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.one_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.strip_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Cut.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.strip_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.smooth_to_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.density_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.log_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.time_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logCount_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.base_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.exp_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.SmoothR.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Regular.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.class_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.InWindow.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.PrefixCounts.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Size.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.abs_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.signed_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.signed_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.signed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.signed_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Step.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Step.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Lift.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Lift.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.sigma_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.sigma_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.d_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.level_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.extra_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.pivot_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.fee_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.bias_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.budget_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.bias_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.primeSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.divisorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.above_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.pivots_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.t_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.log_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.log_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.chosen_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.good_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.one_le_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_le_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.root_le_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.loss_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.level_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.bad_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.delete_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.scaled_loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.shift_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.bias_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Binary.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Binary.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Binary.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.word_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flip_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flip_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flip_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flip_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.word_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.legendre_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.star_formula' depends on axioms: [propext, Quot.sound]
+'Twist.star_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.root_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sign_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.factor_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.first_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.floor_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prime_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.ordered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prime_tri_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.abel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.abel_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.tent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.taper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.taper_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.split_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mem_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.in_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.in_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.primes_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.good_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.support_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.all_good_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.split_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.late_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.late_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.sym_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Symmetric.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.centered_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.centered_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.prime_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.odd_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cube_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cube_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rad_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rad_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.word_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cube_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.empty_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mixed_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mixed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.walk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.walk_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cube_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.walk_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.pair_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.walk_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.pairing_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.even_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.pairing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.even_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.power_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.edge_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sq_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.coeff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.log_conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.linear_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.square_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.number_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mem_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.number_pos' depends on axioms: [propext, Quot.sound]
+'Twist.root_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.binary_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Signs.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Signs.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Signs.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Signs.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.RadicalAction.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.action_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.radical_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.action_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.action_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.action_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.bits_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.bits_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Binary.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.RadicalAction.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.kummer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.field_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Window.Admissible.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.select_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.select_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.weight_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.bad_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.bad_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.omit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Local.square_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.local_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.rough_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rank_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rank_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rank_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rough_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.retained_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.trivial_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.centered_head_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.centered_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.square_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.fine_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.fine_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.singleton_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.average_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mean_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.optimized_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.common_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.factorial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.reciprocal_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.higher_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mem_smallPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.primary_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mertens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.mem_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.top_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.choose_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.A_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.majorant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.order_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.exponent_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.base_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.l_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.l_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.l_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.t_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.support_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.cube_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.expense_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.small_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.short_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.band_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.band_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.band_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flag_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.flag_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prob_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prob_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prob_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.prob_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.even_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.detector_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.local_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.support_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.base_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.twice_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.absorbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.reciprocal_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.small_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.large_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.probability_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.scale_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.control_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.control_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.length_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.length_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.length_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.growing_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.scale_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.control_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.control_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.absorb_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.force_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.markov_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.large_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.log_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.order_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.log_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.power_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.Regime.summed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.edge_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.edge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.mestre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.rank_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.rank_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.time_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.endpoint_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.power_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.bounded_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.decay_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.geometricBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.deltaSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.deltaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.truncateDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.finite_summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.logGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.momentDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Choice.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sumFromTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.tail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.moment_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.uniform_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.first_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.second_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.geometric_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.endpoint_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.first_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.both_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.algebraic_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Band.algebraic_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.same_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.paired_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.triangle_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.triangle_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Turan.conductor_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.parity_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.odd_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.share_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.fixed_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.theorem2_gzk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cyclotomic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.modulus_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.density_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.density_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.affine_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.affine_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.remove_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.integrable_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.integrate_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.log_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.integration_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.stair_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.step_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.step_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.stairs_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.triangle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.tiny_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.triangle_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.good_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.square_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.coordinates_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.noise_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.noise_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.exact_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.cost_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.constant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.mean_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.odd_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.loss_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.general_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.small_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.smallFactor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.small_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.time_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.rate_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.general_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Precise.low_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.PrefixCounts.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.equal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Params.bias_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.upper_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.size_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sample_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.theorem1_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.algebraic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.algebraic_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.character_class' depends on axioms: [propext]
+'Twist.product_class' depends on axioms: [propext, Quot.sound]
+'Twist.product_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.unit_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.product_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.RelativeDisc.unramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Represents.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Represents.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Represents.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Represents.tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Represents.toLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Composita.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.make_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Restriction.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sign_in_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sign_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sign_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sign_adjoined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.transition_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.transition_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.transition_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.transition_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.tests_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Cut.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cut_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.test_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.CorollaryR.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Data.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Data.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Data.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Data.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Data.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.sum_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.union_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.union_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.rank_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.refined_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.critical_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.double_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.odd_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.quantified_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.dyadic_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.odd_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.joint_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.joint_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.algebraic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.fixed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.character_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twist.Article.conditional_rank_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Check.lean (496 dependency lists, 492 using all three standard principles)
+--- Kernel.lean ---
+Kernel replay OK for 113 modules, 1164 distinct declarations and 832 theorem entries. Exact repeats = 5.
+All replayed declarations together use [propext, Classical.choice, Quot.sound].

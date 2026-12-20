@@ -1,0 +1,1436 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,left=31mm,right=31mm,top=29mm,bottom=30mm,
+            headheight=14pt,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks,
+  pdftitle={Ranks of prime quadratic twists in prescribed Frobenius classes},
+  pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.45em}
+\setlength{\parskip}{1.25pt plus .35pt}
+\setlength{\parindent}{1.3em}
+\linespread{1.11}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ls}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lid}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\crit}{\alpha_*}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\wt}{\widetilde}
+\begin{document}
+\begin{center}
+{\footnotesize ANALYTIC NUMBER THEORY \quad / \quad PREPRINT}\\[9pt]
+{\LARGE\bfseries Ranks of prime quadratic twists\\[4pt]
+in prescribed Frobenius classes}\\[8pt]
+{\large Super-exponential tails and rank-one proportions}\\[12pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[5pt]
+December 2026
+\end{center}
+
+\begin{abstract}
+\normalsize
+Fix a conjugacy class in a finite Galois extension of the rationals.
+For primes $p$ in this class we study the analytic rank of the twist of
+an elliptic curve by $p^*=(-1)^{(p-1)/2}p$. Under elliptic RH and a
+smooth Chebotarev estimate from extended RH, the upper tail for
+a fixed curve and field on a dyadic interval is bounded by
+$\exp(-\tfrac14 R(\log R+\log\log R)+O(R))$. In particular
+$\exp(\tfrac14 r\log(2+r))$ has bounded mean. With symmetric-square
+RH, in each compatible class conditioned to have root number $-1$,
+at least $1/4-o(1)$ of the twists have analytic and algebraic rank
+one and finite Tate--Shafarevich group.
+We give uniform versions for short intervals with the curve, field and
+class all varying. The class can encode information about the curve.
+We remove a small set of prime coordinates to eliminate every quadratic
+relation forced by the field. We then divide the prime sum into
+shorter ranges, assigning a separate moment order to each range
+according to the size of its largest possible prime.
+\end{abstract}
+
+\noindent\emph{Status.} This is an AI-collaborative preprint, not peer reviewed.
+We take the indicated results of the December 2026 preprints as hypotheses.
+The accompanying Lean development proves the reductions described at the
+end of the paper, with explicit arithmetic inputs.
+
+\section{The two estimates}\label{sec:statements}
+Let $E/\Q$ have conductor $N=N_E$ and root number $w(E)$. Write
+$L/\Q$ for a finite Galois extension, $G=\Gal(L/\Q)$,
+$n_L=[L:\Q]$, $D_L=|\operatorname{disc}L|$, and let $C$ be any
+conjugacy class of $G$. Put $\delta_C=|C|/n_L$.
+The choice of $C$ comes \emph{before} the rank statistic is formed.
+For example, one can insist that the twisting primes split completely
+in a specified division field of $E$.
+
+Fix $\kappa,\lambda\ge0$, $B\ge2$, $1/2+\lambda<\theta\le1$, and
+two constants $K_1,K_2\ge1$. Write
+\[
+ T=\log X,\qquad d=2+\kappa,\qquad
+ \sigma=\theta-\tfrac12-\lambda\in(0,\tfrac12],\qquad
+ \crit=\sigma/d.
+\]
+For real $X\ge3$ the range of data is
+\begin{equation}\label{eq:budget}
+ N\le K_1 X^\kappa,\qquad
+ \log(2D_L)+n_L T\le K_2 X^\lambda T^B,\qquad
+ X^\theta\le H\le X.
+\end{equation}
+In particular the class may vary with $E,L,X,H$. Take one twist
+for each prime in
+\begin{equation}\label{eq:sample}
+ \cS_C=\{X<p\le X+H:\ p\nmid 2ND_L,\ \Frob_p(L/\Q)\in C\},
+ \qquad E_p=E^{p^*}.
+\end{equation}
+Here and below set notation with the letter $p$ as in \eqref{eq:sample}
+ranges over primes. We may further require $w(E_p)=w$, with $w\in\{1,-1\}$.
+This prescription is \emph{compatible} if an element of
+$\Gal(L(\sqrt{-N})/\Q)$ restricts to an element of $C$ and acts on
+$\sqrt{-N}$ by $w/w(E)$. We impose only compatible prescriptions.
+We keep the notation $\cS_C$ for the resulting sample.
+Probabilities $\Pp_C$ and expectations $\E_C$ give each of its primes
+equal weight. We prove uniform nonemptiness for sufficiently large $X$.
+Write
+\[
+ r_p=\ord_{s=1}L(E_p,s),\qquad a_p^{\rm alg}=\rk E_p(\Q).
+\]
+
+\paragraph{Hypotheses.}
+The following labels specify precisely which consequences of the
+cited preprints we assume.
+\begin{itemize}
+\item \textbf{R} is the smooth prime estimate of \cite[Corollary A.1]{R}
+over $\Q$, stated in \eqref{eq:smooth} below.
+\item \textbf{P3(1)} is RH for elliptic curves over $\Q$,
+\cite[Theorem 1.1]{P3}. We apply it to the curves $E_p$ themselves.
+\textbf{P3(2)} is \cite[Theorem 1.2]{P3} for $m=2$, applied to $E$.
+We use neither higher symmetric powers nor an RH hypothesis for
+symmetric powers twisted by auxiliary representations.
+\item \textbf{P1} is weak BSD over $\Q$, the rank equality of
+\cite[Theorem 1.1]{P1}.
+\end{itemize}
+
+\begin{theorem}[Rank tails]\label{thm:tails}
+Assume \textup{R} and \textup{P3(1)}. Under \eqref{eq:budget}, with
+or without a compatible sign, for every $\eps>0$ and all integers
+$R\ge2$,
+\begin{equation}\label{eq:tail}
+ \Pp_C(r_p\ge R)\ll_\eps
+ \exp\left(-\left(\frac{\sigma}{d}-\eps\right)R\log R\right).
+\end{equation}
+For each $0<c<\sigma/d$ one has
+\begin{equation}\label{eq:moment}
+ \E_C\exp\big(c\,r_p\log(2+r_p)\big)\ll_c 1.
+\end{equation}
+More precisely, there is a constant $K_0>0$ such that, for all real $R\ge2$,
+\begin{equation}\label{eq:edge}
+ \Pp_C(r_p\ge R)\le
+ \exp\big(K_0 R-\crit R(\log R+\log\log R)\big).
+\end{equation}
+Thus \eqref{eq:moment} holds also at $c=\crit$. In fact for every fixed
+$0\le \gamma<\crit$ and $A\in\R$ we have
+\begin{equation}\label{eq:edgeweight}
+ \E_C\exp\big(\crit r_p\log(2+r_p)+
+       \gamma r_p\log\log(3+r_p)+A r_p\big)\ll_{\gamma,A}1 .
+\end{equation}
+For $\gamma=\crit$ this holds for some fixed $A<0$.
+All estimates are uniform for sufficiently large $X$.
+\end{theorem}
+
+\begin{corollary}\label{cor:alg}
+Under the assumptions of Theorem~\ref{thm:tails} and \textup{P1},
+all four estimates hold with $a_p^{\rm alg}$ in place of $r_p$.
+\end{corollary}
+
+\begin{theorem}[Odd classes]\label{thm:one}
+Assume \textup{R}, \textup{P3(1)} and \textup{P3(2)}. Impose a
+compatible sign $-1$, or take a class already forcing this sign. If
+$\theta>9/10+\lambda+\kappa/5$, then
+\begin{equation}\label{eq:one}
+ \Pp_C(r_p=1)\ \ge\ \frac54-\frac{d}{4\sigma}-o(1).
+\end{equation}
+The error can be taken to be $O(\sqrt{(1+\log T)/T})$, or
+$O((1+\log T)/T)$ if $\kappa=\lambda=0$.
+The same lower bound holds for the simultaneous conditions
+$r_p=a_p^{\rm alg}=1$ and $\#\Sha(E_p/\Q)<\infty$. This assertion
+uses Gross--Zagier and Kolyvagin and does not require \textup{P1}.
+\end{theorem}
+
+All implied constants and thresholds may depend on
+$\kappa,\lambda,\theta,B,K_1,K_2$ and on the fixed subscripts shown.
+The $o(1)$ is uniform over the same data. In particular, no lower
+bound on $|C|/n_L$ beyond $1/n_L$ is needed.
+The endpoint $\crit$ refers to our bound. We do not assert that larger
+moment exponents are impossible. For fixed $E,L$ and $H=X$ we can take $\kappa=\lambda=0$ and
+$\theta=1$. Then both $\sigma/d$ and the lower bound in
+\eqref{eq:one} before the $o(1)$ are $1/4$.
+In an even class our first-moment bound does not yield a positive
+proportion of twists of rank zero.
+
+\begin{corollary}[Residue classes and unions]\label{cor:ap}
+The results apply in each reduced residue class modulo
+$Q\ll X^\lambda$ with the same compatibility convention.
+They also hold for any nonempty union of classes in a field as in
+\eqref{eq:budget}, ignoring incompatible classes if a sign is imposed
+and requiring at least one compatible class in that case.
+\end{corollary}
+\begin{proof}
+Take $L=\Q(\zeta_Q)$. Its degree is at most $Q$, and
+$D_L\le Q^{\varphi(Q)}$ by the cyclotomic discriminant formula.
+All prime factors of $Q$ are below $X$ for large $X$.
+For a union, take a convex combination with weights proportional
+to the actual sample sizes.
+\end{proof}
+
+\section{The choice of the class}\label{sec:context}
+Silverman's signed prime-twist question, as recorded by Kriz and Li
+\cite[Conjecture 1.1]{KL}, asks for a positive proportion of primes
+for which at least one of the two twists by $p$ and $-p$ has rank
+zero, and separately for a positive proportion with positive rank.
+For a fixed curve take the nonidentity class of $\Q(\sqrt{-N})$ if
+$w(E)=1$, and the identity class otherwise. Theorem~\ref{thm:one}
+then gives the positive-rank branch conditionally, with the specific
+choice $p^*$. In fact the proportion among \emph{all} primes in a
+dyadic interval obtained this way is at least $1/8-o(1)$, since that
+class has density $1/2$. We focus on the stronger specification of
+the class in advance.
+
+Kriz and Li \cite[Theorem 1.4]{KL} obtain a criterion using a congruence
+of Heegner logarithms for curves with a single rational point of order
+two, no rational cyclic $4$-isogeny and further Heegner conditions.
+Adachi \cite[Theorems~1.6 and~1.8]{Adachi} gives explicit prime sets
+for $2^\infty$-Selmer corank one under hypotheses including good
+supersingular reduction at $2$, square-free conductor and conditions
+on chromatic Iwasawa invariants.
+Ni \cite[Theorems~1.1--1.2]{Ni} studies nonvanishing of prime twists of linear combinations
+at full level in half-planes away from the center.
+Sublette's proposed argument \cite{Sub} seeks a positive-density
+Chebotarev class within a prescription of local square classes. The
+author requests review of Proposition~6.1 and Section~11.
+Existence of a favorable class does not give a result in a class
+selected beforehand.
+
+A particularly close comparison is with Etz and Gray
+\cite[Section~7]{EG}. They sample both signs of $p$ equally.
+A profile fixes the sign and local unit square classes at the primes
+dividing $2N$. Their Theorem~7.6 gives lower bounds $1/1500$ for
+each minimal rank and $1/700$ within the corresponding profile,
+including the leading-term formula, for polynomial conductor and
+intervals of length at least $X^{1/2+\eta}$ with fixed $\eta>0$.
+Their hypotheses are their extended RH and low-Selmer-corank BSD
+inputs, with truncated Vojta additionally when $E(\Q)[2]=0$.
+In the latter case their Theorems~7.1 and~7.2 include bounds
+$1/6-o(1)$ and $5/12-o(1)$ for the two ranks among signed primes,
+doubled in the respective profiles, and further bounds for
+$S_3$ image. Those estimates can be much larger than ours. Their
+profile does not prescribe an arbitrary conjugacy class in an
+additional field. Such a field can already contain information used
+in selecting twists by descent.
+
+Heath-Brown \cite[Theorems~2 and~3]{HB} proves a high-rank tail
+in a height-ordered family and bounds the mean rank in a smoothed
+family of fundamental discriminants of fixed parity under appropriate
+RH hypotheses. The mean and the rank-weighted tail in
+\cite{Oct} concern both signs of square-free integers ordered by
+absolute value. Primes have relative density zero in both of these
+twist families.
+A character product has a useful average here up to a length set by
+the relative prime-counting error. We use the full available length
+once for a first moment and divide it among a growing number of
+factors for the rank tail.
+
+\begin{example}\label{ex:mix}
+Let $E:y^2=x^3-x$ and $L=\Q(\sqrt5,\sqrt{77})$. For $p$ in a fixed
+class, $(5/p)$ is fixed and $(7/p)(11/p)$ is fixed. Both of the last
+two symbols can vary individually. Removing only primes
+whose own square roots are in the field would leave the second
+relation intact. One can remove $5$ and $7$ instead. The quadratic
+field that controls the root number is $\Q(\sqrt{-2})$ since $N=32$.
+Adding it imposes no further relation among positive odd prime
+products here.
+\end{example}
+
+\section{One quadratic extension at a time}\label{sec:field}
+For an odd prime $p$, $p^*$ is a fundamental discriminant of
+absolute value $p$. Quadratic reciprocity and its supplements give
+$\chi_{p^*}(a)=(a/p)$ for every integer $a$, where $\chi_{p^*}$ is
+the primitive quadratic character of this discriminant. In particular,
+for every odd prime $\ell\ne p$,
+\[
+ \ls{p^*}{\ell}=
+ (-1)^{((p-1)/2)((\ell-1)/2)}\ls{p}{\ell}
+ =\ls{\ell}{p}.
+\]
+At $2$ use $(p^*/2)=(-1)^{(p^2-1)/8}$, and at $-1$ use
+$\chi_{p^*}(-1)=\operatorname{sgn}(p^*)$. Thus for $p\nmid 2N$
+\begin{equation}\label{eq:twist}
+ N(E_p)=Np^2,\quad w(E_p)=w(E)\ls{-N}{p},\quad
+ a_\ell(E_p)=\ls{\ell}{p}a_\ell(E)\quad(\ell\nmid Np),
+\end{equation}
+where $a_\ell(E)=\ell+1-\#E(\F_\ell)$ at good primes.
+Indeed, at all finite places away from $p$ the local representation is twisted
+by an unramified character, preserving the conductor and multiplying
+good traces by the indicated scalar. At $p$ the parameter was
+unramified and the twist is tame with no inertia invariants in dimension
+two. This accounts for the exponent 2.
+The sign follows from \cite[(1.1)]{HB}, whose multiplier is
+$\operatorname{sgn}(p^*)\chi_{p^*}(N)$.
+
+For a nonzero integer $a$ put $M=L(\sqrt a)$. If $[M:L]=2$, the basis
+$1,\sqrt a$ of the relative order $\mathcal O_L[\sqrt a]$ has trace
+discriminant $4a$. At each finite place the inclusion in the maximal
+order changes the discriminant by the square of the local index.
+The relative discriminant therefore divides $(4a)$, including at the
+places over 2. The tower formula gives
+\begin{equation}\label{eq:disc}
+ n_M\le 2n_L,\qquad D_M\le D_L^2(4|a|)^{n_L},
+\end{equation}
+also true if $M=L$. In the quadratic case restriction gives an
+injection of $\Gal(M/\Q)$ into $G\times\{1,-1\}$, with the second
+coordinate acting on $\sqrt a$. It is an isomorphism by order.
+The two lifts $C\times\{e\}$, one for each $e=\pm1$,
+have density $\delta_C/2$ each. If $\sqrt a\in L$ there is only the
+original class and its action on the radical is constant.
+
+For a prescribed sign we first use $a=-N$. By \eqref{eq:twist} the
+sample is unchanged on passing to the compatible class in $M$.
+All new ramified primes divide $2N$, and every previously ramified
+prime remains ramified. We henceforth denote the resulting field and
+class by $L,C$ again. Thus in subsequent counts $\delta_C$ is the
+density \emph{after} the prescription. By \eqref{eq:disc} the budget
+\eqref{eq:budget} still holds with a changed fixed constant.
+The same argument permits a further extension by $\sqrt m$ for each
+$1\le m\le X$ separately, since
+\[
+ \log(2D_M)+n_MT
+ \le 2\log(2D_L)+n_L\log(4m)+2n_LT
+ \ll X^\lambda T^B .
+\]
+In particular we never need a uniform estimate in the compositum
+of all such extensions.
+
+\section{From smooth counts to uniform character averages}\label{sec:sharp}
+
+\subsection{Three fixed functions}
+Use R in the following form. For $x\ge2$, $0<h\le x$ and
+$f\in C_c^\infty((0,1))$, extended by zero, write $\sum_C'$ for a
+sum over primes unramified in $L$ with Frobenius in $C$. Then
+\begin{equation}\label{eq:smooth}
+ \delta_C^{-1}\sum_C' f\!\left(\frac{p-x}{h}\right)\log p
+ =h\int_0^1 f(t)\,dt+
+ O_f\left(\sqrt x\big(\log(2D_L)+n_L\log(x/h)\big)\right).
+\end{equation}
+This is \cite[Corollary A.1]{R} with base $\Q$ and relative length
+$h/x$. The implicit constant depends only on $f$. In particular the
+error in \eqref{eq:smooth} already refers to a count divided by the
+density. We preserve this normalization for the very smallest classes.
+
+\begin{lemma}[All prefixes]\label{lem:sharp}
+Assume \textup{R}. For every real $0\le h\le H$ we have
+\begin{align}
+ \delta_C^{-1}\sum_{\substack{p\in\cS_C\\p\le X+h}}\log p
+ &=h+O(\mathcal E_L), \label{eq:sharp}\\
+ \mathcal E_L&=\sqrt X\,T\big(\log(2D_L)+n_LT\big)
+ \ll X^{1/2+\lambda}T^{B+1}. \notag
+\end{align}
+The same estimate holds in each of the individual quadratic extensions
+allowed above, with its own density and field parameters.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth nonincreasing $\psi:\R\to[0,1]$ with
+\[
+ \psi(t)=1\quad(t\le1/8),\qquad
+ \psi(t)=0\quad(t\ge3/8),\qquad
+ \psi(t)+\psi(1/2-t)=1.
+\]
+For example, integrate from $t$ to infinity a nonnegative smooth bump
+of integral 1 supported in $[1/8,3/8]$ and symmetric about $1/4$.
+Then $\int_0^1\psi=1/4$. Put
+\[
+ f(t)=1-\psi(t)-\psi(1-t),\qquad
+ g(t)=\psi(t)-\psi(2t),\qquad \wt g(t)=g(1-t).
+\]
+These three fixed functions are supported in compact subintervals
+of $(0,1)$ and have integrals $1/2,1/8,1/8$, respectively.
+
+Suppose $h\ge1$, let $J=\lfloor\log_2 h\rfloor$ and $h_j=2^{-j}h$.
+At the middle use $f$ on $(X,X+h)$.
+For each $0\le j<J$ use $g$ on $(X,X+h_j)$ and $\wt g$ on
+$(X+h-h_j,X+h)$. The sum of all these weights at any real $v$ is
+\begin{align*}
+ &f\!\left(\frac{v-X}{h}\right)
+   +\sum_{j<J}\left\{g\!\left(\frac{v-X}{h_j}\right)
+     +\wt g\!\left(\frac{v-X-h+h_j}{h_j}\right)\right\}\\
+ &\hspace{20mm}=1-\psi\!\left(\frac{v-X}{h_J}\right)
+                -\psi\!\left(\frac{X+h-v}{h_J}\right).
+\end{align*}
+This vanishes outside the open interval. The mass is
+$h/2+\sum_{j<J}h_j/4=h-h_J/2$.
+Since $1\le h_J<2$, the difference from the indicator of
+$(X,X+h]$ is bounded by one and supported inside the two end strips
+of length at most $3h_J/8<1$. There is at most one integer in each
+strip, with the right endpoint counted if integral. This also covers
+$J=0$.
+
+For every application of \eqref{eq:smooth} we have $X\le x\le2X$,
+width at least 1 and at most $x$. Thus the logarithm of the ratio is at
+most $\log(2X)$. There are $1+2J\ll T$ terms. After dividing by
+$\delta_C$, the endpoint error and the cost of omitting divisors of
+$2N$ are at most
+\[
+ \delta_C^{-1}\big(2\log(2X)+\log(2N)\big)\ll n_LT .
+\]
+Here distinct prime divisors of $2N$ have product at most $2N$.
+These errors and the mass error are absorbed in $\mathcal E_L$.
+For $0\le h<1$ the same conclusion follows by counting at most
+one integer directly.
+\end{proof}
+
+\subsection{Cancellation before removing the logarithm}
+For real $a_1,\dots,a_s$ and decreasing weights
+$b_1\ge\cdots\ge b_s\ge b_{s+1}=0$, write $A_i=\sum_{j\le i}a_j$.
+We use the finite identity
+\begin{equation}\label{eq:Abel}
+ \sum_{i=1}^s a_i b_i=\sum_{i=1}^s A_i(b_i-b_{i+1}).
+\end{equation}
+It follows by expanding the right side. In particular if $|A_i|\le K$
+then the answer has modulus at most $Kb_1$ when $s\ge1$. A useful
+second version, for $y\le v_1<\cdots<v_s$, $y>0$, is
+\begin{equation}\label{eq:sqrtAbel}
+ |A_i|\le K\sqrt{v_i},\quad b_i\le 1/v_i
+ \quad\Longrightarrow\quad
+ \left|\sum_i a_i b_i\right|\le 2K/\sqrt y.
+\end{equation}
+Indeed $\sqrt{v_i}(b_i-b_{i+1})\le
+ 2(\sqrt{b_i}-\sqrt{b_{i+1}})$, by factoring the difference of
+squares. Both bounds hold trivially for an empty sum.
+
+\begin{proposition}\label{prop:bias}
+Under \textup{R}, uniformly in \eqref{eq:budget},
+\begin{align}
+ |\cS_C|
+ &=\delta_C\left(\int_X^{X+H}\frac{dt}{\log t}
+       +O(\mathcal E_L/T)\right)\sim \delta_C H/T. \label{eq:size}
+\end{align}
+If $m$ is a square-free positive integer with $m\le X$ and
+$\sqrt m\notin L$, then
+\begin{equation}\label{eq:bias}
+ \left|\E_C\ls{m}{p}\right|\ll e^{-\sigma T}T^{B+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integrate the prefix count \eqref{eq:sharp} by parts against
+$1/\log t$. The endpoint value of this weight plus its total
+variation on $[X,X+H]$ is $1/T$, proving the first equality.
+Alternatively, the asymptotic follows by dividing the total
+logarithmic weight by $\log(2X)$ and $T$ for the two bounds.
+Indeed $\mathcal E_L/H\ll X^{-\sigma}T^{B+1}=o(1)$.
+The main scale tends to infinity since
+$n_L\ll X^\lambda T^{B-1}$ and $\theta>\lambda$.
+
+In $L(\sqrt m)$ the two lifts have equal density $\delta_C/2$.
+For $p$ in our sample the action on $\sqrt m$ is $(m/p)$, since
+$p>X\ge m$ and $p$ is odd. The two samples thus partition $\cS_C$.
+Subtract their logarithmic counts on each prefix. The main terms
+cancel, leaving an absolute bound
+$\ll\delta_C X^{1/2+\lambda}T^{B+1}$. Apply \eqref{eq:Abel} to the
+ordered primes in the sample with $a_i=(m/p_i)\log p_i$ and
+$b_i=1/\log p_i$. Dividing by \eqref{eq:size} gives
+\eqref{eq:bias}. Subtracting only the leading equivalents in
+\eqref{eq:size} would lose the power saving.
+\end{proof}
+
+\section{Deleting coordinates forced by the field}\label{sec:pivots}
+Fix $2\le z<X$ and put
+\[
+ \cP=\{\ell:\ell\text{ prime},\ 5\le\ell\le z,\ \ell\nmid N\}.
+\]
+Identify vectors over $\F_2$ indexed by $\cP$ with their supports,
+with addition given by symmetric difference. For $J\subseteq\cP$ let
+$m_J=\prod_{\ell\in J}\ell$ and
+\[
+ W=\{J\subseteq\cP:\sqrt{m_J}\in L\}.
+\]
+The square classes of the distinct primes are independent over $\Q$,
+as seen by valuations. The identity
+$m_J m_{J'}=m_{J\triangle J'}m_{J\cap J'}^2$ makes $W$ a subspace.
+
+\begin{lemma}\label{lem:pivot}
+There exists $D\subseteq\cP$ such that
+\[
+ |D|=\dim_{\F_2} W\le\log_2 n_L,\qquad
+ J\in W,\quad J\cap D=\varnothing\quad\Longrightarrow\quad J=\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+For $J\in W$ the action on $\sqrt{m_J}$ gives a character
+$\chi_J:G\to\{1,-1\}$. If $J\ne J'$, the product character
+is nontrivial, since the radical for $J\triangle J'$ is not rational
+and $L^G=\Q$. Translation by an element acting by $-1$ gives
+$\sum_{g\in G}\chi_J(g)\chi_{J'}(g)=0$. On the diagonal the sum is
+$n_L$. The term at the identity alone therefore gives
+\[
+ |W|^2\le\sum_{g\in G}\left(\sum_{J\in W}\chi_J(g)\right)^2=n_L|W|.
+\]
+If the subspace contains a nonempty word, choose one of its coordinates
+and restrict to words vanishing there. Addition of the chosen word
+pairs this kernel bijectively with its complement, so the cardinality
+is halved. Continue until only the empty word remains.
+The chosen coordinates are distinct and their number is
+$\log_2|W|$. For the zero subspace no coordinate is chosen.
+\end{proof}
+
+Write $I=\cP\setminus D$ and $\xi_\ell(p)=(\ell/p)$.
+Lemma~\ref{lem:pivot} and Proposition~\ref{prop:bias} yield
+\begin{equation}\label{eq:mixed}
+ \left|\E_C\prod_{\ell\in J}\xi_\ell(p)\right|
+ \le\beta,\quad
+ \beta=K X^{-\sigma}T^{B+1},\qquad
+ \varnothing\ne J\subseteq I,\quad m_J\le X
+\end{equation}
+for a fixed $K$. Each $\xi_\ell$ takes values in $\{1,-1\}$.
+All dependence of the choice of $I$ on the field and on $z$ is allowed.
+In particular no character independence is being assumed.
+
+\subsection{The cost of a deletion}
+We record the elementary prime estimates with their relevant leading
+coefficients. All sums indexed by $\ell$ here are over primes.
+
+\begin{lemma}\label{lem:weights}
+For real $y\ge2$ one has
+\begin{equation}\label{eq:weights}
+ \sum_{\ell\le y}\frac{\log\ell}{\sqrt\ell}\ll\sqrt y,
+ \qquad
+ A(y):=\sum_{\ell\le y}\frac{\log\ell}{\ell}=\log y+O(1).
+\end{equation}
+For $u\ge1$,
+\begin{equation}\label{eq:triangle}
+ \sum_{\ell\le e^{u/2}}\frac{\log\ell}{\ell}
+       \left(1-\frac{2\log\ell}{u}\right)=\frac u4+O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give numerical bounds for later use. The primes in $(j,2j]$
+divide $\binom{2j}j\le 2^{2j}$. Summing up to the first power of
+two at least $y$ gives $\sum_{\ell\le y}\log\ell\le 4y\log 2\le3y$.
+Splitting into $(2^{-i-1}y,2^{-i}y]$ bounds the first sum in
+\eqref{eq:weights} by $3\sqrt{2y}/(1-2^{-1/2})\le24\sqrt y$.
+For $n=\lfloor y\rfloor$ count the prime factors of $n!$ with
+multiplicities. The powers $\ell^a$, $a\ge2$, contribute at most
+\[
+ n\sum_{\ell}\frac{\log\ell}{\ell(\ell-1)}
+ \le 2n\sum_{j\ge2}j^{-3/2}\le4n ,
+\]
+using $\log t\le\sqrt t$ for $t\ge1$ and integral comparison.
+The first powers contribute between $nA(y)-3n$ and $nA(y)$
+by the preceding Chebyshev bound at $n$. Now
+$n\log n-n\le\log(n!)\le n\log n$ and $y<2n$. In particular
+for all $y\ge1$ we obtain
+\begin{equation}\label{eq:numeric}
+ \log y-22\le A(y)\le\log y+3,\qquad
+ \sum_{\ell\le y}\frac{\log\ell}{\sqrt\ell}\le24\sqrt y .
+\end{equation}
+The left side of
+\eqref{eq:triangle} is $(2/u)\int_0^{u/2} A(e^v)\,dv$, with the sum
+interpreted as zero below 2.
+
+There is also a purely finite upper bound sufficient for our rank
+estimates. For any subset $J$ of the primes up to $e^{u/2}$, put
+$a_\ell=(\log\ell)/\ell$, $Z=\sum_{\ell\in J}a_\ell$. If
+$A(y)\le\log y+C_0$ then
+\[
+ \sum_{\ell\in J} a_\ell\log\ell
+ \ \ge\ \sum_{\ell\in J} a_\ell
+       \sum_{\substack{q\in J\\q\le\ell}} a_q-C_0Z
+ \ \ge\ Z^2/2-C_0Z .
+\]
+Consequently the triangle sum over $J$ is at most
+$Z-(Z^2-2C_0Z)/u\le (u+2C_0)^2/(4u)$. Only the primary factors
+of $n!$ are needed for the upper bound on $A$.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+For any $M\ge1$ distinct primes the sum of $(\log\ell)/\sqrt\ell$ on
+them is $O(\sqrt{M\log(2M)})$. Also
+\[
+ \sum_{\ell\mid 2N}\frac{\log\ell}{\sqrt\ell}
+ \ll\sqrt{1+\log(2N)}.
+\]
+In particular the joint cost for the pivots, the bad primes and
+$2,3$ is $O(\sqrt{T\log(2T)})=o(T)$, uniformly in $z$.
+\end{lemma}
+\begin{proof}
+Split the first sum at $y=\max(2,M\log(2M))$. The part below $y$
+is $O(\sqrt y)$ by \eqref{eq:weights}. Above it use
+\[
+ \frac{\log\ell}{\sqrt\ell}\le\frac{\log y+2}{\sqrt y},
+\]
+which follows from $\log v\le2\sqrt v$ at $v=\ell/y\ge1$.
+Since $\log y+2\ll\log(2M)$ this proves the first assertion.
+For the second split at $y=2+\log(2N)$ and bound the upper portion
+by $\log(2N)/\sqrt y$. Finally $|D|\le\log_2 n_L\ll T$
+and $\log(2N)\ll T$. The empty set costs zero.
+\end{proof}
+
+The bound uses the \emph{number of pivots} even when many primes ramify.
+Removing every prime divisor of $D_L$ could exceed the permissible
+error in \eqref{eq:budget}.
+
+\section{The explicit inequality}\label{sec:explicit}
+Put $h(v)=(1-|v|)_+$, and take $1\le u<T$, $z=e^u$.
+For good $\ell$ write
+\[
+ \lambda_\ell=\frac{a_\ell(E)}{\sqrt\ell}=2\cos\vartheta_\ell,
+ \qquad U_{2,\ell}=\lambda_\ell^2-1.
+\]
+Here $0\le\vartheta_\ell\le\pi$ by Hasse's bound.
+Define the retained first sum, and a second sum using \emph{all} the
+good primes at least 5 in its range, by
+\begin{align}
+ b_\ell&=\lambda_\ell\frac{\log\ell}{\sqrt\ell}
+               h(\log\ell/u),\qquad
+ S_p(u)=\sum_{\ell\in I} b_\ell\xi_\ell(p),\label{eq:S}\\
+ Q_E(u)&=\sum_{\substack{5\le\ell\le e^{u/2}\\\ell\nmid N}}
+       (1-U_{2,\ell})\frac{\log\ell}{\ell}h(2\log\ell/u).
+       \label{eq:Q}
+\end{align}
+The set $I$ is formed as in Section~\ref{sec:pivots} at $z=e^u$.
+At each such length we have
+\begin{align}
+ A_1:=\sum_{\ell\in I}|b_\ell|&\ll e^{u/2},&
+ V:=\sum_{\ell\in I} b_\ell^2&\ll u^2,&
+ |Q_E(u)|&\ll u. \label{eq:mass}
+\end{align}
+Indeed $|\lambda_\ell|\le2$, $|1-U_{2,\ell}|\le2$, and
+$V\le 4u A(e^u)$, so all three bounds follow from
+Lemma~\ref{lem:weights}.
+
+\begin{proposition}\label{prop:rank}
+Under \textup{P3(1)}, uniformly for $1\le u<T$ and $p\in\cS_C$,
+\begin{equation}\label{eq:rank}
+ r_p u \le dT-2S_p(u)+2Q_E(u)+O(\sqrt{T\log(2T)}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here are the normalizations in the explicit formula
+\cite[(2.1)]{HB}. If $\alpha_{\ell,j}$ are the local reciprocal
+roots in unitary normalization for $E_p$, write
+$c_{\ell,a}=\sum_j\alpha_{\ell,j}^a$. With the triangle above it gives
+\begin{equation}\label{eq:HB}
+ r_p u\le\log(Np^2)
+  -2\sum_{\ell^a\le e^u}
+     c_{\ell,a}\frac{\log\ell}{\ell^{a/2}}
+               h(a\log\ell/u)+O(1).
+\end{equation}
+In fact $\widehat h$ is the squared sinc function with
+$\widehat h(0)=1$, using $e^{-2\pi i tv}$ in the Fourier transform.
+On RH only nonnegative zero terms are discarded. The gamma parameter is fixed.
+The scaled transform is $O(u/(1+u^2t^2))$, giving a bounded
+archimedean term on integration against $O(1+\log(2+|t|))$. The terms with $a\ge3$
+are bounded by an absolute constant by $|c_{\ell,a}|\le2$ and
+$\sum_{\ell}\log\ell/\ell^{3/2}<\infty$. This explains the
+equivalence with the version keeping only the first two powers
+at $\ell\ge5$.
+
+Since $e^u<X<p$, the new bad prime $p$ does not occur.
+At good primes, \eqref{eq:twist} gives
+\[
+ c_{\ell,1}=\lambda_\ell\xi_\ell(p),\qquad
+ c_{\ell,2}=\lambda_\ell^2-2=U_{2,\ell}-1.
+\]
+The second identity uses $\xi_\ell(p)^2=1$ and determinant one.
+Thus the first powers after deletion give $-2S_p$, and the good
+squares give $+2Q_E$. Missing small primes, the bad terms and the
+first powers at the pivots are bounded using Lemma~\ref{lem:cost}.
+Finally $\log(Np^2)\le dT+\log(4K_1)$. This proves
+\eqref{eq:rank}.
+\end{proof}
+
+\begin{corollary}[Individual cutoff]\label{cor:mestre}
+Under \textup{P3(1)} one has $r_p\ll T/\log T$ uniformly. In fact
+$r_p\le (d/2+o(1))T/\log T$.
+\end{corollary}
+\begin{proof}
+For the first assertion take $u=2\log T$ in \eqref{eq:rank}.
+By \eqref{eq:mass}, $|S_p|\ll T$ and $|Q_E|\ll\log T$.
+For the sharper Mestre-type constant \cite[Section~II]{Mestre} take
+$u=2\log T-2\log\log T$. Then $|S_p|\ll T/\log T=o(T)$,
+and $u\sim 2\log T$. Section~\ref{sec:tail} uses the first bound and
+Section~\ref{sec:edge} uses the second.
+\end{proof}
+
+\section{The growing moments and the tail}\label{sec:tail}
+
+\begin{lemma}[Square and nonsquare words]\label{lem:walk}
+Assume \textup{R}. For any integer $k\ge0$ with $2ku\le T$ one has
+\begin{equation}\label{eq:walk}
+ \E_C S_p(u)^{2k}\le (2k-1)!!\, V^k+\beta A_1^{2k},
+\end{equation}
+where $(-1)!!=1$ and $\beta$ is as in \eqref{eq:mixed}.
+The first summand bounds the contribution of words in which every
+coordinate occurs evenly.
+\end{lemma}
+\begin{proof}
+A word of length $2k$ in the expansion leaves the set $J$ of letters
+occurring oddly. Its character is $\prod_{\ell\in J}\xi_\ell(p)$.
+If $J$ is nonempty, $m_J\le e^{2ku}\le X$, so \eqref{eq:mixed}
+applies. The sum of absolute coefficient products over all words
+is $A_1^{2k}$. There is no factor for the number of possible $J$.
+
+For $J=\varnothing$ the character is identically 1. Exactly these
+terms survive averaging over the full cube of independent uniform
+signs, since a flip of an odd letter cancels its word. All surviving
+coefficients are nonnegative. Pair the $2k$ positions so that
+paired letters agree. Each surviving word admits such a pairing,
+possibly more than one. For each of the $(2k-1)!!$ pairings the
+total weight is $V^k$.
+
+For clarity, the same counting argument can be performed without
+building a space of pairings. Let $B_j(J)$ be the total absolute
+weight of length-$j$ words with odd set $J$. Start with
+$B_0(J)=\ind_{J=\varnothing}$ and use the recursion
+\[
+ B_{j+1}(J)=\sum_{i\in I}|b_i| B_j(J\triangle\{i\}).
+\]
+For $i\notin J$, erase one occurrence of $i$ from words with odd
+set $J\cup\{i\}$. Reinserting it in any of $j+1$ positions gives
+\[
+ B_{j+1}(J\cup\{i\})\le(j+1)|b_i|B_j(J).
+\]
+This also follows inductively by separating the $i$ summand in the
+recursion. Hence $B_{2k}(\varnothing)\le(2k-1)V B_{2k-2}(\varnothing)$
+for $k\ge1$. At $k=0$ both the original and the independent moments
+are 1. This proves the claim including an empty alphabet.
+\end{proof}
+
+\subsection{The subcritical bounds in Theorem~\ref{thm:tails}}
+It suffices to prove \eqref{eq:tail} for any fixed exponent
+$0<b<\sigma/d$ in place of $\sigma/d-\eps$.
+Choose constants $\delta>0$ and $0<\eta<\sigma$ such that
+\[
+ A=d(1+\delta),\qquad \alpha=\frac{\sigma-\eta}{A}>b.
+\]
+For example, first choose $A$ between $d$ and $\sigma/b$, then
+$\eta$ between 0 and $\sigma-bA$.
+For large $R$ such that at least one $r_p\ge R$, set
+\begin{equation}\label{eq:order}
+ u=\frac{AT}{R},\qquad k=\lfloor\alpha R\rfloor .
+\end{equation}
+All lower thresholds here can be fixed independently of the data.
+By Corollary~\ref{cor:mestre}, $R\ll T/\log T$. Thus $u\gg\log T$
+and $u<T$ once $R>A$. We can require $k\ge1$. We have
+\[
+ ku\le(\sigma-\eta)T,\qquad 2ku<T .
+\]
+This is the product-length constraint of Lemma~\ref{lem:walk}.
+For $r_p\ge R$, \eqref{eq:rank} implies
+\[
+ AT\le dT+2|S_p(u)|+O(AT/R)+O(\sqrt{T\log(2T)}).
+\]
+Take the lower threshold on $R$ large in terms of $A-d$, then the
+lower threshold on $X$ large. This forces
+$|S_p(u)|\ge c_0 T$ with $c_0=(A-d)/4$.
+By the even-moment inequality and \eqref{eq:mass}, with constants
+now allowed to depend on the chosen slack,
+\begin{align}
+ \Pp_C(r_p\ge R)
+ &\le\frac{(2k-1)!!\,V^k+\beta A_1^{2k}}{(c_0 T)^{2k}} \notag\\
+ &\le\left(\frac{C_1 k}{R^2}\right)^k+
+ K T^{B+1}e^{-\eta T}\left(\frac{C_2}{T}\right)^{2k}.
+ \label{eq:absorption}
+\end{align}
+In the last term the full factor from the absolute coefficient mass
+is at most a constant to the power $2k$ times $e^{ku}$.
+It is important to retain the denominator $T^{2k}$ also in this
+term when the moment order grows.
+
+Since $k\le\alpha R$ and $R\ll T$, both terms in \eqref{eq:absorption}
+are bounded by a constant times $(C_3/R)^k$ for large $X$.
+Take $b<b'<\alpha$. For large $R$, $k\ge b'R$ and
+$b'\log(R/C_3)\ge b\log R$. The desired bound follows. For an
+empty event it is automatic, and bounded $R$ are covered by increasing
+the implied constant. In particular we never divide by a zeroth moment
+to gain a saving.
+
+For $0<c<\sigma/d$ choose $c<b<\sigma/d$ and put
+$F(j)=\exp(cj\log(j+2))$. The finite summation identity
+\[
+ \E_C F(r_p)
+ =F(0)+\sum_{j\ge1}\big(F(j)-F(j-1)\big)\Pp_C(r_p\ge j)
+\]
+follows by telescoping on each prime. For $j\ge2$ the summand is
+$\ll\exp(2c-(b-c)j\log j)$ since $j\log(1+2/j)\le2$.
+A geometric majorant gives \eqref{eq:moment}.
+
+\section{Reaching the endpoint by varying the order}\label{sec:edge}
+
+A direct use of \eqref{eq:order} at $\alpha=\crit$ leaves no
+margin for detecting a large first-power sum. Taking a margin of
+order $1/\log R$ would lose a factor $(\log R)^2$ on dividing the
+variance by the squared detection threshold. We recover \emph{three}
+powers of $\log R$ in a short range at the upper end of the sum.
+One comes from the length of the range, two from the vanishing of
+the triangle. In the lower ranges we compensate for the increasing
+variance by taking higher moments.
+
+\subsection{A common deletion and a covering of the event}
+Consider a real $R$ sufficiently large, with the event $r_p\ge R$
+nonempty. Write
+\begin{equation}\label{eq:pars}
+ s=\log R,\qquad u=(d+4/s)T/R.
+\end{equation}
+We can require $s\ge8$, $s^3\le R$ and $(d+4)s\le R$.
+By Corollary~\ref{cor:mestre}, for large $X$ we have $R\le T$
+and $R\log T\le dT$ since $d/2+1\le d$.
+In particular $s\le u\le T/s<T$. Use \emph{one} choice of $D$ for
+$z=e^u$. By \eqref{eq:triangle} and $|1-U_{2,\ell}|\le2$,
+$2|Q_E(u)|\le u+O(1)\le T/s+O(1)$. The error in \eqref{eq:rank}
+together with this last $O(1)$ is at most $T/s$ for large $X$,
+since $s\le\log T$ and $(\log T)^3=o(T)$. Thus
+\begin{equation}\label{eq:detect}
+ r_p\ge R\quad\Longrightarrow\quad |S_p(u)|\ge T/s.
+\end{equation}
+
+Partition $I$ by the integer
+$j=\lfloor s(1-\log\ell/u)\rfloor$ attached to each $\ell\in I$.
+Use indices $0\le j\le\lfloor s\rfloor$, allowing empty parts.
+Write $I_j$ for the part, $J=j+1$, $v_j=u(1-j/s)$,
+and put
+\[
+ S_{p,j}=\sum_{\ell\in I_j}b_\ell\xi_\ell(p),\qquad
+ t_j=\frac{T}{4sJ^2}.
+\]
+The coefficients still use the \emph{original} $u$.
+Since $J^{-2}\le2(1/J-1/(J+1))$, the sum of the $t_j$ is at most
+$T/(2s)$. It follows from \eqref{eq:detect} that $|S_{p,j}|\ge t_j$
+for at least one $j$. We will add the probabilities of these events.
+
+For $\ell\in I_j$ we have
+\[
+ v_j-u/s <\log\ell\le v_j,\qquad
+ 0\le h(\log\ell/u)\le J/s .
+\]
+By \eqref{eq:numeric}, the sum of $(\log\ell)/\ell$ in this range
+is at most $u/s+25\le26u/s$. When the lower endpoint is negative
+use only the upper estimate. Using $\log\ell\le u$ once in the
+variance, we obtain
+\begin{equation}\label{eq:parts}
+ V_j:=\sum_{\ell\in I_j}b_\ell^2\le104J^2u^2/s^3,\qquad
+ A_{1,j}:=\sum_{\ell\in I_j}|b_\ell|\le48 e^{v_j/2}.
+\end{equation}
+
+\subsection{The available order in each range}
+Take
+\begin{equation}\label{eq:kj}
+ k_j=\left\lfloor\crit R\left(1+\frac{j-4}{s}\right)\right\rfloor .
+\end{equation}
+Here $0\le k_j\le2\crit R\le R$. Since $4j-j^2\le4$,
+\[
+ \left(1+\frac{j-4}{s}\right)\left(1-\frac j s\right)
+ \le 1-\frac4s+\frac4{s^2}\le1-\frac3s .
+\]
+Also $(d+4/s)/d\le1+2/s$. Hence
+\begin{equation}\label{eq:localroom}
+ k_jv_j\le\sigma(1-1/s)T,\qquad
+ 2k_jv_j\le T,\qquad \beta e^{k_jv_j}\le1
+\end{equation}
+for sufficiently large $X$. Indeed the last quantity is bounded by
+$K T^{B+1}\exp(-\sigma T/\log T)$.
+Every nonempty odd support of a word of length $2k_j$ in $I_j$
+survives the common deletion and has product at most $e^{2k_jv_j}$.
+Thus the proof of Lemma~\ref{lem:walk} applies to this part with
+product length $v_j$, even when $2k_j u>T$.
+
+Set $C_4=40000(d+4)^2$ and $q_j=C_4J^6/(Rs)$. We claim
+\begin{equation}\label{eq:partprice}
+ \Pp_C(|S_{p,j}|\ge t_j)\le 2q_j^{k_j}.
+\end{equation}
+In fact, by \eqref{eq:parts} and \eqref{eq:localroom},
+\[
+ t_j^{2k_j}\Pp_C(|S_{p,j}|\ge t_j)
+ \le (2k_j V_j)^{k_j}+(48^2)^{k_j}.
+\]
+This remains valid at order zero, with zeroth powers interpreted
+as 1. The two bases satisfy
+\[
+ 2k_j V_j\le \frac{208(d+4)^2J^2 T^2}{s^3 R},
+ \qquad
+ q_j t_j^2=\frac{2500(d+4)^2J^2 T^2}{s^3 R}\ge48^2,
+\]
+where $s^3R\le R^2\le T^2$. This proves \eqref{eq:partprice}.
+
+\subsection{Summing the bounds and the moments}
+The floor in \eqref{eq:kj} gives
+\[
+ k_j(s+\log s)
+ \ge \crit R(s+\log s+j-8)-2s .
+\]
+Indeed $(j-4)(1+\log s/s)\ge j-8$ and $s+\log s\le2s$.
+On the other hand
+\[
+ k_j(\log C_4+6\log J)
+ \le \crit R(2\log C_4+j+12\log 12).
+\]
+Here $12\log J\le j+12\log 12$ follows by applying
+$\log t\le t-1$ to $J/12$. Subtracting gives
+\[
+ \log(q_j^{k_j})
+ \le -\crit R(s+\log s)
+     +\crit R(2\log C_4+12\log 12+8)+2s .
+\]
+The term linear in $j$ has cancelled. The union bound introduces
+a factor at most $2(1+\lfloor s\rfloor)\le 2R$.
+Enlarge $K_0$ to include this factor and to handle all bounded
+$R\ge2$ by the trivial probability bound. This proves
+\eqref{eq:edge}, also covering an empty event.
+
+To see \eqref{eq:edgeweight}, denote its integrand at rank $j$
+by $W(j)$. For $j\ge3$ use
+\[
+ \log(2+j)\le\log j+\log 2,\qquad
+ \log\log(3+j)\le\log\log j+\log 2.
+\]
+Consequently $W(j)\Pp_C(r_p\ge j)\le e^{-j}$ whenever
+\[
+ (\crit-\gamma)\log\log j\ge
+ K_0+A+(\crit+\gamma)\log 2+1.
+\]
+For $\gamma<\crit$ this holds eventually. For $\gamma=\crit$ take
+$A=-(K_0+2\crit\log 2+1)$. The finitely many earlier terms are
+uniformly bounded. Now use the same finite summation identity as in
+Section~\ref{sec:tail}, with $W(j)-W(j-1)\le W(j)$, so that no
+monotonicity at small ranks is needed. Taking $\gamma=A=0$ gives
+the first endpoint. This completes Theorem~\ref{thm:tails}.
+Corollary~\ref{cor:alg} follows by applying P1 separately to each $E_p$.
+\hfill\qedsymbol
+
+\section{A square estimate uniform in the curve}\label{sec:square}
+
+For Theorem~\ref{thm:one} the elementary bound on $Q_E$ in
+\eqref{eq:mass} loses a constant. In the fixed-curve setting one can
+compare \cite[(2.3)]{HB}, where the implied constant is allowed to
+depend on the curve. We give the uniform argument, keeping track of
+the CM case and wild primes.
+
+\subsection{Local conductors and the completed square}
+Write $L_2(s)=L(\sym^2 E,s+1)$ in the unitary variable of
+\cite[Section~1.1]{P3}. The completion is
+\begin{equation}\label{eq:completion}
+ \Lambda_2(s)=N_2^{s/2}\Gamma_{\R}(s+1)
+       \Gamma_{\C}(s+1)L_2(s),\qquad
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\quad
+ \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s).
+\end{equation}
+We use the classical continuation, order at most one and self-dual
+functional equation about $1/2$ of this completion. These follow
+from the symmetric-square lift and standard automorphic $L$-function
+theory \cite{GJ}, or in the CM case from the decomposition into Hecke
+$L$-functions. In the latter case the middle character is the
+\emph{nontrivial} quadratic character of the CM field. The pole
+exception of P3 requires CM and $4\mid m$. Thus P3(2) gives an
+entire completion in both cases with all zeros on $\Re s=1/2$.
+
+\begin{lemma}\label{lem:conductor}
+We have $N_2\mid N^3$. The coefficients of $-L_2'/L_2$ are bounded
+in modulus by $3\Lambda_{\rm vM}(n)$, where $\Lambda_{\rm vM}$ is
+the von Mangoldt function. At a good prime $\ell$ the coefficient
+is $U_{2,\ell}\log\ell$.
+\end{lemma}
+\begin{proof}
+In the Weil--Deligne parameter $(r,D_0)$ on a two-dimensional space
+$V_0$, write $I_0$ for inertia. The conductor exponent is the sum
+of the Swan conductor of $r$ and
+\[
+ \dim V_0-\dim(\ker D_0)^{I_0}.
+\]
+This combines the tame part of the Artin conductor with the
+monodromy correction. If this displayed loss is zero, inertia acts
+trivially and $D_0=0$. It is then also zero on the symmetric square.
+Otherwise the loss there is at most $3$, hence at most three times
+the original loss. On each strictly positive ramification group,
+the same argument for codimensions of invariants applies to the
+finite inertia action. Compute both Swan conductors using a common
+finite extension and the same nonnegative ramification weights.
+This proves the divisibility, including at $2,3$.
+
+The unitary reciprocal roots on inertia-invariant vectors in the
+kernel of monodromy have modulus at most one. For potentially good
+reduction this follows by taking a power of Frobenius over a good
+extension and using purity. For potentially multiplicative reduction
+the special parameter is twisted by a quadratic character, and the
+line in the kernel on the symmetric square has eigenvalue of
+modulus $\ell^{-1}$. Thus each power sum has modulus at most 3.
+At a good prime the sum of the three roots is
+$e^{2i\vartheta_\ell}+1+e^{-2i\vartheta_\ell}=U_{2,\ell}$.
+\end{proof}
+
+\subsection{A prime sum from RH}
+\begin{proposition}\label{prop:sym}
+Under \textup{P3(2)}, with an absolute implied constant, for $v\ge2$,
+\begin{equation}\label{eq:sym}
+ \sum_{\substack{\ell\le v\\\ell\nmid N}} U_{2,\ell}\log\ell
+   \ll \sqrt v\,\log^2(2Nv).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here are details of the uniformity of the explicit formula. Write
+$\rho'=1/2+i\gamma$ for zeros with multiplicities, and put
+$D(t)=\log(2N(2+|t|))$. The order-one product centered at $1/2$
+pairs opposite ordinates. After extracting any central power the
+remaining function is even by the functional equation, so the
+paired product has no linear exponential factor.
+Taking real parts of its logarithmic derivative at $2+it$ gives
+\[
+ \sum_{\gamma}\frac{3/2}{(3/2)^2+(t-\gamma)^2}
+ =\Re\frac{\Lambda_2'}{\Lambda_2}(2+it)\ll D(t).
+\]
+This uses \eqref{eq:completion}, Stirling's formula and
+Lemma~\ref{lem:conductor} on the absolutely convergent line.
+In particular every unit interval at height $t$ contains $O(D(t))$
+ordinates. For $1/4\le a\le2$ subtract the logarithmic derivative
+at $2+it$ from that at $a+it$. Zeros at distance $|t-\gamma|>1$
+give differences bounded by a constant times $|t-\gamma|^{-2}$.
+Summing in unit bands costs $O(D(t))$, since the additional
+$\log(2+j)$ in band $j$ is summable against $j^{-2}$.
+The gamma derivatives have no poles in this strip. Hence, away
+from zeros,
+\begin{equation}\label{eq:deriv}
+ \frac{L_2'}{L_2}(a+it)
+ =\sum_{|t-\gamma|\le1}\frac1{a+it-\rho'}+O(D(t)).
+\end{equation}
+
+Let $y=\lfloor v\rfloor+1/2$, initially $y\ge3$, and
+$c=1+1/\log y$. Choose $U\in[y+1,y+2]$ at distance
+$\gg1/D(y)$ from all ordinates, possible by the unit interval bound
+with a sufficiently small absolute exclusion radius. Symmetry gives
+the same property at $-U$. With $b(n)$ the coefficients of
+$-L_2'/L_2$, truncated Perron inversion gives
+\[
+ \sum_{n\le v}b(n)
+ =\frac1{2\pi i}\int_{c-iU}^{c+iU}
+       -\frac{L_2'}{L_2}(s)\frac{y^s}{s}\,ds
+       +O(\log^2 y).
+\]
+Indeed the truncation cost is bounded by a constant times
+\[
+ \sum_{n\ge2}(\log n)(y/n)^c
+       \min\{1,(U|\log(y/n)|)^{-1}\}.
+\]
+For $y/2<n<2y$ use $U\asymp y$ and sum $\log y/|n-y|$ over
+half-integer distances. Outside this range use
+$\sum_{n\ge2}(\log n)n^{-c}\ll(c-1)^{-2}$.
+
+Moving to real part $1/4$ crosses just the zeros. Their total
+contribution in modulus is at most
+\[
+ \sqrt y\sum_{|\gamma|\le U}\frac1{|1/2+i\gamma|}
+ \ll\sqrt y\,D(y)\log(2y).
+\]
+By \eqref{eq:deriv} the two horizontal integrals are
+$O(y^c D(y)^2/U)$ and the new vertical integral is
+$O(y^{1/4}D(y)\log(2y))$. This suffices. The omitted higher powers
+cost $O(\sqrt v\log^2 v)$ by summing over exponents up to
+$\log_2 v$, and the first powers at bad primes cost $O(\log(2N))$.
+The bounded initial range follows directly from
+Lemma~\ref{lem:conductor}.
+\end{proof}
+
+\section{Rank one in the odd sample}\label{sec:one}
+
+\begin{lemma}\label{lem:half}
+Assume \textup{P3(2)}. Uniformly for $1\le u<T$,
+\begin{equation}\label{eq:half}
+ Q_E(u)=\frac u4+O\big(1+\log T+\sqrt{1+\log(2N)}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The constant part of $1-U_{2,\ell}$ gives $u/4+O(1)$ by
+\eqref{eq:triangle} if all primes are included. The cost of the
+omissions is $O(1+\sqrt{1+\log(2N)})$ by Lemma~\ref{lem:cost}.
+For the part with $U_{2,\ell}$ split at
+\[
+ Y=T^{10}.
+\]
+We may assume $Y>5$. Up to $Y$ use $|U_{2,\ell}|\le3$ and
+\eqref{eq:weights} to obtain $O(1+\log T)$. If the remaining
+range is nonempty, then for $Y<v\le e^{u/2}$ we have
+\[
+ \left|\sum_{\substack{Y<\ell\le v\\\ell\nmid N}}
+     U_{2,\ell}\log\ell\right|\ll T^2\sqrt v
+\]
+by subtracting two instances of \eqref{eq:sym} and using
+$\log(2Nv)\ll T$. Apply \eqref{eq:sqrtAbel} to these primes with
+$b(v)=h(2\log v/u)/v$. The tail costs $O(T^2/\sqrt Y)=O(T^{-3})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Fix $0<\rho<2\sigma$ and take $u=\rho T$, so that $\exp u<X$
+even when $2\sigma=1$. Each singleton in $I$ satisfies the product
+restriction in \eqref{eq:mixed}. Consequently
+\[
+ |\E_C S_p(u)|\le\beta A_1\ll T^{B+1}e^{-(\sigma-\rho/2)T}=o(1).
+\]
+By \eqref{eq:rank} and \eqref{eq:half},
+\begin{equation}\label{eq:mean}
+ \E_C r_p\le\frac d\rho+\frac12+o(1).
+\end{equation}
+The factor $2$ in front of $Q_E$ is essential to the term $1/2$.
+All ranks here are positive odd integers by the functional equation.
+Thus pointwise
+\[
+ r_p\ge3-2\cdot\ind_{\{r_p=1\}}.
+\]
+It follows for each fixed $\rho$ that
+$\Pp_C(r_p=1)\ge 5/4-d/(2\rho)-o(1)$.
+First take the lower limit uniformly in the other data, then let
+$\rho\uparrow2\sigma$. Equivalently, for each desired positive error
+choose $\rho$ sufficiently near $2\sigma$ and keep it fixed while
+letting $X$ tend to infinity. This proves \eqref{eq:one}.
+The limiting bound is positive just when $5\sigma>d$, the stated
+threshold. At equality the argument gives no positive constant.
+
+For a quantitative version in the full range, put
+\[
+ u=2\sigma T-2(B+3)\log T,\qquad
+ M=1+2\log n_L,\qquad
+ \Delta=1+\log T+\sqrt{1+\log N}+\sqrt{M(1+\log M)} .
+\]
+The degree here is after any sign restriction. For all large $T$ we
+have $1\le\sigma T\le u<T$, even at $2\sigma=1$.
+The same singleton estimate now costs
+$\beta A_1\ll T^{B+1}\exp(-\sigma T+u/2)=T^{-2}$. In the proof of \eqref{eq:rank} keep the two costs of
+Lemma~\ref{lem:cost} separately. The pivot count is at most
+$2\log n_L$ and the bad-prime contribution is
+$O(\sqrt{1+\log N})$. With \eqref{eq:half} this gives
+\begin{equation}\label{eq:rate}
+ u\E_C r_p\le dT+u/2+O(\Delta),\qquad
+ \Pp_C(r_p=1)\ge \frac54-\frac{d}{4\sigma}-O(\Delta/T).
+\end{equation}
+Indeed replacing $dT/u$ by $d/(2\sigma)$ costs $O((\log T)/T)$.
+In general $\log N\ll T$ and $M\ll T$, giving the first error rate.
+For $\kappa=\lambda=0$ we have $N\ll1$ and $n_L\ll T^{B-1}$, so
+$M\ll1+\log T$ and $\sqrt{M(1+\log M)}\le M$. This proves the
+second rate, still allowing the field and class to vary.
+
+For a modular elliptic curve over $\Q$ of analytic rank one the
+Gross--Zagier--Kolyvagin theorem \cite{GZ,Koly,Skinner} gives
+Mordell--Weil rank one and finite Tate--Shafarevich group.
+All $E_p$ are modular. Applying this implication to the primes counted
+above gives the simultaneous assertion. Rank equality alone would not
+give the finiteness assertion.
+\end{proof}
+
+\subsection{What the triangle optimizes}\label{sec:opt}
+There is a precise restriction on improving the constant by changing
+the test alone. Consider an even, real, continuous positive-definite
+function $g$ supported on $[-1,1]$ with $g(0)=1$ and
+$I_g=\int_{\R} g(v)\,dv>0$. Then
+\begin{equation}\label{eq:turan}
+ I_g\le1.
+\end{equation}
+This is the interval case of Tur\'an's extremal problem
+\cite{KR}. We include a finite point argument. Positive definiteness means that
+$\sum_{i,j}a_i a_j g(x_i-x_j)\ge0$ for any finite list of points
+and real coefficients. For $0\le x\le1$, use two rows of $m+1$ points
+\[
+ 0,1,\ldots,m\quad\hbox{and}\quad x,1+x,\ldots,m+x,
+\]
+with coefficients $+1$ on the first and $-1$ on the second.
+Since $g(\pm1)=0$, each row contributes $m+1$ to its own quadratic
+form. In the cross term the only potentially nonzero separations are
+$x$ and $1-x$. Thus
+\[
+ (m+1)g(x)+m g(1-x)\le m+1 .
+\]
+Dividing and letting $m$ grow gives $g(x)+g(1-x)\le1$.
+Integration on $[0,1]$ and evenness give \eqref{eq:turan}.
+For the triangle there is equality pointwise. Its positive
+definiteness follows from
+\[
+ h(x-y)=\int_\R \ind_{(x,x+1]}(t)\ind_{(y,y+1]}(t)\,dt ,
+\]
+since the associated quadratic form is the integral of a square.
+
+For use in the explicit formula take fixed tests in this class with
+the usual regularity, for example piecewise $C^2$ with bounded
+one-sided derivatives on finitely many pieces. The transform of any integrable such $g$ is nonnegative.
+Indeed, use positive definiteness for the real and imaginary parts
+of $e^{2\pi itx}$ in Riemann sums on $[0,A]$. Adding, dividing by $A$
+and passing to the integral gives
+$\int_{-A}^A g(v)\cos(2\pi tv)(1-|v|/A)\,dv\ge0$.
+Let $A$ tend to infinity. The stated piecewise smooth tests have
+bounded variation and Fourier decay $O_g((1+|t|)^{-2})$. In \eqref{eq:HB}
+the central weight now gives $r_p u I_g$ on the left while the
+conductor term is unchanged. The good constant square sum is
+$u I_g/4+O_g(1)$ before omissions, by \eqref{eq:weights}
+and summation by parts. For the centered sum above $Y$, first apply
+\eqref{eq:sqrtAbel} with weights $1/v$ on every prefix, then
+use bounded variation of $g(2\log v/u)$. All first-power estimates
+still hold up to fixed constants. Thus \eqref{eq:mean} becomes
+$d/(\rho I_g)+1/2+o(1)$. The triangle minimizes this bound at
+fixed support. This optimality concerns only the one-level argument
+using positivity and the parity inequality. It places no upper bound
+on the true proportion or on results from other statistics.
+
+\paragraph{An individual bound asks a different question.}
+In a numerical bound for a single curve the gamma integral and
+the small prime terms can affect the choice of test substantially.
+For instance, Pham \cite[Theorems~1.1 and~1.2]{Pham} studies explicit
+rank and conductor inequalities, including convolution tests for
+finite conductor bounds. The assertion above concerns the leading
+term after averaging over the prescribed primes.
+
+\newpage
+\section{What is verified in Lean}\label{sec:lean}
+
+The Lean 4.24.0 development proves conditional theorems about the
+finite samples used here. In particular, the constants and the lower
+threshold for $X$ are quantified \emph{before} the individual field,
+class, curve and interval. The condition $R\ge2$ in \eqref{eq:edge}
+is independent of that threshold. The public statements in
+\lid{Conventions.lean} express the probabilities as cardinality ratios
+and the means as ordinary finite sums divided by the sample size.
+
+\subsection{Inputs and interpretation}
+All names below are relative to \lid{Twist}. The record \lid{Params}
+has the four exponents of \eqref{eq:budget} and a single fixed
+majorant for the two growth constants, the costs of the three smooth
+functions and the constants in the analytic inputs in use.
+The proposition \lid{Data} assembles the following hypotheses.
+\begin{itemize}
+\item \lid{Represents} specifies the degree, size and primes of the
+class of an arbitrary group element with a given Frobenius labelling.
+\lid{Request} selects the original class or the compatible sign
+restriction. In the latter case it requires the discriminant and
+degree bounds and the equality with the sign fibre. These follow
+in the two cases from \lid{sign_compatible} or \lid{sign_adjoined}
+given the arithmetic descriptions in Section~\ref{sec:field}.
+\lid{Article.sample} identifies the resulting set, using the twist
+root formula on the original class.
+\item \lid{Composita} supplies a finite Galois field over $\Q$
+with the chosen class and a direct-product Frobenius description
+for each nonsplit radical of a positive integer $m\le X$. We
+supply discriminant divisibility as in Section~\ref{sec:field}.
+The proof deduces both relative class sizes and prime fibres.
+The identification of these data with the arithmetic Frobenius and
+discriminant of the fields in question is external.
+\item \lid{CorollaryR} supplies \eqref{eq:smooth} for smooth tests
+in the given window on the relevant classes, with a cost depending
+on the test. No sharp interval or character average is supplied.
+\item \lid{Local} gives the conductor, good and bad Euler rules and
+Hasse bound. \lid{Explicit} is \eqref{eq:HB} after absorbing
+$\ell=2,3$ and powers at least three, before the treatment of
+the other bad primes and pivots. It is here that P3(1) enters.
+\end{itemize}
+\lid{Data.core} deduces the smaller list of hypotheses \lid{Core}
+used in the estimates in $T$ units. Theorem~\ref{thm:one} adds
+\lid{Symmetric}, precisely \eqref{eq:sym} for all good primes, and
+\lid{RootLaw} for the sign and parity. The simultaneous conclusion
+adds \lid{GZK}. The separate algebraic transfer of tails and moments
+uses \lid{WeakBSD}. The interpretation of the rank, Euler data and
+finiteness predicate by elliptic curves, the upstream RH statements,
+the derivations of \eqref{eq:HB} and \eqref{eq:sym}, and the classical
+algebraic inputs are outside the formalization.
+
+\subsection{Proof map}
+The table lists entry points for each argument. The two tail proofs
+use the same character estimates. In the formal version of the
+subcritical proof, the condition on the slope $\alpha$ is written
+$\alpha A<\sigma$, equivalent to introducing
+$\eta=\sigma-\alpha A>0$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}p{.334\linewidth}@{\hspace{.027\linewidth}}p{.636\linewidth}@{}}
+\hline
+\textbf{Argument} & \textbf{Declarations in the proof} \tabularnewline[.35ex] \hline
+Twist and two sign fibres &\raggedright
+\lid{reciprocity}, \lid{Article.character_normalization},
+\lid{sign_incompatible},
+\lid{Represents.tagged}, \lid{Composita.lifts} \tabularnewline[.70ex]
+Smooth functions, Lemma~\ref{lem:sharp} &\raggedright
+\lid{transition_cut}, \lid{test_integral},
+\lid{CorollaryR.specialize}, \lid{smooth_to_sharp},
+\lid{class_counts} \tabularnewline[.70ex]
+Counts and cancellation &\raggedright
+\lid{equal_weights}, \lid{Article.normalization},
+\lid{Article.counting}, \lid{sample_asymptotic},
+\lid{signed_average}, \lid{Window.Admissible.character} \tabularnewline[.70ex]
+Binary space, Lemma~\ref{lem:pivot} &\raggedright
+\lid{binary_relations}, \lid{kummer},
+\lid{RadicalAction.dimension}, \lid{field_pivots},
+\lid{select_all} \tabularnewline[.70ex]
+Prime weights and deletion &\raggedright
+\lid{prime_over}, \lid{mertens}, \lid{triangle_primes},
+\lid{divisorSum}, \lid{deletion} \tabularnewline[.70ex]
+Rank inequality and cutoff &\raggedright
+\lid{rank_cost}, \lid{rough_rank}, \lid{mestre},
+\lid{rank_cutoff} \tabularnewline[.70ex]
+Lemma~\ref{lem:walk} and \eqref{eq:absorption} &\raggedright
+\lid{cube_cancel}, \lid{mixed_comparison},
+\lid{walk_erase}, \lid{even_moment},
+\lid{Choice.growing_order}, \lid{Choice.absorb_both} \tabularnewline[.70ex]
+Theorem~\ref{thm:tails}, \eqref{eq:tail}--\eqref{eq:moment} &\raggedright
+\lid{uniform_tail}, \lid{finite_summation},
+\lid{Article.rank_tails}, \lid{Article.moments} \tabularnewline[.70ex]
+Common deletion, \eqref{eq:parts} &\raggedright
+\lid{common_selection}, \lid{Band.band_sum},
+\lid{Band.band_variance}, \lid{Band.local_moment} \tabularnewline[.70ex]
+Varying orders, \eqref{eq:localroom}--\eqref{eq:partprice} &\raggedright
+\lid{Band.Regime.budget}, \lid{Band.Regime.price},
+\lid{Band.Regime.summed} \tabularnewline[.70ex]
+Theorem~\ref{thm:tails}, \eqref{eq:edge}--\eqref{eq:edgeweight} &\raggedright
+\lid{Article.refined_tail}, \lid{Article.critical_moments},
+\lid{Article.double_endpoint} \tabularnewline[.70ex]
+Algebraic transfer &\raggedright
+\lid{algebraic_tail}, \lid{algebraic_moment},
+\lid{Band.algebraic_edge}, \lid{Band.algebraic_weight},
+\lid{Article.algebraic_identity},
+\lid{Article.conditional_rank_transfer} \tabularnewline[.70ex]
+Lemma~\ref{lem:half} and \eqref{eq:mean} &\raggedright
+\lid{abel_sqrt}, \lid{centered_tail}, \lid{square_value},
+\lid{first_moment}, \lid{optimized_mean} \tabularnewline[.70ex]
+Theorem~\ref{thm:one} and \eqref{eq:rate} &\raggedright
+\lid{odd_floor}, \lid{Article.odd_classes},
+\lid{Article.odd_joint}, \lid{Precise.odd_rate},
+\lid{Article.quantified_odd}, \lid{Precise.low_growth},
+\lid{Article.dyadic_odd}, \lid{Article.fixed_bounds} \tabularnewline[.70ex]
+Gross--Zagier--Kolyvagin &\raggedright
+\lid{Article.joint_identity}, \lid{Article.joint_rate},
+\lid{Article.joint_dyadic} \tabularnewline[.70ex]
+Triangle extremum &\raggedright
+\lid{Turan.reflection}, \lid{Turan.extremal},
+\lid{Turan.conductor_term} \tabularnewline[.70ex]
+Corollary~\ref{cor:ap} &\raggedright
+\lid{cyclotomic_budget}, \lid{modulus_smaller},
+\lid{union_interval} \tabularnewline[.70ex] \hline
+\end{tabular}
+\end{center}
+
+For the last two rows the explicit formula for general tests and
+the classical cyclotomic identifications remain in the text.
+The verifier builds from source with Mathlib v4.24.0, prints the
+dependencies of the named proofs and replays the project declarations
+in the kernel at trust level zero. The arithmetic hypotheses above
+remain parameters throughout.
+
+\newpage
+\begin{thebibliography}{99}
+\small
+\bibitem{Adachi}
+T.~Adachi, \emph{A $2$-adic Kida-type formula for chromatic Selmer
+groups of elliptic curves and applications to quadratic twists},
+\href{https://arxiv.org/abs/2611.32770v1}{arXiv:2611.32770v1}.
+
+\bibitem{EG}
+N.~Etz and J.~Gray, \emph{Elliptic curves by conductor: asymptotics,
+Selmer moments, Goldfeld's conjecture, and the Birch--Swinnerton-Dyer
+formula}, revision \texttt{2e270259b843},
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/2e270259b8437f860b1f25393a19bbb318f9f544/papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.tex#L252-L266}{external inputs} and
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/2e270259b8437f860b1f25393a19bbb318f9f544/papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.tex#L2020-L2149}{Section~7, Theorems~7.1, 7.2 and~7.6}.
+
+\bibitem{GJ}
+S.~Gelbart and H.~Jacquet, \emph{A relation between automorphic
+representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$},
+\href{https://www.numdam.org/item/ASENS_1978_4_11_4_471_0/}{Ann.
+Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542}.
+
+\bibitem{GZ}
+B.~H.~Gross and D.~B.~Zagier, \emph{Heegner points and derivatives
+of $L$-series}, Invent. Math. \textbf{84} (1986), 225--320.
+
+\bibitem{HB}
+D.~R.~Heath-Brown, \emph{The average analytic rank of elliptic
+curves}, \href{https://arxiv.org/abs/math/0305114v1}{arXiv:math/0305114v1},
+especially (1.1), (2.1)--(2.4) and Theorems~2--3.
+
+\bibitem{Koly}
+V.~A.~Kolyvagin, \emph{Euler systems}, in The Grothendieck
+Festschrift, Vol.~II, Progr. Math. \textbf{87}, Birkh\"auser, 1990.
+
+\bibitem{KL}
+D.~Kriz and C.~Li, \emph{Prime twists of elliptic curves},
+\href{https://arxiv.org/abs/1710.00294v2}{arXiv:1710.00294v2},
+especially Conjecture~1.1 (Silverman) and Theorem~1.4.
+
+\bibitem{KR}
+M.~N.~Kolountzakis and Sz.~Gy.~R\'ev\'esz,
+\emph{Tur\'an's extremal problem for positive definite functions on groups},
+\href{https://arxiv.org/abs/math/0312218v1}{arXiv:math/0312218v1}.
+
+\bibitem{Mestre}
+J.-F.~Mestre, \emph{Formules explicites et minorations de conducteurs
+de vari\'et\'es alg\'ebriques},
+\href{https://www.numdam.org/item/CM_1986__58_2_209_0/}{Compositio Math.
+\textbf{58} (1986)}, Section~II.
+
+\bibitem{Ni}
+T.~Ni, \emph{Uniform non-vanishing of prime quadratic twists of
+standard and symmetric square $L$-functions},
+\href{https://arxiv.org/abs/2610.11974v1}{arXiv:2610.11974v1}.
+
+\bibitem{Oct}
+OpenAI, \emph{The mean analytic rank of quadratic twists of elliptic
+curves}, 6 October 2026, revision \texttt{25d68c071b48},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/introduction.tex#L10-L58}{introduction and tail estimate}.
+
+\bibitem{P1}
+OpenAI, \emph{On the Birch and Swinnerton-Dyer conjecture for
+elliptic curves over $\Q$}, 19 December 2026, revision
+\texttt{25d68c071b48}, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L273-L278}{Theorem~1.1}.
+
+\bibitem{P3}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over $\Q$
+and their symmetric powers}, 19 December 2026, revision
+\texttt{25d68c071b48}, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L202-L205}{Theorem~1.1},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L275-L338}{normalizations and Theorem~1.2}.
+
+\bibitem{R}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta
+functions}, 11 December 2026, revision \texttt{25d68c071b48},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L11501-L11522}{Corollary~A.1}.
+
+\bibitem{Pham}
+M.~K.~Pham, \emph{Explicit Brumer--Mestre--Bober Mordell--Weil rank
+bounds, high-rank conductor lower bounds, and explicit Goldfeld--Szpiro
+bounds in ranks 0 and 1},
+\href{https://hexagonmath.org/abs/2612.04909v1}{Hexagon 2612.04909v1}.
+
+\bibitem{Skinner}
+C.~Skinner, \emph{A converse to a theorem of Gross, Zagier,
+and Kolyvagin}, \href{https://arxiv.org/abs/1405.7294v1}{arXiv:1405.7294v1},
+pp.~1--2 for the forward implication.
+
+\bibitem{Sub}
+J.~Sublette with ChatGPT Astra 6.3,
+\emph{Prime quadratic twists of minimal rank in prescribed local
+square classes},
+\href{https://proofxiv.org/papers/0f002d98-697c-414a-8583-8da8a20c49ab}{ProofXiv, version 3},
+14 December 2026, proposed proof.
+\end{thebibliography}
+\end{document}
